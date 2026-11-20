@@ -1,0 +1,18 @@
+[
+  {
+    "facet": "chance_application_observation",
+    "gist": "大型组织的公开职位申请页上，有一栏“空窗原因”。申请尚未提交，你也还没有获得工作。",
+    "cue": {
+      "zh-CN": "申请与回信",
+      "en": "Applications and replies"
+    }
+  },
+  {
+    "facet": "decision_cat_leave_0",
+    "gist": "我这次关掉了猫课程广告",
+    "cue": {
+      "zh-CN": "公共讨论",
+      "en": "Public discussion"
+    }
+  }
+]

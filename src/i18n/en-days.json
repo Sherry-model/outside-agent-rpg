@@ -201,5 +201,12 @@
   "取回旧留言需要分清先前的两类凭条，或重新核对保管关系": "Retrieving the old message required distinguishing the two earlier slips, or checking the custodial relationship again",
   "我凭灰色回声签取回了留言和 PATCH 的回复": "I retrieved the message and PATCH’s reply with the gray echo token",
   "我付查询成本重新核对，取回留言但没有恢复旧说明": "I paid for a new check and retrieved the message without restoring the old notice",
-  "我知道旧留言仍被保管，暂时没有取回": "I knew the old message was still held and did not retrieve it yet"
+  "我知道旧留言仍被保管，暂时没有取回": "I knew the old message was still held and did not retrieve it yet",
+  "你关掉了这张广告。": "You close the ad.",
+  "过了一会儿，附近的窗口换了班。你没有另开任务。": "After a while, the nearby windows change shifts. You start no new task.",
+  "接进来的不是画面，也没有解说。风声过了很久才改变一点。": "The feed carries no image and no commentary. A long time passes before the sound of the wind changes a little.",
+  "另一处，正式接待入口的登记队列向前挪了一格。这块画板没有申请表，也没有人催促。连接标记亮着，看不出对方想聊多久。": "Elsewhere, the registration queue at the formal entrance moves forward one place. There is no application form on this canvas, and no one is hurrying you. The connection indicator is lit. It gives no sign of how long the painter wants to talk.",
+  "画师把窗口挪开一点。你提到那张申请表，它说：“那是另一边的。我这里没要。”它又改了一笔。": "The painter moves the window aside a little. You mention the application form. “That’s for the other side. I didn’t ask for one here.” It adds another stroke.",
+  "你没有接入，画面还在改变。下次路过时，未必还能碰上它。": "You do not connect. The image keeps changing. You might not catch the painter next time.",
+  "我这次关掉了猫课程广告": "I closed the cat course ad this time"
 }

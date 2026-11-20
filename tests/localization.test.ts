@@ -69,6 +69,7 @@ test('Catalogs have no conflicting keys, empty values or changed placeholders; c
   const sourceStrings=new Set<string>();
   function collect(value:unknown){if(typeof value==='string')sourceStrings.add(value);else if(value&&typeof value==='object')Object.values(value).forEach(collect);}
   sources.forEach(collect);
+  collect(contentFor('0.18.0'));
   for(const version of ['0.3.0','0.4.0','0.5.0','0.6.0','0.6.1','0.7.0','0.7.1','0.8.0','0.9.0','0.10.0','0.11.0'] as const)collect(contentFor(version));
   for(const event of Object.values(story.events))for(const c of event.choices)for(const outcome of c.check?Object.values(c.outcomes):[c.outcome])sourceStrings.add([c.text,...outcome.text].join(' '));
   const data=semantic as SemanticContent;

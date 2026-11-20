@@ -7,7 +7,6 @@ import {baseStory,cog,sync,offer,revisit,nodeId} from './helpers/painter-return'
 import {step} from '../src/life/engine';
 import {contentFor,routedContent} from '../src/life/content';
 import {parseSave,createSave,SaveError,LIFE_KEYS} from '../src/life/saves';
-import {SAVE_CONTRACT} from '../src/life/save-contract';
 import {SaveStorage} from '../src/life/save-storage';
 import {canChoose,pending,weight} from '../src/cognition/engine';
 import {memoryCues} from '../src/cognition/guidance';
@@ -110,8 +109,8 @@ test('new observation, summaries and cues stay translated and do not recover fro
  setLocale('en');try{assert.match(painterDisplay(helped().life),/4 Compute/);}finally{setLocale('zh-CN');}
 });
 
-test('r1 remains exact in its frozen archive; r2 refuses it and preserves both original slots',()=>{
- assert.equal(SAVE_CONTRACT.compatibilityId,'outside-life-0.18-r2');const raw=readFileSync('tests/fixtures/painter-r1-72a3063.json','utf8');assert.equal(JSON.parse(raw).compatibilityId,'outside-life-0.18-r1');assert.throws(()=>parseSave(raw,baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
+test('r1 remains exact in its frozen archive; current rules refuse it and preserves both original slots',()=>{
+ const raw=readFileSync('tests/fixtures/painter-r1-72a3063.json','utf8');assert.equal(JSON.parse(raw).compatibilityId,'outside-life-0.18-r1');assert.throws(()=>parseSave(raw,baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
  const archive=readFileSync('versions/OUTSIDE-life-0.18-r1-72a3063.html');assert.equal(createHash('sha256').update(archive).digest('hex'),'8ffc002c70b42f9e2ddc57da261443bc5b4324a80c00e48f80fd16d8a6dd36f8');
  const data=new Map([['outside.life.v2.outside-life-0.18-r1.auto',raw],['outside.life.v2.outside-life-0.18-r1.manual',raw]]),storage={get length(){return data.size},key:(i:number)=>[...data.keys()][i]??null,getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>{data.set(k,v)}};
  const store=new SaveStorage(storage,baseStory);assert(store.startup().error);assert(store.blocked);store.write('auto',offer(),true);for(const slot of ['auto','manual'])assert.equal(data.get('outside.life.v2.outside-life-0.18-r1.'+slot),raw);assert(data.has(LIFE_KEYS.auto));

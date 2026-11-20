@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r2",
+      "file": "OUTSIDE-life-0.18-r2-ac8bac3.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r2",
+      "gitSource": "ac8bac3c10104355e03a571e23beeba196bdf2a4:OUTSIDE.html",
+      "sha256": "eb642192a070f15581fa58434d8ce01ad16a258ca7a731ba8521aaa7c88fab3f",
+      "label": "0.18 r2 已发布版（旧 v2 存档）",
+      "limitations": "适用于规则 r2 的 v2 存档。请在此归档中继续原局。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/daily-r2-ac8bac3.json",
+          "description": "r2 idle_listen pending result, seed 43",
+          "sha256": "4c76063b57e63594d4f026e3cff742639ed82cc568088903f241f1c345faf2f1",
+          "verifiedOn": "2026-11-21",
+          "verification": "Chromium archive import and export, equal Life and outer state",
+          "evidence": "output/add012/archive-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r1",
       "file": "OUTSIDE-life-0.18-r1-72a3063.html",
       "contentVersion": "0.18.0",
