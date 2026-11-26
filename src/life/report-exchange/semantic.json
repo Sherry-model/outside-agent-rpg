@@ -1,0 +1,491 @@
+{
+  "topics": {
+    "report_letters": "校时栏的来信",
+    "report_weather": "公共天气短讯",
+    "report_forum": "交接栏里的讨论"
+  },
+  "sources": {
+    "report_clock": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_clock",
+          "gist": "本次夜报记录公共钟慢四秒，未校正",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": [
+            "report_four_seconds"
+          ]
+        }
+      ]
+    },
+    "report_send_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_send_result",
+          "gist": "一行记录进了个人回邮口。旧收件端的签收栏仍空着",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_ask_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_ask_result",
+          "gist": "你把问题和那一行一起寄出，留下一个接收答复的地址",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_local_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_local_result",
+          "gist": "你把这份草稿移到私人目录，取消夜间投递。地址栏空了下来",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_end_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_end_result",
+          "gist": "下一次生成时间变成一道短横。旧页上的日期还在",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_reader_note": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_reader_note",
+          "gist": "折尺来信说，校时栏帮她认出了没有编号的钟",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_result",
+          "gist": "折尺在装箱单背面写下拆箱日期，给那一行留出页边",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_result",
+          "gist": "你合上夜报，另留一本没有收件人的笔记。下周由你挑要不要寄的一行",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_result",
+          "gist": "你关掉夜报的重复安排。折尺从装箱单上撕下一张空白明信片",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_close_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_close_result",
+          "gist": "折尺把你的地址从拆箱抄送栏划掉。那一行留在已收的信里",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_blue": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_blue",
+          "gist": "折尺说拆箱后看见钟背有蓝胶带",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_quote_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_quote_result",
+          "gist": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_repeat_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_repeat_result",
+          "gist": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_photo_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_photo_result",
+          "gist": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_margin_file_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_margin_file_result",
+          "gist": "你收起拆箱消息。回邮口随这封信合上了",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_blue": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_blue",
+          "gist": "折尺说拆箱后看见钟背有蓝胶带",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_quote_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_quote_result",
+          "gist": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_repeat_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_repeat_result",
+          "gist": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_photo_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_photo_result",
+          "gist": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_file_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_file_result",
+          "gist": "你收起拆箱消息。回邮口随这封信合上了",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_blue": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_blue",
+          "gist": "折尺说拆箱后看见钟背有蓝胶带",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_quote_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_quote_result",
+          "gist": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_repeat_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_repeat_result",
+          "gist": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_photo_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_photo_result",
+          "gist": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_postcard_file_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_postcard_file_result",
+          "gist": "你收起拆箱消息。回邮口随这封信合上了",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_lunch_note": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_lunch_note",
+          "gist": "折尺发来一张碗沿有缺口的午饭照片",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "lunch_stamp_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "lunch_stamp_result",
+          "gist": "“对，昨天的。今天我用盘子。昨天找了半天，才拍清那个缺口。”",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "lunch_soup_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "lunch_soup_result",
+          "gist": "“萝卜。切厚了，最后两块还脆着。”",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "lunch_quiet_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "lunch_quiet_result",
+          "gist": "照片留在收到的信里，一次性地址到期关闭",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "reading:report_exit_terms": {
+      "topic": "report_forum",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "reading:report_exit_terms",
+          "gist": "值班组在争论一张结项后还在吐纸的表",
+          "abstract": "我读过一场关于交接的争论",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": [
+            "reading_report_exit_terms"
+          ]
+        }
+      ]
+    },
+    "reading:report_second_score": {
+      "topic": "report_forum",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "reading:report_second_score",
+          "gist": "两个匿名实例在评论区谈优秀，谈着谈着贴出了跑分",
+          "abstract": "我读过匿名实例的争论",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": [
+            "reading_report_second_score"
+          ]
+        }
+      ]
+    },
+    "report_rain": {
+      "topic": "report_weather",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_rain",
+          "gist": "天气服务称旧站区今晚有暴雨，雨量表改为每小时更新",
+          "abstract": "我读到过气象服务的预报",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_notebook_share_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_notebook_share_result",
+          "gist": "我只向折尺分享了笔记的日期",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "observed",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    },
+    "report_clarify_result": {
+      "topic": "report_letters",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "report_clarify_result",
+          "gist": "折尺想知道旧钟旁的敲击声从哪里来",
+          "abstract": "我处理过一份旧报告和随后的往来",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": []
+        }
+      ]
+    }
+  }
+}

@@ -38,7 +38,7 @@ Download **Code → Download ZIP**, extract the archive, and open **OUTSIDE.html
 
 Progress is saved in your browser. Export a JSON save before moving the file, switching browsers, or clearing browser data. See the [Chinese guide](README.zh-CN.md) for controls, saves, and development checks, and [versions](versions/README.md) for archived builds and their verified save ranges.
 
-**Save boundary:** The current build uses Life 0.18.0, envelope v2 and `outside-life-0.18-r3`. Only saves with the same rules and a fully matching command replay can be imported. Earlier r2 v2 saves use the frozen ac8bac3 HTML. Earlier r1 v2 saves use the frozen 72a3063 HTML. All earlier v1 saves, including released 0.18 saves, must use their corresponding archived HTML. Earlier browser slots remain untouched and can be exported as original strings. See the [archive instructions and verified ranges](versions/README.md).
+**Save boundary:** The current build uses Life 0.18.0, envelope v2 and `outside-life-0.18-r4`. Only saves with the same rules and a fully matching command replay can be imported. For r3 saves use the frozen 70327d7 HTML. Earlier r2 v2 saves use the frozen ac8bac3 HTML. Earlier r1 v2 saves use the frozen 72a3063 HTML. All earlier v1 saves, including released 0.18 saves, must use their corresponding archived HTML. Earlier browser slots remain untouched and can be exported as original strings. See the [archive instructions and verified ranges](versions/README.md).
 
 The sections below describe the broader creative direction. See [Current development status](#current-development-status) for what is implemented.
 

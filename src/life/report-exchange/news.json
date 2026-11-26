@@ -1,0 +1,13 @@
+[
+  {
+    "id": "report_rain",
+    "text": "天气服务称旧站区今晚有暴雨，雨量表改为每小时更新。",
+    "weight": 1,
+    "tags": [],
+    "confidence": "HIGH",
+    "sourceLabel": "校时栏的来信",
+    "kind": "NEWS",
+    "headline": "旧站区暴雨短讯",
+    "truthState": "UNRESOLVED"
+  }
+]

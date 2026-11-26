@@ -14,6 +14,7 @@ export interface AutoCompression {
 export type LifeCommand =
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }
   | { type: 'auto-compress' }
+  | {type:'open-report'}
   | {type:'invitation'; response:'accept'|'decline'}
   | { type: 'choose'; choiceId: string }
   | { type: 'continue' }

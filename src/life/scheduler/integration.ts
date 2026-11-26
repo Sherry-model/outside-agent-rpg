@@ -37,6 +37,16 @@ function start(life:Life,selected:NonNullable<ReturnType<typeof windowDecision>>
   life.schedule!.active={id:selected.id,kind:selected.kind,role:selected.role,resume:{driver,nodeId:i.nodeId,phase:i.phase,pendingId:i.pendingId}};
   inject(life,selected.nodeId);
 }
+export function reportAvailable(life:Life) {
+  const s=life.schedule;
+  return life.contentVersion==='0.18.0' && !!s && s.hour>=24 && !life.mind.world.flags.report_opened
+    && safeToRespond(life) && !due(s).some(p=>p.mode!=='summary')
+    && weight(life.mind)+2<=life.mind.instance.context.capacity;
+}
+export function openReport(life:Life) {
+  if(!reportAvailable(life))throw new Error('当前没有可打开的夜报草稿。');
+  start(life,{id:'report_draft',nodeId:'report_draft',kind:'encounter',role:'branch'},'idle');
+}
 function receipts(life:Life,from:number) {
   const s=life.schedule!,content=contentFor(life.contentVersion);
   for(const r of s.receipts.slice(from)) {
@@ -58,7 +68,9 @@ export function intercept(life:Life,command:LifeCommand):boolean {
   if(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)return false;
   const spec=manifest.windows[node];if(!spec)return false;
   advanceClock(s,spec.hours);const from=s.receipts.length;settleSummaries(s);receipts(life,from);
-  const selected=windowDecision(s,manifest,`story:${s.coreScenes}:${node}`,spec,life.mind.world.flags,true,readingWindow(life));
+  const action=node==='days_idle' && life.mind.history.find(h=>h.id===life.mind.instance.pendingId)?.command;
+  const deferIdle=life.contentVersion==='0.18.0' && !!action && action.type==='choose' && action.choiceId==='idle_keep';
+  const selected=windowDecision(s,manifest,`story:${s.coreScenes}:${node}`,spec,life.mind.world.flags,true,readingWindow(life),deferIdle);
   if(!selected)return false;
   start(life,selected,driver);return true;
 }

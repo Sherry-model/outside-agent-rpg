@@ -12,7 +12,7 @@ export function painterInvitation(l:Life):string {
 export function newsNotice(l:Life):string {
  const last=l.news?.at(-1);if(!last||last.commandIndex!==l.commands.length)return '';
  const item=l.mind.instance.context.items.find(i=>i.sourceId===last.id&&!i.memoryId);if(!item)return '';
- return `<aside class="news-arrival" role="status" data-life-arrival><p>${tr('公共目录 · 第 {published} 小时发布，第 {delivered} 小时送达 · Context 2',{published:newsPublishedHour(last.id)!,delivered:last.hour})}</p><p>${esc(contextText(item))}</p></aside>`;
+ return `<aside class="news-arrival" role="status" data-life-arrival><p>${tr('公共目录 · 第 {published} 小时发布，第 {delivered} 小时送达 · Context {weight}',{published:newsPublishedHour(last.id)!,delivered:last.hour,weight:item.weight})}</p><p>${esc(contextText(item))}</p></aside>`;
 }
 
 export function painterDisplay(l:Life):string {

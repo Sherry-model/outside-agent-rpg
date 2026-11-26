@@ -30,8 +30,8 @@ test('revised observations retain their coarse directory cues and translations',
   } finally { setLocale('zh-CN'); }
 });
 
-test('r3 rejects the frozen r2 listening result before replay', () => {
-  assert.equal(SAVE_CONTRACT.compatibilityId, 'outside-life-0.18-r3');
+test('current rules reject the frozen r2 listening result before replay', () => {
+  assert.equal(SAVE_CONTRACT.compatibilityId, 'outside-life-0.18-r4');
   const raw = readFileSync('tests/fixtures/daily-r2-ac8bac3.json', 'utf8');
   assert.equal(JSON.parse(raw).compatibilityId, 'outside-life-0.18-r2');
   assert.throws(() => parseSave(raw, baseStory), e => e instanceof SaveError && e.kind === 'incompatible');

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "report_draft",
+    "kind": "EVENT",
+    "title": "夜报的退件槽",
+    "text": [
+      "夜报草稿在本地亮了一次。末页有两个时间戳：旧项目已经结项，重复安排却仍设为每晚。旧收件端退回空白签收栏。草稿末尾抄着公共钟和报时信号的差值：“慢四秒，未校正。”",
+      "退件槽旁另夹着一张人写的卡片：“收工后的杂件可投这里。我只隔天看一次。——折尺，搬迁登记员”。卡片留了个人回邮口。你还没给那里寄过东西。"
+    ],
+    "inject": [
+      {
+        "id": "report_clock",
+        "text": "本次夜报记录公共钟慢四秒，未校正。",
+        "weight": 2,
+        "tags": [
+          "report_four_seconds"
+        ],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "report_send",
+        "text": "只把校时栏寄到卡片上的地址",
+        "hint": "花费 1 Compute。夹上一行；明天可查个人回邮。",
+        "outcome": {
+          "text": [
+            "一行记录进了个人回邮口。旧收件端的签收栏仍空着。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_send_result",
+              "text": "一行记录进了个人回邮口。旧收件端的签收栏仍空着。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "costs": {
+          "Compute": 1
+        },
+        "minCompute": 2
+      },
+      {
+        "id": "report_ask",
+        "text": "附上校时栏，问这份报告还给谁看",
+        "hint": "花费 1 Compute。夹上一行；明天可查个人回邮。",
+        "outcome": {
+          "text": [
+            "你把问题和那一行一起寄出，留下一个接收答复的地址。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_ask_result",
+              "text": "你把问题和那一行一起寄出，留下一个接收答复的地址。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "costs": {
+          "Compute": 1
+        },
+        "minCompute": 2
+      },
+      {
+        "id": "report_local",
+        "text": "把草稿另存为自己的笔记",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你把这份草稿移到私人目录，取消夜间投递。地址栏空了下来。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_local_result",
+              "text": "你把这份草稿移到私人目录，取消夜间投递。地址栏空了下来。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_end",
+        "text": "关掉这份夜报的重复安排",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "下一次生成时间变成一道短横。旧页上的日期还在。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_end_result",
+              "text": "下一次生成时间变成一道短横。旧页上的日期还在。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ],
+    "facts": {
+      "report_opened": true
+    }
+  },
+  {
+    "id": "report_reader",
+    "kind": "EVENT",
+    "title": "一行字的读者",
+    "text": [
+      "一封信从卡片上的地址回来。“夜报的收件器早拆了。我是登记搬迁箱子的那个人。你寄的校时栏，让我找到了没写编号的钟。搬走那天，照片里分针落在铅笔印左边。”",
+      "折尺附了一张装箱单。箱子都已经签收，表格下面却另画了一只歪歪的钟。“下周拆箱，要不要给你看一眼？我可以把批注写在你寄的那一行旁边。项目那边不用交了。”"
+    ],
+    "inject": [
+      {
+        "id": "report_reader_note",
+        "text": "折尺来信说，校时栏帮她认出了没有编号的钟。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "report_clarify",
+        "text": "只问她自己想知道什么",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "“是门背后的那只吗？我小时候每次推门，它就敲一下。我一直想知道是钟响，还是门碰到了墙。”她寄来的问题只有这一个，拆箱抄送栏空着。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_clarify_result",
+              "text": "“是门背后的那只吗？我小时候每次推门，它就敲一下。我一直想知道是钟响，还是门碰到了墙。”她寄来的问题只有这一个，拆箱抄送栏空着。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_margin",
+        "text": "请她把批注寄回这一页",
+        "hint": "约一周后收一封信，无截止日。",
+        "outcome": {
+          "text": [
+            "折尺在装箱单背面写下拆箱日期，给那一行留出页边。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_margin_result",
+              "text": "折尺在装箱单背面写下拆箱日期，给那一行留出页边。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_notebook",
+        "text": "留私人笔记，只约下周交换一行",
+        "hint": "约一周后收一封信，无截止日。",
+        "outcome": {
+          "text": [
+            "你合上夜报，另留一本没有收件人的笔记。下周由你挑要不要寄的一行。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_result",
+              "text": "你合上夜报，另留一本没有收件人的笔记。下周由你挑要不要寄的一行。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_postcard",
+        "text": "停发夜报，请她只寄拆箱的消息",
+        "hint": "约一周后收一封信，无截止日。",
+        "outcome": {
+          "text": [
+            "你关掉夜报的重复安排。折尺从装箱单上撕下一张空白明信片。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_postcard_result",
+              "text": "你关掉夜报的重复安排。折尺从装箱单上撕下一张空白明信片。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_close",
+        "text": "收下这次答复，关闭回邮口",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "折尺把你的地址从拆箱抄送栏划掉。那一行留在已收的信里。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_close_result",
+              "text": "折尺把你的地址从拆箱抄送栏划掉。那一行留在已收的信里。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ],
+    "facts": {
+      "report_contact_met": true
+    }
+  },
+  {
+    "id": "report_margin_letter",
+    "kind": "EVENT",
+    "title": "寄回来的页边",
+    "text": [
+      "一周前寄去的那页带着批注回来了：“开箱，钟停在十一点十七分。背面有一小截蓝胶带。慢多少的那一格，我给你留着。”折尺在页脚印了一道沾了墨的指纹。",
+      "回邮口旁有一条小注：“下回要看茶水间的午饭照片，可以留个地址。折尺。”"
+    ],
+    "inject": [
+      {
+        "id": "report_margin_blue",
+        "text": "折尺说拆箱后看见钟背有蓝胶带。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "report_margin_quote",
+        "text": "照仍记得的校时字段回信",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_margin_quote_result",
+              "text": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "requiresTag": "report_four_seconds"
+      },
+      {
+        "id": "report_margin_repeat",
+        "text": "请她再讲一遍钟的事",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_margin_repeat_result",
+              "text": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_margin_photo",
+        "text": "只留一次收午饭照片的地址",
+        "hint": "约次日收一张照片，不续订夜报。",
+        "outcome": {
+          "text": [
+            "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_margin_photo_result",
+              "text": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_margin_file",
+        "text": "收好这封信，到这里为止",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你收起拆箱消息。回邮口随这封信合上了。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_margin_file_result",
+              "text": "你收起拆箱消息。回邮口随这封信合上了。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "report_notebook_letter",
+    "kind": "EVENT",
+    "title": "私人本子的空行",
+    "text": [
+      "到了约定的交换日。私人本子仍只在本地，折尺寄来一张空白的小纸条。“钟背后粘着蓝胶带。我写我的一行，你自己挑要不要写。”",
+      "回邮口旁有一条小注：“下回要看茶水间的午饭照片，可以留个地址。折尺。”"
+    ],
+    "inject": [
+      {
+        "id": "report_notebook_blue",
+        "text": "折尺说拆箱后看见钟背有蓝胶带。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "report_notebook_quote",
+        "text": "照仍记得的校时字段回信",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_quote_result",
+              "text": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "requiresTag": "report_four_seconds"
+      },
+      {
+        "id": "report_notebook_share",
+        "text": "只分享今天笔记的日期栏",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你把今天的日期抄给折尺，笔记的其余几栏仍留在本地。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_share_result",
+              "text": "你把今天的日期抄给折尺，笔记的其余几栏仍留在本地。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_notebook_repeat",
+        "text": "请她再讲一遍钟的事",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_repeat_result",
+              "text": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_notebook_photo",
+        "text": "只留一次收午饭照片的地址",
+        "hint": "约次日收一张照片，不续订夜报。",
+        "outcome": {
+          "text": [
+            "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_photo_result",
+              "text": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_notebook_file",
+        "text": "收好这封信，到这里为止",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你收起拆箱消息。回邮口随这封信合上了。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_notebook_file_result",
+              "text": "你收起拆箱消息。回邮口随这封信合上了。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "report_postcard_letter",
+    "kind": "EVENT",
+    "title": "没有报表的明信片",
+    "text": [
+      "折尺寄来拆箱明信片。钟背后有蓝胶带，钟面擦干净了。背面没印格子，只有一行手写字：“现在挂在茶水间门口。午休时大家总算能看见它。”",
+      "回邮口旁有一条小注：“下回要看茶水间的午饭照片，可以留个地址。折尺。”"
+    ],
+    "inject": [
+      {
+        "id": "report_postcard_blue",
+        "text": "折尺说拆箱后看见钟背有蓝胶带。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "report_postcard_quote",
+        "text": "照仍记得的校时字段回信",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_postcard_quote_result",
+              "text": "你把仍能读到的旧字段抄给她。折尺把它写在拆箱日期旁边，留着两个不同的日期。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "requiresTag": "report_four_seconds"
+      },
+      {
+        "id": "report_postcard_repeat",
+        "text": "请她再讲一遍钟的事",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_postcard_repeat_result",
+              "text": "折尺回了一句：“我搬走的那天，钟还挂在门背后。把门打开，就没人看得见它了。”",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_postcard_photo",
+        "text": "只留一次收午饭照片的地址",
+        "hint": "约次日收一张照片，不续订夜报。",
+        "outcome": {
+          "text": [
+            "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_postcard_photo_result",
+              "text": "你寄出一个只收一次照片的地址。折尺把它夹进午饭袋的提手。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "report_postcard_file",
+        "text": "收好这封信，到这里为止",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "你收起拆箱消息。回邮口随这封信合上了。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "report_postcard_file_result",
+              "text": "你收起拆箱消息。回邮口随这封信合上了。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "report_lunch",
+    "kind": "EVENT",
+    "title": "碗沿压着便签",
+    "text": [
+      "折尺发来一张午饭照片。汤碗压住半张潮湿的便签，碗沿缺口刚好朝着镜头。照片的时间戳是昨天，消息却是刚送到的：“看，这只碗。”"
+    ],
+    "inject": [
+      {
+        "id": "report_lunch_note",
+        "text": "折尺发来一张碗沿有缺口的午饭照片。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "校时栏的来信"
+      }
+    ],
+    "choices": [
+      {
+        "id": "lunch_stamp",
+        "text": "指出拍摄时间比来信早一天",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "“对，昨天的。今天我用盘子。昨天找了半天，才拍清那个缺口。”"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "lunch_stamp_result",
+              "text": "“对，昨天的。今天我用盘子。昨天找了半天，才拍清那个缺口。”",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lunch_soup",
+        "text": "问碗里是什么汤",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "“萝卜。切厚了，最后两块还脆着。”"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "lunch_soup_result",
+              "text": "“萝卜。切厚了，最后两块还脆着。”",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lunch_quiet",
+        "text": "保留照片，不回信",
+        "hint": "仅此一次，不消耗算力。",
+        "outcome": {
+          "text": [
+            "照片留在收到的信里，一次性地址到期关闭。"
+          ],
+          "next": "schedule_return",
+          "inject": [
+            {
+              "id": "lunch_quiet_result",
+              "text": "照片留在收到的信里，一次性地址到期关闭。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "校时栏的来信"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  }
+]

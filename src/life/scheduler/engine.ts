@@ -45,7 +45,7 @@ function charge(s:Schedule,promised:boolean) {
   const b=s.budgets[s.phase];if(b.spent+b.expired<b.limit)b.spent++;else if(promised)b.overdraft++;else throw new Error('偶遇预算不足。');
 }
 /** One decision per declared transition. Rendering and ordinary cognitive commands never call this. */
-export function windowDecision(s:Schedule,m:SchedulerManifest,id:string,spec:WindowSpec,flags:Record<string,boolean>,allowNew=true,reading?:ReadingWindow) {
+export function windowDecision(s:Schedule,m:SchedulerManifest,id:string,spec:WindowSpec,flags:Record<string,boolean>,allowNew=true,reading?:ReadingWindow,deferIdle=false) {
   if(s.processed.includes(id))return null;
   setPhase(s,m,spec.phase,spec.channel);s.processed.push(id);
   const record=(selected:string|null,reason:string)=>{s.decisions.push({window:id,hour:s.hour,scene:s.scenes,selected,reason});};
@@ -72,6 +72,7 @@ export function windowDecision(s:Schedule,m:SchedulerManifest,id:string,spec:Win
   const drawPool=forced?candidates.sort((a,b)=>compare(a.id,b.id)):candidates.length?pool.sort((a,b)=>compare(a.id,b.id)):pool;
   const total=drawPool.reduce((n,e)=>n+e.weight,0),pick=random(s)*total;let weight=0;
   const selected=drawPool.find(e=>(weight+=e.weight)>pick)!;
+  if(deferIdle && selected.id==='chance_idle'){record(null,'adjacent-idle');return null;}
   if(selected.readingThread&&reading)entered(reading,selected.readingThread,true);else miss();
   s.seen.push(selected.id);charge(s,false);record(selected.id,'encounter');
   return {id:selected.id,nodeId:selected.nodeId,kind:'encounter' as const,role:selected.role};

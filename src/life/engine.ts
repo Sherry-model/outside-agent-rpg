@@ -1,3 +1,4 @@
+import {openReport} from './scheduler/integration';
 import {CURRENT_CONTENT_VERSION} from './save-contract';
 import {deliverNews} from './news';
 import {invitation,painterReturn} from './painter-life/integration';
@@ -75,6 +76,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(command));
+  if(command.type==='open-report'){openReport(life);return life;}
   if(command.type==='invitation'){invitation(life,command);return life;}
   if(command.type==='configure-compression'){configureCompression(life,command);return life;}
   if(command.type==='auto-compress'){

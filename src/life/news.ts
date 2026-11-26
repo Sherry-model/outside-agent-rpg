@@ -4,7 +4,7 @@ import {location,scheduled} from './scheduler/integration';
 import {manifestFor} from './scheduler/content';
 import type {Life,LifeCommand} from './types';
 export interface NewsDelivery {id:string;hour:number;scene:number;commandIndex:number}
-const releases=[{id:'painter_move_plan',hour:24},{id:'painter_move_done',hour:96}];
+const releases=[{id:'painter_move_plan',hour:24},{id:'painter_move_done',hour:96},{id:'report_rain',hour:120}];
 /** Only successful authored transitions and legal waits can deliver. No UI or wall clock. */
 export function deliverNews(before:Life,life:Life,command:LifeCommand):void {
  if(life.contentVersion!=='0.18.0'||!life.schedule)return;

@@ -402,5 +402,12 @@
       "painter_life"
     ],
     "readings": []
+  },
+  "report_four_seconds": {
+    "kind": "content",
+    "topics": [
+      "report_letters"
+    ],
+    "readings": []
   }
 }
