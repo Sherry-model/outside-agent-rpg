@@ -29,6 +29,6 @@ export interface Schedule {
   processed:string[]; seen:string[]; commitments:Commitment[];
   decisions:{window:string;hour:number;scene:number;selected:string|null;reason:string}[];
   receipts:{id:string;title:string;text:string;hour:number}[];
-  active?:{id:string;kind:'encounter'|'commitment';role:'daily'|'branch';resume:{driver:'main'|'mind'|'idle';nodeId:string;phase:'event'|'resolution'|'ending';pendingId:string|null}};
+  active?:{id:string;kind:'encounter'|'commitment'|'soup';role:'daily'|'branch';resume:{driver:'main'|'mind'|'idle';nodeId:string;phase:'event'|'resolution'|'ending';pendingId:string|null}};
   waited:boolean;
 }

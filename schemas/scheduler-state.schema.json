@@ -306,7 +306,8 @@
         "kind": {
           "enum": [
             "encounter",
-            "commitment"
+            "commitment",
+            "soup"
           ]
         },
         "role": {

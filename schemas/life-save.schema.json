@@ -412,6 +412,25 @@
                   "type"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "open-soup"
+                  },
+                  "card": {
+                    "enum": [
+                      "boot",
+                      "orders"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "card"
+                ],
+                "additionalProperties": false
               }
             ]
           }

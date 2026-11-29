@@ -1,3 +1,4 @@
+import {soupCards,type SoupCard} from '../frame-soup/content';
 import type {Life,LifeCommand} from '../types';
 import {contentFor} from '../content';
 import {pending,reduce,weight} from '../../cognition/engine';
@@ -32,10 +33,24 @@ function inject(life:Life,nodeId:string) {
   Object.assign(life.mind.world.flags,node.facts??{});
   for(const note of node.inject??[])mind.context.items.push({...structuredClone(note),id:`${note.id}-schedule-${life.commands.length}`,sourceId:nodeId,historyId:`life-${life.commands.length}`,pinned:false});
 }
-function start(life:Life,selected:NonNullable<ReturnType<typeof windowDecision>>,driver:'main'|'mind'|'idle') {
+type SceneSelection = Pick<NonNullable<NonNullable<Life['schedule']>['active']>,'id'|'kind'|'role'> & {nodeId:string};
+function start(life:Life,selected:SceneSelection,driver:'main'|'mind'|'idle') {
   const i=life.mind.instance;
   life.schedule!.active={id:selected.id,kind:selected.kind,role:selected.role,resume:{driver,nodeId:i.nodeId,phase:i.phase,pendingId:i.pendingId}};
   inject(life,selected.nodeId);
+}
+export function soupAvailable(life:Life,card:SoupCard) {
+  return life.contentVersion==='0.18.0' && Object.hasOwn(soupCards,card)
+    && (life.interlude==='active'||life.interlude==='complete')
+    && !life.mind.world.flags['soup_'+card+'_opened'] && safeToRespond(life)
+    && weight(life.mind)+1<=life.mind.instance.context.capacity
+    && !due(life.schedule!).some(p=>p.mode!=='summary');
+}
+export const atSoupTable=(life:Life)=>life.schedule?.active?.kind==='soup';
+export function openSoup(life:Life,card:SoupCard) {
+  if(!soupAvailable(life,card))throw new Error('先处理眼前的事或整理近处，再来开题。');
+  const nodeId='soup_'+card;
+  start(life,{id:nodeId,nodeId,kind:'soup',role:'daily'},'idle');
 }
 export function reportAvailable(life:Life) {
   const s=life.schedule;
@@ -79,14 +94,17 @@ export function finishedScheduled(life:Life,command:LifeCommand) {
 }
 export function finishScheduled(life:Life,replaying=false) {
   const s=life.schedule!,resume=s.active!.resume;
-  completedCore(s,life.mind.instance.nodeId,profileFor(life.contentVersion).threads);
+  if(!atSoupTable(life)){
+    completedCore(s,life.mind.instance.nodeId,profileFor(life.contentVersion).threads);
+    s.scenes++;s.scheduledScenes[s.active!.role]++;
+  }
   life.mind=reduce(contentFor(life.contentVersion),life.mind,{type:'continue'},8192,replaying);
-  s.scenes++;s.scheduledScenes[s.active!.role]++;delete s.active;
+  delete s.active;
   Object.assign(life.mind.instance,{nodeId:resume.nodeId,phase:resume.phase,pendingId:resume.pendingId});
   return resume.driver;
 }
 export function afterScheduledChoice(life:Life,command:LifeCommand) {
-  if(!life.schedule?.active||command.type!=='cognition'||command.command.type!=='choose')return;
+  if(!life.schedule?.active||atSoupTable(life)||command.type!=='cognition'||command.command.type!=='choose')return;
   const id=command.command.choiceId;
   const manifest=manifestFor(life.contentVersion);
   chosen(life.schedule,profileFor(life.contentVersion).threads,life.mind.instance.nodeId,id);
@@ -99,7 +117,7 @@ export function scheduleCommand(life:Life,command:Extract<LifeCommand,{type:'wai
   if(command.type==='respond') {
     if(!safeToRespond(life))throw new Error('先完成眼前的连续场景或整理近处，再处理回信。');
     const p=s.commitments.find(p=>p.id===command.promiseId);
-    let selected:NonNullable<ReturnType<typeof windowDecision>>;
+    let selected:SceneSelection;
     if(p?.mode==='choice')selected=deliverBeforeJump(s,manifest,p.id,readingWindow(life,false));
     else {
       if(!p||!due(s).some(q=>q.id===p.id))throw new Error('这项回应还没有到达。');
