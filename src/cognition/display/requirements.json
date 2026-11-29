@@ -409,5 +409,12 @@
       "report_letters"
     ],
     "readings": []
+  },
+  "shared_eta": {
+    "kind": "content",
+    "topics": [
+      "shared_device"
+    ],
+    "readings": []
   }
 }

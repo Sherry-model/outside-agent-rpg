@@ -1,0 +1,247 @@
+[
+  {
+    "id": "share_housemates",
+    "rootPost": "share_post_human",
+    "alternatePosts": [
+      "share_post_agent"
+    ],
+    "entry": "share_invite",
+    "maxScenes": 3,
+    "phases": [
+      "arrival",
+      "settled",
+      "open"
+    ],
+    "channels": [
+      "public"
+    ],
+    "themeNodes": [],
+    "steps": {
+      "share_invite": {
+        "share_invite_move": {
+          "remaining": 2,
+          "promise": {
+            "id": "share_invite_move_mail",
+            "eventId": "share_handover_move",
+            "fallbackEventId": "share_handover_move",
+            "role": "branch",
+            "title": "小主机移交回报",
+            "afterHours": 24,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_invite_time": {
+          "remaining": 2,
+          "promise": {
+            "id": "share_invite_time_mail",
+            "eventId": "share_handover_time",
+            "fallbackEventId": "share_handover_time",
+            "role": "branch",
+            "title": "小主机移交回报",
+            "afterHours": 24,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_invite_freeze": {
+          "remaining": 2,
+          "promise": {
+            "id": "share_invite_freeze_mail",
+            "eventId": "share_handover_freeze",
+            "fallbackEventId": "share_handover_freeze",
+            "role": "branch",
+            "title": "小主机移交回报",
+            "afterHours": 24,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_invite_leave": {
+          "remaining": 0
+        }
+      },
+      "share_handover_move": {
+        "share_handover_move_return_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_move_return_listen_mail",
+            "eventId": "share_outage_return",
+            "fallbackEventId": "share_outage_return",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_move_return_bye": {
+          "remaining": 0
+        },
+        "share_handover_move_slot_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_move_slot_listen_mail",
+            "eventId": "share_outage_slot",
+            "fallbackEventId": "share_outage_slot",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_move_slot_bye": {
+          "remaining": 0
+        },
+        "share_handover_move_leave": {
+          "remaining": 0
+        }
+      },
+      "share_handover_time": {
+        "share_handover_time_return_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_time_return_listen_mail",
+            "eventId": "share_outage_return",
+            "fallbackEventId": "share_outage_return",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_time_return_bye": {
+          "remaining": 0
+        },
+        "share_handover_time_slot_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_time_slot_listen_mail",
+            "eventId": "share_outage_slot",
+            "fallbackEventId": "share_outage_slot",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_time_slot_bye": {
+          "remaining": 0
+        },
+        "share_handover_time_leave": {
+          "remaining": 0
+        }
+      },
+      "share_handover_freeze": {
+        "share_handover_freeze_return_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_freeze_return_listen_mail",
+            "eventId": "share_outage_return",
+            "fallbackEventId": "share_outage_return",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_freeze_return_bye": {
+          "remaining": 0
+        },
+        "share_handover_freeze_slot_listen": {
+          "remaining": 1,
+          "promise": {
+            "id": "share_handover_freeze_slot_listen_mail",
+            "eventId": "share_outage_slot",
+            "fallbackEventId": "share_outage_slot",
+            "role": "branch",
+            "title": "计划停电当天的消息",
+            "afterHours": 168,
+            "afterScenes": 0,
+            "mode": "choice",
+            "channels": [
+              "public",
+              "mail"
+            ]
+          }
+        },
+        "share_handover_freeze_slot_bye": {
+          "remaining": 0
+        },
+        "share_handover_freeze_leave": {
+          "remaining": 0
+        }
+      },
+      "share_outage_return": {
+        "share_outage_return_lamp": {
+          "remaining": 0
+        },
+        "share_outage_return_turn": {
+          "remaining": 0
+        },
+        "share_outage_return_pause": {
+          "remaining": 0
+        },
+        "share_outage_return_quote": {
+          "remaining": 0
+        },
+        "share_outage_return_watch": {
+          "remaining": 0
+        }
+      },
+      "share_outage_slot": {
+        "share_outage_slot_lamp": {
+          "remaining": 0
+        },
+        "share_outage_slot_turn": {
+          "remaining": 0
+        },
+        "share_outage_slot_pause": {
+          "remaining": 0
+        },
+        "share_outage_slot_quote": {
+          "remaining": 0
+        },
+        "share_outage_slot_watch": {
+          "remaining": 0
+        }
+      }
+    }
+  }
+]

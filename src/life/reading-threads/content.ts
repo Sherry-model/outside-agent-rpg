@@ -17,7 +17,7 @@ export function validateReadingProfile(p:ReadingProfile,base:Content,version:Lif
     for(const c of n.choices){if(choices.has(c.id))throw new Error('阅读选项 ID 重复。');choices.add(c.id);}
   }
   for(const t of p.threads){
-    if(threadIds.has(t.id)||!posts.has(t.rootPost)||!Number.isInteger(t.maxScenes)||t.maxScenes<1||t.maxScenes>5||!t.phases.length||t.phases.some(p=>!['arrival','settled','open'].includes(p))||!t.channels.length||t.channels.some(c=>c!=='public'))throw new Error('阅读支线入口定义无效。');
+    if(threadIds.has(t.id)||[t.rootPost,...(t.alternatePosts??[])].some(id=>!posts.has(id))||!Number.isInteger(t.maxScenes)||t.maxScenes<1||t.maxScenes>5||!t.phases.length||t.phases.some(p=>!['arrival','settled','open'].includes(p))||!t.channels.length||t.channels.some(c=>c!=='public'))throw new Error('阅读支线入口定义无效。');
     threadIds.add(t.id);
     if(t.themeNodes.some(id=>!base.nodes.some(n=>n.id===id)))throw new Error('阅读支线主题节点不存在。');
     const visiting=new Set<string>(),depths=new Map<string,number>();

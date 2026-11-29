@@ -1,3 +1,4 @@
+import sharedPosts from './shared-computer/reading.json';
 import reportPosts from './report-exchange/reading.json';
 import Ajv from 'ajv';
 import raw from './reading.json';
@@ -34,7 +35,7 @@ export const library = parseReading({...raw,version:'0.4.0',sections,entries:[..
 const dailyLibrary = parseReading({...library,entries:[...library.entries,...dailyForum]});
 const publicationLibrary=parseReading({...dailyLibrary,entries:[...dailyLibrary.entries,...publications.posts]});
 const inquiryLibrary=parseReading({...publicationLibrary,entries:[...publicationLibrary.entries,...selfInquiry]});
-const reportLibrary=parseReading({...inquiryLibrary,entries:[...inquiryLibrary.entries,...reportPosts]});
+const reportLibrary=parseReading({...inquiryLibrary,entries:[...inquiryLibrary.entries,...reportPosts,...sharedPosts]});
 export const libraryFor = (version:Life['contentVersion']) => version==='0.18.0'?reportLibrary:(version==='0.16.0'||version==='0.17.0')?inquiryLibrary:hasPublications(version)?publicationLibrary:(version==='0.11.0'||version==='0.12.0'||version==='0.13.0'||version==='0.14.0')?dailyLibrary:library;
 const communityPages=parseReading({...raw,version:'0.4.0',sections,entries:currentPages}).entries;
 // Used only to validate local bookmark preferences; game availability is readingEntries.

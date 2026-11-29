@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r4",
+      "file": "OUTSIDE-life-0.18-r4-0bf48d2.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r4",
+      "gitSource": "0bf48d26f19e12fa6b4d5613966b7ccf9b33623e:OUTSIDE.html",
+      "sha256": "6b562f831ca1490936c0e909622ebf0e9eed614fe10602701a18c5639f3f08a0",
+      "label": "0.18 r4 已发布版（旧 v2 存档）",
+      "limitations": "适用于规则 r4 的 v2 存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/shared-r4-0bf48d2.json",
+          "sha256": "8dd7ae371338fba8a055288a393cc7129c8406b75168ca691f6de2b7c63a8af0",
+          "description": "r4 life before opening the night report",
+          "verifiedOn": "2026-11-29",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/shared/r4-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r3",
       "file": "OUTSIDE-life-0.18-r3-70327d7.html",
       "contentVersion": "0.18.0",

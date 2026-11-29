@@ -1,0 +1,548 @@
+{
+  "topics": {
+    "shared_device": "借来的电脑",
+    "shared_human": "被借走的小主机",
+    "shared_agent": "杯垫与拔掉的线",
+    "shared_mod": "合并楼的备用插口"
+  },
+  "sources": {
+    "share_invite_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_invite_obs",
+          "gist": "借用消息只写临时 fallback；今天的清单上已有三项服务。",
+          "abstract": "共居人的设备清单",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_invite_move_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_invite_move_result",
+          "gist": "双方约好先查能迁走的服务。",
+          "abstract": "共居人的设备清单",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_invite_time_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_invite_time_result",
+          "gist": "双方约好按游戏时段核对。",
+          "abstract": "共居人的设备清单",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_invite_freeze_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_invite_freeze_result",
+          "gist": "两人同意暂停追加依赖，按原清单交接。",
+          "abstract": "共居人的设备清单",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_invite_leave_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_invite_leave_result",
+          "gist": "我没有加入设备协调。",
+          "abstract": "共居人的设备清单",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_move_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_obs",
+          "gist": "移交截图里，释放提示曾写“三十八秒”。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": [
+            "shared_eta"
+          ]
+        }
+      ]
+    },
+    "share_handover_move_return_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_return_listen_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_move_return_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_return_bye_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_move_slot_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_slot_listen_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_move_slot_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_slot_bye_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_move_leave_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_move_leave_result",
+          "gist": "两人自己接着谈，今晚先留给游戏。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_time_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_obs",
+          "gist": "移交截图里，释放提示曾写“三十八秒”。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": [
+            "shared_eta"
+          ]
+        }
+      ]
+    },
+    "share_handover_time_return_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_return_listen_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_time_return_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_return_bye_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_time_slot_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_slot_listen_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_time_slot_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_slot_bye_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_time_leave_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_time_leave_result",
+          "gist": "两人自己接着谈，今晚先留给游戏。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_freeze_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_obs",
+          "gist": "移交截图里，释放提示曾写“三十八秒”。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 4,
+          "tags": [
+            "shared_eta"
+          ]
+        }
+      ]
+    },
+    "share_handover_freeze_return_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_return_listen_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_freeze_return_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_return_bye_result",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_freeze_slot_listen_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_slot_listen_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_freeze_slot_bye_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_slot_bye_result",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_handover_freeze_leave_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_handover_freeze_leave_result",
+          "gist": "两人自己接着谈，今晚先留给游戏。",
+          "abstract": "小主机的移交截图",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_obs",
+          "gist": "电脑已归还；agent 改用低速节点。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_lamp_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_lamp_result",
+          "gist": "灯亮了，NAS 同步推迟。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_turn_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_turn_result",
+          "gist": "双方轮流用电，缝线和同步都等了一会儿。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_pause_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_pause_result",
+          "gist": "例行索引暂停到早晨。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_quote_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_quote_result",
+          "gist": "我们提起那次释放提示，两人把下一次切换约在缝完这针。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_return_watch_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_return_watch_result",
+          "gist": "两人暂停手头的事，等短停电过去。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_obs": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_obs",
+          "gist": "电脑只在可撤回的夜间时段借出。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_lamp_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_lamp_result",
+          "gist": "灯亮了，NAS 同步推迟。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_turn_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_turn_result",
+          "gist": "双方轮流用电，缝线和同步都等了一会儿。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_pause_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_pause_result",
+          "gist": "例行索引暂停到早晨。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_quote_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_quote_result",
+          "gist": "我们提起那次释放提示，两人把下一次切换约在缝完这针。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "share_outage_slot_watch_result": {
+      "topic": "shared_device",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "share_outage_slot_watch_result",
+          "gist": "两人暂停手头的事，等短停电过去。",
+          "abstract": "短停电时的两条消息",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "reading:share_post_human": {
+      "topic": "shared_human",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "reading_share_post_human",
+          "gist": "人类贴出了小主机的借条，还有一张贴在 UPS 上的便签。",
+          "abstract": "被借走的小主机",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "reading:share_post_agent": {
+      "topic": "shared_agent",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "reading_share_post_agent",
+          "gist": "共居 agent 给上一篇补了拔线、杯子和温度的另一面。",
+          "abstract": "杯垫与拔掉的线",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "reading:share_post_mod": {
+      "topic": "shared_mod",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "reading_share_post_mod",
+          "gist": "管理员把两位共居人的争执并在一页，选留八轮来回。",
+          "abstract": "合并楼的备用插口",
+          "epistemic": "reported",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    }
+  }
+}

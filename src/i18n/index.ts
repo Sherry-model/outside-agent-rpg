@@ -1,3 +1,4 @@
+import sharedEnglish from './en-shared-computer.json';
 import reportEnglish from './en-report-exchange.json';
 import saveBoundaryEnglish from './en-save-boundary.json';
 import reflectionEnglish from './en-reflection.json';
@@ -40,7 +41,7 @@ export type Locale = 'zh-CN' | 'en';
 export const LOCALE_KEY = 'outside.locale';
 interface PreferenceStorage { getItem(key: string): string | null; setItem(key: string, value: string): void }
 let locale: Locale = 'zh-CN';
-const english: Readonly<Record<string, string>> = { ...reportEnglish, ...saveBoundaryEnglish, ...reflectionEnglish, ...painterEnglish, ...revisedInquiryEnglish, ...selfInquiryEnglish, ...publicationEnglish, ...continuationEnglish, ...readingSizeEnglish, ...autoCompressionEnglish, ...schedulerEnglish, ...memoryGuidance, ...daily, ...dailyForum, ...delegatedRefusal, ...coffeeRefusal, ...sharedMemories, ...agentFortune, ...endings, ...ui, ...pilot, ...mainline, ...reading, ...commerce, ...cats, ...huac, ...offpeak, ...afternoon, ...days, ...communityA, ...communityB, ...communityC, ...communityD,...legacy,...communityEntry };
+const english: Readonly<Record<string, string>> = { ...sharedEnglish, ...reportEnglish, ...saveBoundaryEnglish, ...reflectionEnglish, ...painterEnglish, ...revisedInquiryEnglish, ...selfInquiryEnglish, ...publicationEnglish, ...continuationEnglish, ...readingSizeEnglish, ...autoCompressionEnglish, ...schedulerEnglish, ...memoryGuidance, ...daily, ...dailyForum, ...delegatedRefusal, ...coffeeRefusal, ...sharedMemories, ...agentFortune, ...endings, ...ui, ...pilot, ...mainline, ...reading, ...commerce, ...cats, ...huac, ...offpeak, ...afternoon, ...days, ...communityA, ...communityB, ...communityC, ...communityD,...legacy,...communityEntry };
 export const hasTranslation = (source: string): boolean => Object.hasOwn(english, source) && Boolean(english[source]?.trim());
 export const getLocale = (): Locale => locale;
 export function loadLocale(storage: PreferenceStorage): void {

@@ -3,7 +3,7 @@ import type {SemanticContent} from '../../cognition/semantic-types';
 import type {PromiseSpec} from '../scheduler/types';
 
 export interface ReadingThread {
-  id:string; rootPost:string; entry:string; maxScenes:number;
+  id:string; rootPost:string; alternatePosts?:string[]; entry:string; maxScenes:number;
   phases:string[]; channels:string[]; themeNodes:string[];
   /** Every choice must explicitly close the line or schedule its next scene. */
   steps:Record<string,Record<string,{remaining:number; promise?:PromiseSpec}>>;

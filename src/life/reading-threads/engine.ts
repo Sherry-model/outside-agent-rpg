@@ -15,7 +15,7 @@ export function fits(w:ReadingWindow,node:string) {
 export function eligible(s:Schedule,w:ReadingWindow,id:string):boolean {
   const r=w.state,t=w.threads.find(t=>t.id===id);
   return w.entrances!==false&&!!t&&!r.active&&!r.closed.includes(id)&&r.entrances<2&&r.shown+r.reserved+t.maxScenes<=5
-    &&r.opened[t.rootPost]!==undefined&&s.coreScenes-r.opened[t.rootPost]>=1
+    &&[t.rootPost,...(t.alternatePosts??[])].some(post=>r.opened[post]!==undefined && s.coreScenes-r.opened[post]>=1)
     &&(r.themes[id]===undefined||s.coreScenes-r.themes[id]>=2)&&fits(w,t.entry);
 }
 export function entered(w:ReadingWindow,id:string,first:boolean) {
@@ -37,7 +37,7 @@ export function withReadingSchedule(base:SchedulerManifest,p:ReadingProfile):Sch
   const m=structuredClone(base);
   for(const t of p.threads){
     if(m.encounters.some(e=>e.id===t.id))throw new Error('阅读支线与现有偶遇 ID 重复。');
-    m.encounters.push({id:t.id,nodeId:t.entry,sourceIds:[t.rootPost],role:'branch',weight:1,phases:t.phases,channels:t.channels,readingThread:t.id});
+    m.encounters.push({id:t.id,nodeId:t.entry,sourceIds:[t.rootPost,...(t.alternatePosts??[])],role:'branch',weight:1,phases:t.phases,channels:t.channels,readingThread:t.id});
     for(const actions of Object.values(t.steps))for(const [choice,a] of Object.entries(actions))if(a.promise){
       if(m.promises[choice])throw new Error('阅读支线选择与现有承诺重复。');
       if(Object.values(m.promises).flat().some(q=>q.id===a.promise!.id))throw new Error('阅读支线与现有承诺 ID 重复。');

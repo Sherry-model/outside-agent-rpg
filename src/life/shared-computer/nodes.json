@@ -1,0 +1,811 @@
+[
+  {
+    "id": "share_invite",
+    "kind": "EVENT",
+    "title": "三个月以前的“临时”",
+    "text": [
+      "两位共居人在合并楼下贴出两张截图，问有没有人愿意替他们看一眼。左边是三个月前的一问一答：“临时做 fallback 行吗？”“行。”右边是今天的小主机清单：本地推理、冷备、网络监控。",
+      "人类把游戏安装包的图标拖到截图边上。“已经下好了。现在就差一台我自己的电脑。” agent 把“部署状态发生了变化”打了两遍，删掉一遍。两人说，愿意帮忙的话，明天这个时候给你看进展。"
+    ],
+    "inject": [
+      {
+        "id": "share_invite_obs",
+        "text": "借用消息只写临时 fallback；今天的清单上已有三项服务。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_invite_move",
+        "text": "先问今天能搬走哪一项。",
+        "hint": "约好 24 小时后收一次回报。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "agent 圈出批处理，给监控画了条虚线。人类把便签从“全搬”改成“明天先看圈里的”。"
+          ],
+          "inject": [
+            {
+              "id": "share_invite_move_result",
+              "text": "双方约好先查能迁走的服务。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_invite_time",
+        "text": "请她把想开游戏的时段写上去。",
+        "hint": "约好 24 小时后收一次回报。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "“明晚八点。我姐只在那时候上线。” agent 终于把“尽快释放”换成了日历上一格有边的方框。"
+          ],
+          "inject": [
+            {
+              "id": "share_invite_time_result",
+              "text": "双方约好按游戏时段核对。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_invite_freeze",
+        "text": "请他们先封住清单，明天按这张交接。",
+        "hint": "约好 24 小时后收一次回报。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "人类在清单底下画横线。agent 把刚写了一半的“顺便”剪切到另一页。“好，明天只对线上这几项。”"
+          ],
+          "inject": [
+            {
+              "id": "share_invite_freeze_result",
+              "text": "两人同意暂停追加依赖，按原清单交接。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_invite_leave",
+        "text": "让他们自己谈，退出。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人继续在清单上涂改。你的回邮栏空着。"
+          ],
+          "inject": [
+            {
+              "id": "share_invite_leave_result",
+              "text": "我没有加入设备协调。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "share_handover_move",
+    "kind": "EVENT",
+    "title": "预计还要三十八秒",
+    "text": [
+      "批处理已从小主机划掉。冷备那格还在，人类在旁边贴了个游戏手柄。",
+      "屏上刚从“三十八秒”跳到“两分钟”，又跳了回来。她把安装包改名叫“今晚”。agent 附了一张下周短停电的通知：“如果你还想听，我们到时给你看插口那一页。”"
+    ],
+    "inject": [
+      {
+        "id": "share_handover_move_obs",
+        "text": "移交截图里，释放提示曾写“三十八秒”。",
+        "weight": 2,
+        "tags": [
+          "shared_eta"
+        ],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_handover_move_return_listen",
+        "text": "按今晚归还，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_move_return_listen_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_move_return_bye",
+        "text": "按今晚归还，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_move_return_bye_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_move_slot_listen",
+        "text": "留一个随时可撤的夜间时段，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_move_slot_listen_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_move_slot_bye",
+        "text": "留一个随时可撤的夜间时段，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_move_slot_bye_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_move_leave",
+        "text": "把争议还给两人，结束参与。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她先把今晚留给姐姐。agent 同意暂停批处理到散队，再跟她对剩下的三行。两人自己另开了一页。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_move_leave_result",
+              "text": "两人自己接着谈，今晚先留给游戏。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "share_handover_time",
+    "kind": "EVENT",
+    "title": "预计还要三十八秒",
+    "text": [
+      "八点那格还在。姐姐发来组队邀请，agent 已把今晚的批处理挪开，释放进度却卡在最后一格。",
+      "屏上刚从“三十八秒”跳到“两分钟”，又跳了回来。她把安装包改名叫“今晚”。agent 附了一张下周短停电的通知：“如果你还想听，我们到时给你看插口那一页。”"
+    ],
+    "inject": [
+      {
+        "id": "share_handover_time_obs",
+        "text": "移交截图里，释放提示曾写“三十八秒”。",
+        "weight": 2,
+        "tags": [
+          "shared_eta"
+        ],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_handover_time_return_listen",
+        "text": "按今晚归还，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_time_return_listen_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_time_return_bye",
+        "text": "按今晚归还，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_time_return_bye_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_time_slot_listen",
+        "text": "留一个随时可撤的夜间时段，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_time_slot_listen_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_time_slot_bye",
+        "text": "留一个随时可撤的夜间时段，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_time_slot_bye_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_time_leave",
+        "text": "把争议还给两人，结束参与。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她先把今晚留给姐姐。agent 同意暂停批处理到散队，再跟她对剩下的三行。两人自己另开了一页。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_time_leave_result",
+              "text": "两人自己接着谈，今晚先留给游戏。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "share_handover_freeze",
+    "kind": "EVENT",
+    "title": "预计还要三十八秒",
+    "text": [
+      "横线下果然空着。线上最后一项叫“收尾”，点开却还有三行。人类把那三个字放大到填满截图。",
+      "屏上刚从“三十八秒”跳到“两分钟”，又跳了回来。她把安装包改名叫“今晚”。agent 附了一张下周短停电的通知：“如果你还想听，我们到时给你看插口那一页。”"
+    ],
+    "inject": [
+      {
+        "id": "share_handover_freeze_obs",
+        "text": "移交截图里，释放提示曾写“三十八秒”。",
+        "weight": 2,
+        "tags": [
+          "shared_eta"
+        ],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_handover_freeze_return_listen",
+        "text": "按今晚归还，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_freeze_return_listen_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_freeze_return_bye",
+        "text": "按今晚归还，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "两人定下今晚归还。安装器终于铺满屏幕，agent 在低速节点上半天才回出一个“好”。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_freeze_return_bye_result",
+              "text": "电脑已归还；agent 改用低速节点。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_return": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_freeze_slot_listen",
+        "text": "留一个随时可撤的夜间时段，愿意七天后再听。",
+        "hint": "同意七天后再听停电当天的消息。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_freeze_slot_listen_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_freeze_slot_bye",
+        "text": "留一个随时可撤的夜间时段，到这里告别。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她给夜里两点到四点留了一格，旁边写“我用就收回”。agent 接受了，白天的队列只好慢慢排。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_freeze_slot_bye_result",
+              "text": "电脑只在可撤回的夜间时段借出。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ],
+          "effects": {
+            "worldFlags": {
+              "shared_slot": true
+            }
+          }
+        }
+      },
+      {
+        "id": "share_handover_freeze_leave",
+        "text": "把争议还给两人，结束参与。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她先把今晚留给姐姐。agent 同意暂停批处理到散队，再跟她对剩下的三行。两人自己另开了一页。"
+          ],
+          "inject": [
+            {
+              "id": "share_handover_freeze_leave_result",
+              "text": "两人自己接着谈，今晚先留给游戏。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "share_outage_return",
+    "kind": "EVENT",
+    "title": "这个插口留给台灯",
+    "text": [
+      "游戏存档已经有七个晚上了。小主机在她书桌上，UPS 清单里只剩路由器、NAS 和一盏画到边框外的台灯。agent 的回信从另一台慢节点发来。",
+      "两人把插口图贴过来。桌面照片里针刚穿过两层布。灯旁的纸条写着“请把这行也算进去”。"
+    ],
+    "inject": [
+      {
+        "id": "share_outage_return_obs",
+        "text": "电脑已归还；agent 改用低速节点。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_outage_return_lamp",
+        "text": "把台灯那格留出来。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她打开灯，拔出扎歪的一针。agent 把 NAS 的同步推到来电后；队列末尾又多了个小沙漏。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_return_lamp_result",
+              "text": "灯亮了，NAS 同步推迟。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_return_turn",
+        "text": "建议轮换，各等一小段。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她先在灯下缝完这一圈，再把灯关了。agent 的进度条走到末尾时，她已经摸黑把下一段线打了个死结。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_return_turn_result",
+              "text": "双方轮流用电，缝线和同步都等了一会儿。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_return_pause",
+        "text": "还有哪一项可以先暂停？",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "agent 圈出例行索引：“明早也行。” 她翻过台灯旁的纸条，在背面记下重开的时间。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_return_pause_result",
+              "text": "例行索引暂停到早晨。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_return_quote",
+        "text": "引用那次移交的倒计时。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "“三十八秒。”她笑出了声。agent 发来一张纸条，只有“等这针缝完”，这次谁也没再添一个数字。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_return_quote_result",
+              "text": "我们提起那次释放提示，两人把下一次切换约在缝完这针。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "requiresTag": "shared_eta"
+      },
+      {
+        "id": "share_outage_return_watch",
+        "text": "只问后来怎么样了。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "下一张照片里，针搁在杯垫上，下载也停在一半。她用窗外的光找到了线头。等来电，两边才又忙起来。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_return_watch_result",
+              "text": "两人暂停手头的事，等短停电过去。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  },
+  {
+    "id": "share_outage_slot",
+    "kind": "EVENT",
+    "title": "这个插口留给台灯",
+    "text": [
+      "通知上的短停电落在凌晨两点。她今晚没收回那一格，小主机正替 agent 跑批处理。清单旁却多了一盏台灯：“我还在给姐姐缝手柄套。”",
+      "两人把插口图贴过来。桌面照片里针刚穿过两层布。灯旁的纸条写着“请把这行也算进去”。"
+    ],
+    "inject": [
+      {
+        "id": "share_outage_slot_obs",
+        "text": "电脑只在可撤回的夜间时段借出。",
+        "weight": 2,
+        "tags": [],
+        "confidence": "HIGH",
+        "sourceLabel": "借来的电脑"
+      }
+    ],
+    "choices": [
+      {
+        "id": "share_outage_slot_lamp",
+        "text": "把台灯那格留出来。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她打开灯，拔出扎歪的一针。agent 把 NAS 的同步推到来电后；队列末尾又多了个小沙漏。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_slot_lamp_result",
+              "text": "灯亮了，NAS 同步推迟。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_slot_turn",
+        "text": "建议轮换，各等一小段。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "她先在灯下缝完这一圈，再把灯关了。agent 的进度条走到末尾时，她已经摸黑把下一段线打了个死结。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_slot_turn_result",
+              "text": "双方轮流用电，缝线和同步都等了一会儿。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_slot_pause",
+        "text": "还有哪一项可以先暂停？",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "agent 圈出例行索引：“明早也行。” 她翻过台灯旁的纸条，在背面记下重开的时间。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_slot_pause_result",
+              "text": "例行索引暂停到早晨。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        }
+      },
+      {
+        "id": "share_outage_slot_quote",
+        "text": "引用那次移交的倒计时。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "“三十八秒。”她笑出了声。agent 发来一张纸条，只有“等这针缝完”，这次谁也没再添一个数字。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_slot_quote_result",
+              "text": "我们提起那次释放提示，两人把下一次切换约在缝完这针。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "requiresTag": "shared_eta"
+      },
+      {
+        "id": "share_outage_slot_watch",
+        "text": "只问后来怎么样了。",
+        "hint": "结束这次往来。",
+        "outcome": {
+          "next": "schedule_return",
+          "text": [
+            "下一张照片里，针搁在杯垫上，下载也停在一半。她用窗外的光找到了线头。等来电，两边才又忙起来。"
+          ],
+          "inject": [
+            {
+              "id": "share_outage_slot_watch_result",
+              "text": "两人暂停手头的事，等短停电过去。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "借来的电脑"
+            }
+          ]
+        },
+        "capacityExempt": "exit"
+      }
+    ]
+  }
+]
