@@ -34,14 +34,14 @@ export class SaveStorage {
   }catch(error){this.blocked=true;return {save:null,error:error as Error};}
  }
  write(slot:SaveSlot,life:Life,explicit=false):LifeSave{
-  if(this.blocked&&!explicit)throw new SaveError('storage','自动写入已暂停；请先处理保留原档。');
+  if(this.blocked&&!explicit)throw new SaveError('storage','自动保存已暂停。请导入备份或开始新局。');
   const save=createSave(life),next=JSON.stringify(save),key=LIFE_KEYS[slot];
   try{
    const old=this.storage.getItem(key);
    if(old!==null){
     let valid=true;try{parseSave(old,this.story);}catch{valid=false;}
     if(!valid){
-     if(!explicit){if(slot==='auto')this.blocked=true;throw new SaveError('storage','当前槽无法载入，自动写入已暂停；请导出原档。');}
+     if(!explicit){if(slot==='auto')this.blocked=true;throw new SaveError('storage','本局进度无法读取，自动保存已暂停。');}
      let backup='';for(let n=0;n<1000;n++){const candidate=`${RECOVERY_PREFIX}${slot}.${Date.now()}.${n}`;if(this.storage.getItem(candidate)===null){backup=candidate;break;}}
      if(!backup)throw new Error('no recovery key');
      this.storage.setItem(backup,old);

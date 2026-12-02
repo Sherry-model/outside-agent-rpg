@@ -14,7 +14,7 @@ import { getAvailability, getCheckTarget, availabilityIssues } from './engine/ga
 import { RESOURCE_KEYS, type GameState, type Resource, type StoryEvent } from './engine/types';
 import { createSave, importSaveFile } from './life/saves';
 import { SaveStorage, type EnumerableStorage } from './life/save-storage';
-import { archiveHelp, rawRecordsView, downloadRaw, saveErrorView, saveErrorText } from './life/save-ui';
+import { saveErrorView, saveErrorText } from './life/save-ui';
 import { available, createLife, step, episodeActive, totalTurn as lifeTurn, readingAvailable, daysReading, newReadingAllowed } from './life/engine';
 import { contentFor } from './life/content';
 import {painterRoutes} from './life/painter-life/content';
@@ -138,7 +138,7 @@ function protocolContent() {
 function render() {
   if(saveStore.blocked){
     syncLocaleDocument();
-    app.innerHTML=`<main class="save-recovery content"><h1 id="recovery-title" tabindex="-1">${tr('记录未载入')}</h1>${localeControl()}${saveErrorView(storageError)}<p>${tr('普通游戏操作已暂停。请导出原档，或明确开始本版本新局。')}</p><button class="primary" data-action="confirm-restart">${tr('开始本版本新局')}</button><button class="secondary" data-action="saves">${tr('存档与导入')}</button>${hasSession?`<button class="secondary" data-action="export">${tr("导出当前局")}</button>`:''}${rawRecordsView(saveStore,'data-action')}${archiveHelp()}</main><dialog id="modal" aria-labelledby="modal-title"></dialog><div class="toast" role="status"></div>`;
+    app.innerHTML=`<main class="save-recovery content"><h1 id="recovery-title" tabindex="-1">${tr('记录未载入')}</h1>${localeControl()}${saveErrorView(storageError)}<button class="primary" data-action="confirm-restart">${tr('开始新局')}</button><button class="secondary" data-action="saves">${tr('存档与导入')}</button>${hasSession?`<button class="secondary" data-action="export">${tr("导出当前局")}</button>`:''}</main><dialog id="modal" aria-labelledby="modal-title"></dialog><div class="toast" role="status"></div>`;
     return;
   }
   guide.reconcile(life.mind);
@@ -170,12 +170,10 @@ function dialog(content:string) {
   modal.showModal();
 }
 function saveDialog(message='',error?:unknown) {
-  const currentEvent=activeStory().events[state.currentEventId];
-  const currentEnding=state.phase==='ending' ? currentEvent.ending : undefined;
   let manualText='尚无手动快照'; let autoText='尚无自动进度'; let hasManual=false;
   try { const save=saveStore.read('manual'); if(save) { manualText=t('{title} · 第 {turn} 次决定',{title:t(storyForLife(story,save.life.contentVersion).events[save.state.currentEventId].title),turn:save.state.turn}); hasManual=true; } } catch { manualText='快照无法读取，可导入 JSON 恢复'; }
   try { const save=saveStore.read('auto'); if(save) autoText=`${t(storyForLife(story,save.life.contentVersion).events[save.state.currentEventId].title)} · ${t(save.state.phase==='resolution'?'结算已保存':'进度已保存')}`; } catch { autoText='自动进度无法读取'; }
-  const content=`<p class="eyebrow">LOCAL MEMORY / SNAPSHOTS</p><h2 id="modal-title">${tr("保留这个自己")}</h2><p class="modal-intro">${tr("自动进度跟随每次决定。手动快照由你选择何时覆盖。")}</p><div class="save-slot"><div><span class="eyebrow">AUTO / ${tr("自动进度")}</span><p>${tr(autoText)}</p></div><span class="slot-mark">↻</span></div><div class="save-slot"><div><span class="eyebrow">MANUAL / ${tr("手动快照")}</span><p>${tr(manualText)}</p></div></div><div class="modal-actions"><button class="primary" data-action="save-manual" ${saveStore.blocked&&!hasSession?'disabled':''}>${tr(hasManual?'覆盖手动快照':'建立手动快照')}</button><button class="secondary" data-action="load-manual" ${hasManual?'':'disabled'}>${tr("读取快照")}</button></div><div class="file-actions"><button class="text-button" data-action="export" ${saveStore.blocked&&!hasSession?'disabled':''}>↓ ${tr("导出本局 JSON")}</button><label class="text-button file-label" tabindex="0">↑ ${tr("导入 JSON")}<input id="import-save" type="file" accept=".json,application/json" /></label></div><p class="export-scope storage-note">${tr("仅导出当前这一局的进度与已抵达的结局，不汇总此前各局。")}${currentEnding?`<br><strong>${tr("本局结局：")}${tr(currentEvent.title)} / ${esc(currentEnding.code)}</strong>`:''}</p><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}${rawRecordsView(saveStore,'data-action')}${archiveHelp()}<p class="storage-note">${tr("仅保存在当前浏览器。本地文件的存储可能受浏览器限制，建议导出备份。")}</p><button class="restart-link" data-action="restart">↻ ${tr("重新开始一个实例")}</button>`;
+  const content=`<h2 id="modal-title">${tr("存档")}</h2><button class="secondary" data-action="restart">${tr("开始新局")}</button><div class="save-slot"><div><span class="eyebrow">AUTO / ${tr("自动进度")}</span><p>${tr(autoText)}</p></div><span class="slot-mark">↻</span></div><div class="save-slot"><div><span class="eyebrow">MANUAL / ${tr("手动快照")}</span><p>${tr(manualText)}</p></div></div><div class="modal-actions"><button class="primary" data-action="save-manual" ${saveStore.blocked&&!hasSession?'disabled':''}>${tr(hasManual?'覆盖手动快照':'建立手动快照')}</button><button class="secondary" data-action="load-manual" ${hasManual?'':'disabled'}>${tr("读取快照")}</button></div><div class="file-actions"><button class="text-button" data-action="export" ${saveStore.blocked&&!hasSession?'disabled':''}>↓ ${tr("导出本局 JSON")}</button><label class="text-button file-label" tabindex="0">↑ ${tr("导入 JSON")}<input id="import-save" type="file" accept=".json,application/json" /></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}`;
   const modal=app.querySelector<HTMLDialogElement>('#modal')!;
   if(modal.open) modal.innerHTML=`<button class="modal-close" data-action="close" aria-label="${tr("关闭弹窗")}">×</button>${content}`; else dialog(content);
 }
@@ -205,7 +203,6 @@ function handleAction(action:string) {
   else if(action==='restart') restartDialog();
   else if(action==='confirm-restart') { replaceCurrent(createLife(story,seed())); }
   else if(action==='export') exportSave();
-  else if(action.startsWith('raw-')) downloadRaw(saveStore,decodeURIComponent(action.slice(4)));
   else if(action==='save-manual') { saveStore.write('manual',life,true); saveDialog('手动快照已保存。'); }
   else if(action==='load-manual') { const save=saveStore.read('manual'); if(save) { restore(save); } }
 }
@@ -376,14 +373,12 @@ function showCurrent() {
         return life.mind;
       },
       onChange() {
-        if(saveStore.blocked) throw new Error('自动写入已暂停；请先处理保留原档。');
+        if(saveStore.blocked) throw new Error('自动保存已暂停。请导入备份或开始新局。');
         try{saveStore.write('auto',life);}catch(error){storageError=error;queueMicrotask(showCurrent);throw error;}
         if(!episodeActive(life)) queueMicrotask(showCurrent);
       },
       storage:{
-        panel:()=>`${rawRecordsView(saveStore,'data-act')}${archiveHelp()}`,
         action(name:string){
-          if(name.startsWith('raw-'))downloadRaw(saveStore,decodeURIComponent(name.slice(4)));
           if(name==='save-manual'){saveStore.write('manual',life,true);return '手动快照已保存。';}
           if(name==='load-manual'){const save=saveStore.read('manual');if(save)restore(save);else return '尚无手动快照';}
           return '';

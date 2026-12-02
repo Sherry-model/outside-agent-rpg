@@ -102,8 +102,7 @@ try {
     assert.equal(await page.locator('[data-action=tomorrow]').count(),0);
     await page.screenshot({path:`${out}/${ending}.png`,fullPage:true});
     await page.click('[data-action="saves"]');
-    assert.match(await page.locator('.export-scope').textContent(),/不汇总此前各局/);
-    assert((await page.locator('.export-scope').textContent()).includes(story.events[ending].ending.code));
+    assert.equal(await page.locator('.archive-help,.save-originals').count(),0);
     const endingDownloadPromise=page.waitForEvent('download');
     await page.click('[data-action="export"]');
     const endingDownload=await endingDownloadPromise;
