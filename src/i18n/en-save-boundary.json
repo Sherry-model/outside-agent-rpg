@@ -10,8 +10,8 @@
   "存档超过安全导入上限。": "The save exceeds the safe import size limit.",
   "浏览器存储无法读取；原档未被覆盖。": "Browser storage could not be read. The original has not been overwritten.",
   "旧记录未载入。请导出原档，或明确开始本版本新局。": "Earlier records were not loaded. Export the originals, or explicitly start a new run in this version.",
-  "自动写入已暂停；请先处理保留原档。": "Automatic saving is paused. Please handle the preserved original first.",
-  "当前槽无法载入，自动写入已暂停；请导出原档。": "The current slot could not be loaded. Automatic saving is paused; please export the original.",
+  "自动保存已暂停。请导入备份或开始新局。": "Autosave is paused. Import a backup or start a new game.",
+  "本局进度无法读取，自动保存已暂停。": "Your progress could not be loaded. Autosave is paused.",
   "浏览器无法保存或保护原档；未继续覆盖，请下载备份后重试。": "The browser could not save or protect the original. Overwriting was stopped; download a backup and try again.",
   "没有找到这份保留原档。": "This preserved original was not found.",
   "当前规则：": "Current rules: ",
@@ -57,5 +57,8 @@
   "0.18 r3 已发布版（旧 v2 存档）": "0.18 r3 release (earlier v2 saves)",
   "适用于规则 r3 的 v2 存档。": "For v2 saves with r3 rules.",
   "0.18 r4 已发布版（旧 v2 存档）": "0.18 r4 release (earlier v2 saves)",
-  "适用于规则 r4 的 v2 存档。": "For v2 saves using r4 rules."
+  "适用于规则 r4 的 v2 存档。": "For v2 saves using r4 rules.",
+  "开始新局": "New game",
+  "存档": "Saves",
+  "这份存档无法在当前版本打开。": "This save cannot be opened in this version."
 }

@@ -26,7 +26,7 @@ const bandNames = { NORMAL: '还有余地', ELEVATED: '渐渐拥挤', HIGH: '难
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0] || 1;
 
 interface Host {
-  storage?:{panel():string;action(name:string):string};
+  storage?:{action(name:string):string};
   automation?:{introduction():string;panel():string;notice():string;onAction(target:HTMLElement,root:HTMLElement):State;snapshot():unknown};
   content: Content; state: State; turnOffset: number; episodeTitle?: string; returnLabel?: string;
   reader?: {sources?():PublicRecallSource[]; render():string; onAction(target:HTMLElement):State; afterAction?(target:HTMLElement):void; snapshot():unknown};
@@ -129,10 +129,10 @@ export function mount(host?: Host) {
     if (!modal.open) modal.showModal();
   }
   function saves(message = '',error?:unknown) {
-    dialog(`<h2 id="modal-title">${tr("保留这段经历")}</h2><p class="modal-intro">${tr("自动进度跟随每次决定。")}${tr(host ? '备份包含主线、这段经历与此前的所有本局记录。' : '备份包含这个历史片段的记录。')}</p><p>${tr("当前：")}${tr(currentNode(content, state).title)}</p><div class="file-actions"><button class="text-button" data-act="export">↓ ${tr('导出{scope} JSON',{scope:t(host ? '本局' : '片段')})}</button><label class="text-button file-label" tabindex="0">↑ ${tr('导入{scope} JSON',{scope:t(host ? '本局' : '片段')})}<input id="pilot-import" type="file" accept=".json,application/json"></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}${host?.storage?`<div class="modal-actions"><button class="secondary" data-act="save-manual">${tr("建立手动快照")}</button><button class="secondary" data-act="load-manual">${tr("读取快照")}</button></div>${host.storage.panel()}`:''}<p class="storage-note">${tr(host ? '只能导入同规则的本局完整备份；旧版存档请使用对应归档。' : '历史片段仍使用自己的旧规则。')} ${tr("文件备份不消耗游戏资源，也不是世界内回返。")}</p><button class="text-button" data-act="restart">${tr(host ? '重新开始本局' : '另一个午后')} ↻</button>`);
+    dialog(`<h2 id="modal-title">${tr("保留这段经历")}</h2><button class="secondary" data-act="restart">${tr(host ? "开始新局" : "另一个午后")}</button><p>${tr("当前：")}${tr(currentNode(content, state).title)}</p><div class="file-actions"><button class="text-button" data-act="export">↓ ${tr('导出{scope} JSON',{scope:t(host ? '本局' : '片段')})}</button><label class="text-button file-label" tabindex="0">↑ ${tr('导入{scope} JSON',{scope:t(host ? '本局' : '片段')})}<input id="pilot-import" type="file" accept=".json,application/json"></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}${host?.storage?`<div class="modal-actions"><button class="secondary" data-act="save-manual">${tr("建立手动快照")}</button><button class="secondary" data-act="load-manual">${tr("读取快照")}</button></div>`:''}`);
   }
   function action(name: string) {
-    if(host?.storage&&(name.startsWith('raw-')||['save-manual','load-manual'].includes(name))){const message=host.storage.action(name);if(message)saves(message);return;}
+    if(host?.storage&&(['save-manual','load-manual'].includes(name))){const message=host.storage.action(name);if(message)saves(message);return;}
     if (name === 'continue') act({ type: 'continue' });
     if (name === 'compress') act({ type: 'compress', investment });
     if (name === 'legacy') { if(host) { message('读完这段经历后继续本局。'); } else { location.hash = ''; location.reload(); } }

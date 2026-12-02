@@ -7,7 +7,7 @@ import {createLife,replayStep,step} from '../src/life/engine';
 import {createSave,parseSave,importSaveFile,LIFE_KEYS,SaveError} from '../src/life/saves';
 import {SAVE_CONTRACT} from '../src/life/save-contract';
 import {SaveStorage,RECOVERY_PREFIX} from '../src/life/save-storage';
-import {saveErrorView,rawRecordsView,archiveHelp} from '../src/life/save-ui';
+import {saveErrorView} from '../src/life/save-ui';
 import {setLocale,hasTranslation} from '../src/i18n';
 import dictionary from '../src/i18n/en-save-boundary.json';
 import {baseStory,nextCommand,nodeId} from './helpers/scheduler';
@@ -111,10 +111,10 @@ test('both broken slots are preserved before explicit replacement; backup failur
 test('read denial and quota failures leave originals intact; shared UI escapes file header text',()=>{
  const storage=new Storage(),store=new SaveStorage(storage,baseStory),life=createLife(baseStory,1);storage.setItem(LIFE_KEYS.auto,'original');storage.fail='read';assert(store.startup().error);assert(store.blocked);
  storage.fail='all';assert.throws(()=>store.write('auto',life,true));assert.equal(storage.getItem(LIFE_KEYS.auto),'original');
- storage.fail='';assert(rawRecordsView(store,'data-action').includes('导出保留原档'));assert(rawRecordsView(store,'data-act').includes('导出保留原档'));
+ storage.fail='';
  const error=new SaveError('incompatible','存档规则与本版本不兼容，原档未更改。请使用对应归档。',{compatibilityId:'<img src=x onerror=alert(1)>'});assert(!saveErrorView(error).includes('<img'));
- assert(!archiveHelp().includes('https://'));for(const label of Object.keys(dictionary))assert(hasTranslation(label));
- setLocale('en');try{assert(rawRecordsView(store,'data-act').includes('Export preserved original'));assert(saveErrorView(error).includes('incompatible'));}finally{setLocale('zh-CN');}
+ for(const label of Object.keys(dictionary))assert(hasTranslation(label));
+ setLocale('en');try{assert(saveErrorView(error).includes('cannot be opened'));}finally{setLocale('zh-CN');}
 });
 
 test('frozen archives match the recorded Git blobs; production contains no candidate migration switch',()=>{
