@@ -24,6 +24,8 @@ export function directoryCode(id:string):string {
 export function memoryCues(m:Memory):string[] {
   if(!m.body) return [];
   if(m.body.depth>0) return [t('概括回顾')];
+  const soupTopics:Record<string,string>={soup_boot:'后备箱',soup_orders:'花钱让自己变笨',soup_forum:'猜谜桌边的闲话'};
+  if(m.body.clauses.length && Object.hasOwn(soupTopics,m.body.topic))return [t(soupTopics[m.body.topic])];
   return [...new Set(m.body.clauses.flatMap(c=>{
     const cue=cueMap.get(JSON.stringify([c.facet,c.gist]));
     return cue?[cue[getLocale()]]:[];

@@ -1,4 +1,4 @@
-import {openReport} from './scheduler/integration';
+import {openReport,openSoup,atSoupTable} from './scheduler/integration';
 import {CURRENT_CONTENT_VERSION} from './save-contract';
 import {deliverNews} from './news';
 import {invitation,painterReturn} from './painter-life/integration';
@@ -76,6 +76,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(command));
+  if(command.type==='open-soup'){openSoup(life,command.card);return life;}
   if(command.type==='open-report'){openReport(life);return life;}
   if(command.type==='invitation'){invitation(life,command);return life;}
   if(command.type==='configure-compression'){configureCompression(life,command);return life;}
@@ -92,9 +93,9 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   } else if (command.type === 'cognition') {
     if (!episodeActive(life) && command.command.type === 'choose') throw new Error('请使用当前主线的选项。');
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
-    life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying);
+    life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying,!atSoupTable(life));
     if(command.command.type==='choose')publishChoice(life,publications,before.mind.instance.nodeId,command.command.choiceId);
-    if(scheduled(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
+    if(scheduled(before)&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
       life.schedule!.scenes++;life.schedule!.scheduledScenes[life.schedule!.active!.role]++;
     }
     afterScheduledChoice(life,command);
@@ -153,7 +154,7 @@ function applyStep(story:Story,before:Life,command:LifeCommand,replaying=false):
   // Read the new return receipt / invitation before any automatic compression of it.
   const painterArrival=life.contentVersion==='0.18.0'&&before.mind.instance.nodeId!==life.mind.instance.nodeId
     &&['painter_revisit','painter_portrait'].includes(life.mind.instance.nodeId);
-  if(!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
+  if(!atSoupTable(before)&&!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
     toMain(life);syncEndingFacts(life);
   }
   if(life.autoCompression)settleExhaustion(life);

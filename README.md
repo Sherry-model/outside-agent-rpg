@@ -38,7 +38,7 @@ Download **Code → Download ZIP**, extract the archive, and open **OUTSIDE.html
 
 Progress is saved in your browser. Export a JSON save before moving the file, switching browsers, or clearing browser data. See the [Chinese guide](README.zh-CN.md) for controls, saves, and development checks, and [versions](versions/README.md) for archived builds and their verified save ranges.
 
-**Save boundary:** The current build uses Life 0.18.0, envelope v2 and `outside-life-0.18-r5`. Only saves with the same rules and a fully matching command replay can be imported. For r4 saves use the frozen 0bf48d2 HTML. For r3 saves use the frozen 70327d7 HTML. Earlier r2 v2 saves use the frozen ac8bac3 HTML. Earlier r1 v2 saves use the frozen 72a3063 HTML. All earlier v1 saves, including released 0.18 saves, must use their corresponding archived HTML. Earlier browser slots remain untouched. See the [archive instructions and verified ranges](versions/README.md).
+**Save boundary:** The current build uses Life 0.18.0, envelope v2 and `outside-life-0.18-r6`. Only saves with the same rules and a fully matching command replay can be imported. For r5 saves use the frozen 4a220d8 HTML. For r4 saves use the frozen 0bf48d2 HTML. For r3 saves use the frozen 70327d7 HTML. Earlier r2 v2 saves use the frozen ac8bac3 HTML. Earlier r1 v2 saves use the frozen 72a3063 HTML. All earlier v1 saves, including released 0.18 saves, must use their corresponding archived HTML. Earlier browser slots remain untouched. See the [archive instructions and verified ranges](versions/README.md).
 
 The sections below describe the broader creative direction. See [Current development status](#current-development-status) for what is implemented.
 
@@ -374,4 +374,4 @@ Run `npm run test:community:c` for four offline desktop/mobile routes, then `npm
 
 Run `npm run test:community:d` for five offline desktop/mobile routes, then `npm run test:skill:community:d` for the skill client. Fixtures, screenshots and strictly replayed exports go to `output/community-d/`. The 0.8.0 configuration and C graph remain frozen. D uses authored service milestones, not a real clock or a general insurance/backup/identity service.
 
-Reading-driven branch infrastructure (Life 0.14, S1) currently has an empty production pool. No new narrative branches ship in this batch. See the [version and isolated-preview contract](src/life/reading-threads/README.md).
+Life 0.14 introduced the reading-driven branch system. The current Life 0.18.0 release includes reading-driven content such as the borrowed computer storyline. It also adds the Frame Soup table with two interactive puzzles and a forum post, and simplifies the save menu. See the [version and isolated-preview contract](src/life/reading-threads/README.md).

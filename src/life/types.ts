@@ -14,6 +14,7 @@ export interface AutoCompression {
 export type LifeCommand =
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }
   | { type: 'auto-compress' }
+  | {type:'open-soup'; card:import('./frame-soup/content').SoupCard}
   | {type:'open-report'}
   | {type:'invitation'; response:'accept'|'decline'}
   | { type: 'choose'; choiceId: string }
