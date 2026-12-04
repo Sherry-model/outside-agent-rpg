@@ -124,7 +124,7 @@ test('frozen archives match the recorded Git blobs; production contains no candi
 });
 
 test('current painter route is generated from legal commands, without accepting the old candidate',()=>{
- const recipe=JSON.parse(readFileSync('tests/fixtures/painter-candidate-0.18.json','utf8')).life;
+ const recipe=JSON.parse(readFileSync('tests/fixtures/painter-current-route.json','utf8'));
  let life=createLife(baseStory,recipe.seed);for(const c of recipe.commands)life=replayStep(baseStory,life,c);verify(life,'current-painter');
  if(life.mind.instance.nodeId==='painter_portrait'){life=step(baseStory,life,{type:'cognition',command:{type:'choose',choiceId:'painter_portrait_decline',investment:0}});life=step(baseStory,life,{type:'cognition',command:{type:'continue'}});}
  life=step(baseStory,life,{type:'wait',hours:24,missed:[]});verify(life,'current-painter-news');assert.equal(life.news?.at(-1)?.id,'painter_move_done');assert(life.schedule!.receipts.some(r=>r.id==='application_result'));

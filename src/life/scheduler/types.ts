@@ -12,6 +12,7 @@ export interface Commitment extends PromiseSpec {
   status:'pending'|'delivered'|'missed';
 }
 export interface Encounter {
+  entryWeight?:number;
   readingThread?:string;
   id:string; nodeId:string; sourceIds:string[]; role:'daily'|'branch'; weight:number;
   phases:string[]; channels:string[]; requiresFlags?:string[]; excludesFlags?:string[];

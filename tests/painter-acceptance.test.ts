@@ -39,7 +39,7 @@ test('stranger can compress, merge and recall public news without acquiring priv
   assert.deepEqual(parseSave(JSON.stringify(createSave(l)),baseStory).life,l);
 });
 test('wait delivery appears in Life, but absent context and later commands do not resurrect it',()=>{
-  const recipe=JSON.parse(candidate).life;let l=createLife(baseStory,recipe.seed);for(const c of recipe.commands)l=replayStep(baseStory,l,c); // New current run from legal commands, not imported v1.
+  const recipe=JSON.parse(readFileSync('tests/fixtures/painter-current-route.json','utf8'));let l=createLife(baseStory,recipe.seed);for(const c of recipe.commands)l=replayStep(baseStory,l,c); // New current run from legal commands, not imported v1.
   assert.deepEqual(parseSave(JSON.stringify(createSave(l)),baseStory).life,l);
   // r2 adds one explicit depiction decision before the original return.
   if(l.mind.instance.nodeId==='painter_portrait'){l=cog(l,{type:'choose',choiceId:'painter_portrait_decline',investment:0});l=cog(l,{type:'continue'});}
@@ -67,5 +67,7 @@ test('altered legacy candidates are refused without trying compatibility replay'
 test('adding a current header cannot authenticate a candidate with different retained text',()=>{
   const original=JSON.parse(candidate),header=createSave(createLife(baseStory,original.life.seed));
   original.version=header.version;original.compatibilityId=header.compatibilityId;
+  assert.throws(()=>parseSave(JSON.stringify(original),baseStory),/命令无法按当前规则重放/);
+  original.life.commands=JSON.parse(readFileSync('tests/fixtures/painter-current-route.json','utf8')).commands;
   assert.throws(()=>parseSave(JSON.stringify(original),baseStory),/快照与本局经历不一致/);
 });

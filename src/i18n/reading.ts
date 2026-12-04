@@ -1,8 +1,10 @@
+import deliveryPosts from './en-delivery-posts.json';
 import {getLocale, t, tr} from './index';
 
 // Two real ambiguities in the reader. Match both the entry and the complete
 // source; a revised sentence must fall back, never inherit a stale override.
 const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
+  ...deliveryPosts,
   shared_memories: {'不会。': 'No.'},
   coffee_refusal: {'踩。': 'Step.'},
 };

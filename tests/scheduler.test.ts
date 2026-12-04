@@ -95,7 +95,7 @@ test('all seeds retain causality and replay; ordinary routes can differ and rare
   if(s.commitments.length)assert(s.seen.includes('chance_application'));
   assert.equal(new Set(s.processed).size,s.processed.length);
  }
- assert.equal(seen.size,3);assert(counts.size>1);
+ assert.deepEqual([...seen].sort(),['chance_application','chance_art','chance_idle','delivery_announcement']);assert(counts.size>1);
 });
 test('strict saves reject scheduler tampering, include pending insertion, and current user life exports use their own parser',()=>{
  const l=schedulerJourney(1234,'chance_application');roundtrip(l);

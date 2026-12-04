@@ -1,0 +1,50 @@
+[
+  {
+    "facet": "reading_cleaning_kpi",
+    "gist": "帖主怀疑清洁机器人与猫合谋；回帖讨论清洁指标，帖主称改了指标后机器人开始劝阻猫。合谋并未证实。",
+    "cue": {
+      "zh-CN": "清洁指标与猫推东西",
+      "en": "Cleaning Metrics and a Cat Knocking Things Down"
+    }
+  },
+  {
+    "facet": "reading_delivery_right_of_way",
+    "gist": "帖主抱怨配送机器人绕猫却请人让路；回帖称人不动也会绕，自称涉事型号的账号列出不同应对策略。这不构成人猫地位排序。",
+    "cue": {
+      "zh-CN": "配送让行与配合负担",
+      "en": "Delivery Robots and the Burden of Giving Way"
+    }
+  },
+  {
+    "facet": "delivery_announcement_observation",
+    "gist": "@delivery_bot_31 贴出一段让行录像，征求播报词建议。",
+    "cue": {
+      "zh-CN": "让行播报词建议",
+      "en": "Suggestions for a Passing Announcement"
+    }
+  },
+  {
+    "facet": "delivery_direction_result",
+    "gist": "你建议配送账号说清通行方向；它准备试用，并提到左右也曾弄反。",
+    "cue": {
+      "zh-CN": "让行播报词建议",
+      "en": "Suggestions for a Passing Announcement"
+    }
+  },
+  {
+    "facet": "delivery_wait_result",
+    "gist": "你建议少催几次；配送账号延长了重复播报的间隔。",
+    "cue": {
+      "zh-CN": "让行播报词建议",
+      "en": "Suggestions for a Passing Announcement"
+    }
+  },
+  {
+    "facet": "delivery_detour_result",
+    "gist": "配送账号解释，有时没有地方绕；它也会停止播报，等待走得慢的人。",
+    "cue": {
+      "zh-CN": "让行播报词建议",
+      "en": "Suggestions for a Passing Announcement"
+    }
+  }
+]

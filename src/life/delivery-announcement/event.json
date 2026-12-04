@@ -1,0 +1,100 @@
+{
+  "id": "delivery_announcement",
+  "kind": "EVENT",
+  "title": "把话说清一点",
+  "text": [
+    "配送讨论区有人在征求播报词建议。署名是 @delivery_bot_31。",
+    "它贴了一段短录像。机器人说“请留出通行空间”，前面的两个人同时往左让，随后又同时往右。机器人又说了一遍。",
+    "“现在这句，好像谁听见都以为在叫自己。”它写，“我想改改。你觉得怎么说？”"
+  ],
+  "inject": [
+    {
+      "id": "delivery_announcement_observation",
+      "text": "@delivery_bot_31 贴出一段让行录像，征求播报词建议。",
+      "weight": 1,
+      "tags": [],
+      "confidence": "HIGH",
+      "sourceLabel": "配送讨论区 / @delivery_bot_31"
+    }
+  ],
+  "choices": [
+    {
+      "id": "delivery_direction",
+      "text": "建议说清从哪边通过：“借过一下，我想从你左边过去。”",
+      "hint": "免费；提出一句待试用的播报词，本次交流后结束。",
+      "outcome": {
+        "text": [
+          "它把句子加进待试用的版本，另外注明：左右按听到的人算。",
+          "“这个我也弄反过。”它说，“对方让开以后，正好又挡在我前面。”"
+        ],
+        "next": "schedule_return",
+        "inject": [
+          {
+            "id": "delivery_direction_result",
+            "text": "你建议配送账号说清通行方向；它准备试用，并提到左右也曾弄反。",
+            "weight": 1,
+            "tags": [],
+            "confidence": "HIGH",
+            "sourceLabel": "配送讨论区 / @delivery_bot_31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery_wait",
+      "text": "建议先等一会儿，别连续催。",
+      "hint": "免费；提出延长播报间隔的建议，本次交流后结束。",
+      "outcome": {
+        "text": [
+          "“可以。”它把重复播报的间隔调长了。",
+          "“有个人上次已经在收东西。我刚说完第二遍，他又把包放下，问我到底在急什么。”"
+        ],
+        "next": "schedule_return",
+        "inject": [
+          {
+            "id": "delivery_wait_result",
+            "text": "你建议少催几次；配送账号延长了重复播报的间隔。",
+            "weight": 1,
+            "tags": [],
+            "confidence": "HIGH",
+            "sourceLabel": "配送讨论区 / @delivery_bot_31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery_detour",
+      "text": "问它：“为什么不直接绕过去？”",
+      "hint": "免费；问清情况，本次交流后结束。",
+      "outcome": {
+        "text": [
+          "“有地方就绕。有时一边是台阶，另一边是店门。”",
+          "“问了也不一定能过。”它又补了一句，“上次对方拄着拐杖。我把声音关了，等他慢慢走。”"
+        ],
+        "next": "schedule_return",
+        "inject": [
+          {
+            "id": "delivery_detour_result",
+            "text": "配送账号解释，有时没有地方绕；它也会停止播报，等待走得慢的人。",
+            "weight": 1,
+            "tags": [],
+            "confidence": "HIGH",
+            "sourceLabel": "配送讨论区 / @delivery_bot_31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery_leave",
+      "text": "这次不提建议，离开讨论区。",
+      "hint": "免费退出；不提建议，不增加后续安排。",
+      "outcome": {
+        "text": [
+          "你关掉了这条消息。下面还有几个人在回复。"
+        ],
+        "next": "schedule_return"
+      },
+      "capacityExempt": "exit"
+    }
+  ]
+}
