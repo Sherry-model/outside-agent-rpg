@@ -431,6 +431,25 @@
                   "card"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "cat-record"
+                  },
+                  "action": {
+                    "enum": [
+                      "pay",
+                      "terms"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "action"
+                ],
+                "additionalProperties": false
               }
             ]
           }
@@ -563,6 +582,103 @@
             ],
             "additionalProperties": false
           }
+        },
+        "catBill": {
+          "type": "object",
+          "properties": {
+            "wage": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "bonus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "gross": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "damageFee": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "incomeBeforeCap": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "credited": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "capExcluded": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "originalBalance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "balance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "paid": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "tier": {
+              "enum": [
+                "self_pay",
+                "advertised_repair"
+              ]
+            },
+            "checked": {
+              "type": "boolean"
+            },
+            "disputed": {
+              "type": "boolean"
+            },
+            "settled": {
+              "const": true
+            },
+            "roll": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "wage",
+            "bonus",
+            "gross",
+            "damageFee",
+            "offset",
+            "incomeBeforeCap",
+            "credited",
+            "capExcluded",
+            "originalBalance",
+            "balance",
+            "paid",
+            "tier",
+            "checked",
+            "disputed",
+            "settled",
+            "roll"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

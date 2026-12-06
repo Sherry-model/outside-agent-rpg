@@ -18,7 +18,7 @@ function arrival(seed:number){
   let life=createLife(baseStory,seed);
   for(let i=0;i<300;i++){
     if(life.mind.instance.nodeId===id && !pending(life.mind))return life;
-    const command=nextCommand(life,{visitor:false,war:false});
+    const command=nextCommand(life,{visitor:false,war:false,ending:'leave_next_step_blank'});
     if(!command)break;
     life=act(life,command);
   }

@@ -1,3 +1,4 @@
+import catCues from '../life/big-cat/cues.json';
 import deliveryCues from '../life/delivery-announcement/cues.json';
 import sharedCues from '../life/shared-computer/cues.json';
 import reportCues from '../life/report-exchange/cues.json';
@@ -13,7 +14,7 @@ import { directoryWeight, recallCost } from './semantic';
 import type { Memory, State } from './types';
 
 export const usedContext=(s:State)=>directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
-const cueMap=new Map([...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
+const cueMap=new Map([...catCues,...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
 export const requirement=(tag:string)=> (definitions as Record<string,{kind:string;topics:string[];readings:string[]}>)[tag];
 /** Injective encoding, never an array index or a truncated hash. */
 export function directoryCode(id:string):string {

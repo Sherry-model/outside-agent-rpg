@@ -95,7 +95,7 @@ test('all seeds retain causality and replay; ordinary routes can differ and rare
   if(s.commitments.length)assert(s.seen.includes('chance_application'));
   assert.equal(new Set(s.processed).size,s.processed.length);
  }
- assert.deepEqual([...seen].sort(),['chance_application','chance_art','chance_idle','delivery_announcement']);assert(counts.size>1);
+ assert.deepEqual([...seen].sort(),['cat_job','chance_application','chance_art','chance_idle','delivery_announcement']);assert(counts.size>1);
 });
 test('strict saves reject scheduler tampering, include pending insertion, and current user life exports use their own parser',()=>{
  const l=schedulerJourney(1234,'chance_application');roundtrip(l);
@@ -116,7 +116,7 @@ test('authored scheduler prose and UI use exact-source English, and revised unkn
  assert.equal(t('没有报酬的一小时（新修订）'),'没有报酬的一小时（新修订）');setLocale('zh-CN');
 });
 test('late real application blocks a month-long sleep, then permits explicitly missing the appointment',()=>{
- let l=schedulerJourney(40,'continuation');assert(canWait(l));
+ let l=schedulerJourney(37,'continuation');assert(canWait(l));
  assert.throws(()=>step(baseStory,l,{type:'wait',hours:720,missed:[]}),/本人回应/);roundtrip(l);
  l=step(baseStory,l,{type:'respond',promiseId:'application_review'});assert.equal(nodeId(l),'response_application');roundtrip(l);
  l=cog(cog(l,{type:'choose',choiceId:'review_accept',investment:0}),{type:'continue'});assert.equal(nodeId(l),'continuation');

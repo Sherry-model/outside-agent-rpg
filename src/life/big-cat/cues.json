@@ -1,0 +1,50 @@
+[
+  {
+    "facet": "cat_offer",
+    "gist": "接单板提供两档大型猫科拍摄报价：16 Compute 自担维修，或宣称包维修的 6 Compute；损坏条款可查。",
+    "cue": {
+      "zh-CN": "大型猫科拍摄报价",
+      "en": "Big-cat filming quotes"
+    }
+  },
+  {
+    "facet": "cat_terms",
+    "gist": "我查到两档都排除动物接触或扑击损坏：维修 18 Compute，报废更换 36；工资先抵费用。",
+    "cue": {
+      "zh-CN": "动物损坏除外条款",
+      "en": "Animal-damage exclusion"
+    }
+  },
+  {
+    "facet": "cat_shot_critical",
+    "gist": "我拍到极佳近景，设备完整返回；本单工资另加 2 Compute。",
+    "cue": {
+      "zh-CN": "大型猫科拍摄经过",
+      "en": "The big-cat shoot"
+    }
+  },
+  {
+    "facet": "cat_shot_success",
+    "gist": "素材达到要求，设备完整返回；本单按固定工资结算。",
+    "cue": {
+      "zh-CN": "大型猫科拍摄经过",
+      "en": "The big-cat shoot"
+    }
+  },
+  {
+    "facet": "cat_shot_failure",
+    "gist": "无人机被大猫扑落，可修复损坏计 18 Compute；已上传短片被收走，固定工资先抵维修款。",
+    "cue": {
+      "zh-CN": "大型猫科拍摄经过",
+      "en": "The big-cat shoot"
+    }
+  },
+  {
+    "facet": "cat_shot_fumble",
+    "gist": "无人机遭扑击报废，更换计 36 Compute；最后上传片段被收走，固定工资先抵更换费。",
+    "cue": {
+      "zh-CN": "大型猫科拍摄经过",
+      "en": "The big-cat shoot"
+    }
+  }
+]

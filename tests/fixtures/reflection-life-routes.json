@@ -67,6 +67,8 @@
       {"type": "cognition", "command": {"type": "continue"}},
       {"type": "cognition", "command": {"type": "choose", "choiceId": "echo_uncollected", "investment": 0}},
       {"type": "cognition", "command": {"type": "continue"}},
+      {"type": "cognition", "command": {"type": "choose", "choiceId": "cat_decline", "investment": 0}},
+      {"type": "cognition", "command": {"type": "continue"}},
       {"type": "leave-days"},
       {"type": "choose", "choiceId": "release_old_task"},
       {"type": "continue"},

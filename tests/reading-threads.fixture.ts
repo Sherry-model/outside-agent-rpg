@@ -132,6 +132,7 @@ test('late acceptance can end with a real unfinished promise without forging del
   let found:Life|undefined;
   for(let seed=1;seed<=40;seed++){
     let l=drive(createLife(baseStory,seed),ready('days_echo'));
+    if(weight(l.mind)>=l.mind.instance.context.capacity)continue;
     l=step(baseStory,l,{type:'read',entryId:'escape_cat'});
     l=drive(l,x=>x.schedule?.active?.id==='rt_long'||ready('continuation')(x));
     if(l.schedule?.active?.id!=='rt_long')continue;

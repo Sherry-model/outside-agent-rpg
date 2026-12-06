@@ -12,6 +12,7 @@ export interface AutoCompression {
 }
 
 export type LifeCommand =
+  | {type:'cat-record'; action:'pay'|'terms'}
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }
   | { type: 'auto-compress' }
   | {type:'open-soup'; card:import('./frame-soup/content').SoupCard}
@@ -35,6 +36,7 @@ export interface Life {
   interlude?: 'unvisited' | 'active' | 'complete';
   commands: LifeCommand[];
   schedule?:Schedule;
+  catBill?:import('./big-cat/bill').CatBill;
   autoCompression?: AutoCompression;
   news?: import('./news').NewsDelivery[];
 }

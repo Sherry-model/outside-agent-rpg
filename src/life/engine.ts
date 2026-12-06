@@ -1,3 +1,5 @@
+import {termsNote} from './big-cat/content';
+import {afterCatChoice,pay,recordAvailable} from './big-cat/bill';
 import {openReport,openSoup,atSoupTable} from './scheduler/integration';
 import {CURRENT_CONTENT_VERSION} from './save-contract';
 import {deliverNews} from './news';
@@ -76,6 +78,19 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(command));
+  if(command.type==='cat-record'){
+    const bill=life.catBill;
+    if(!bill||!recordAvailable(life))throw new Error('当前无法操作本单。');
+    if(command.action==='pay'){
+      life.mind.instance.resources.Compute=pay(bill,life.mind.instance.resources.Compute);
+      toMain(life);
+    }else{
+      if(loadPercent(life.mind)>=100||life.mind.instance.context.items.some(i=>i.sourceId==='cat_record_terms'))throw new Error('当前无法重新查阅条款。');
+      add(life,termsNote,'cat_record_terms');
+      bill.checked=true;
+    }
+    return life;
+  }
   if(command.type==='open-soup'){openSoup(life,command.card);return life;}
   if(command.type==='open-report'){openReport(life);return life;}
   if(command.type==='invitation'){invitation(life,command);return life;}
@@ -94,8 +109,13 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
     if (!episodeActive(life) && command.command.type === 'choose') throw new Error('请使用当前主线的选项。');
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
     life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying,!atSoupTable(life));
-    if(command.command.type==='choose')publishChoice(life,publications,before.mind.instance.nodeId,command.command.choiceId);
-    if(scheduled(before)&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
+    if(command.command.type==='choose'){
+      const id=command.command.choiceId;
+      afterCatChoice(before,life,id);
+      if(id==='cat_inspect'&&!life.mind.instance.context.items.some(i=>i.sourceId==='cat_contract'))add(life,termsNote,'cat_contract');
+      publishChoice(life,publications,before.mind.instance.nodeId,id);
+    }
+    if(scheduled(before)&&before.schedule?.active?.id!=='cat_job'&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
       life.schedule!.scenes++;life.schedule!.scheduledScenes[life.schedule!.active!.role]++;
     }
     afterScheduledChoice(life,command);
@@ -138,7 +158,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   return life;
 }
 function settleExhaustion(life:Life) {
-  if(hasEndings(life.contentVersion)&&!pending(life.mind)&&life.state.phase!=='resolution'&&(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)&&life.state.phase!=='ending') {
+  if(life.schedule?.active?.id!=='cat_job'&&hasEndings(life.contentVersion)&&!pending(life.mind)&&life.state.phase!=='resolution'&&(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)&&life.state.phase!=='ending') {
     life.interlude=life.interlude==='active'?'complete':life.interlude;
     if(life.chapter==='active')life.chapter='complete';
     life.state.currentEventId='ending_ghost';life.state.phase='ending';life.state.pending=null;
@@ -154,7 +174,7 @@ function applyStep(story:Story,before:Life,command:LifeCommand,replaying=false):
   // Read the new return receipt / invitation before any automatic compression of it.
   const painterArrival=life.contentVersion==='0.18.0'&&before.mind.instance.nodeId!==life.mind.instance.nodeId
     &&['painter_revisit','painter_portrait'].includes(life.mind.instance.nodeId);
-  if(!atSoupTable(before)&&!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
+  if(life.schedule?.active?.id!=='cat_job'&&!atSoupTable(before)&&!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
     toMain(life);syncEndingFacts(life);
   }
   if(life.autoCompression)settleExhaustion(life);
