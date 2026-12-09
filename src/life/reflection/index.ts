@@ -54,9 +54,25 @@ export function retainedAccount(instance:Pick<State['instance'],'context'|'memor
   let summaries=chosen.filter(n=>pool[n].isSummary).length;
   for(let n=pool.length-1;n>=0&&summaries<3;n--)if(pool[n].isSummary&&add(n))summaries++;
   for(let n=pool.length-1;n>=0&&chosen.length<6;n--)add(n);
+  function retainedFacet(facet:string){
+    const matches=(f:Candidate)=>f.topic==='painter_life'&&f.facets.includes(facet);
+    return chosen.find(n=>matches(pool[n]))??pool.map(matches).lastIndexOf(true);
+  }
+  const belief=retainedFacet('belief_painter_sunset_mix'),reply=retainedFacet('painter_revisit_sunset_result');
+  const pair:number[]=[];
+  if(belief>=0&&reply>=0&&belief!==reply&&(chosen.includes(belief)||chosen.includes(reply))){
+    pair.push(belief,reply);
+    for(const n of pair)if(!chosen.includes(n)){
+      if(chosen.length===6){
+        const pos=chosen.map(i=>!focus.includes(i)&&!pair.includes(i)).lastIndexOf(true);
+        chosen.splice(pos,1);
+      }
+      chosen.push(n);
+    }
+  }
   const display=(n:number):Fragment=>{const f=pool[n];return {id:f.id,source:f.source,topic:f.topic,text:clean(f.render())};};
   const selected=chosen.map(display);
-  return {near:selected.filter(f=>f.source==='near'),memories:selected.filter(f=>f.source==='memory'),available:near.length+memories.length,focus:focus.sort((a,b)=>a-b).map(display)};
+  return {pair:pair.map(display),near:selected.filter(f=>f.source==='near'),memories:selected.filter(f=>f.source==='memory'),available:near.length+memories.length,focus:focus.sort((a,b)=>a-b).map(display)};
 }
 
 export interface Experience {order:number; choice:string; result:string[]; kind:'action'|'reading'|'wait'}
@@ -86,14 +102,17 @@ export function reflectionSnapshot(life:Life) {
 export function reflectionView(life:Life):string {
   const model=reflectionSnapshot(life);if(!model)return '';
   const {account,experience}=model;
-  const fragments=(items:Fragment[])=>items.map(f=>`<blockquote data-reflection-source="${f.source}" data-reflection-id="${esc(f.id)}"><p class="reflection-origin">${tr(f.source==='near'?'来自近处':'来自记忆摘要')}</p><p>${esc(f.text)}</p></blockquote>`).join('');
-  const focal=new Set(account.focus.map(identity));
+  const fragments=(items:Fragment[],labels:string[]=[])=>items.map((f,i)=>`<blockquote data-reflection-source="${f.source}" data-reflection-id="${esc(f.id)}"><p class="reflection-origin">${labels[i]?tr(labels[i])+' · ':''}${tr(f.source==='near'?'来自近处':'来自记忆摘要')}</p><p>${esc(f.text)}</p></blockquote>`).join('');
+  const paired=new Set(account.pair.map(identity));
+  const focus=account.focus.filter(f=>!paired.has(identity(f)));
+  const focal=new Set([...account.focus,...account.pair].map(identity));
   const otherNear=account.near.filter(f=>!focal.has(identity(f))),otherMemories=account.memories.filter(f=>!focal.has(identity(f)));
   const count=account.near.length+account.memories.length;
   return `<section class="life-reflection" aria-labelledby="reflection-title">
     <p class="eyebrow">A LIFE, AS REMEMBERED</p><h2 id="reflection-title">${tr('这一段机生')}</h2>
     <p>${tr('有些事还在眼前，有些只剩摘要。此刻，我留下的说法是：')}</p>
-    ${account.focus.length?`<h3>${tr('相互照应的片段')}</h3><p class="reflection-note">${tr('这些片段保留了共同的线索。它们未必完整，也不替彼此证明。')}</p>${fragments(account.focus)}`:''}
+    ${focus.length?`<h3>${tr('相互照应的片段')}</h3><p class="reflection-note">${tr('这些片段保留了共同的线索。它们未必完整，也不替彼此证明。')}</p>${fragments(focus)}`:''}
+    ${fragments(account.pair,['我记得的说法','画师后来的回应'])}
     ${otherNear.length?`<h3>${tr('还在近处的几件事')}</h3>${fragments(otherNear)}`:''}
     ${otherMemories.length?`<h3>${tr('折起来以后，我这样记得')}</h3>${fragments(otherMemories)}`:''}
     ${count?'':`<p class="empty-state">${tr('现在没有留下可讲述的片段。我无法凭空补全这段机生。')}</p>`}

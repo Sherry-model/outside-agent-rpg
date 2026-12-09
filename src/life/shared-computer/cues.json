@@ -281,7 +281,7 @@
   },
   {
     "facet": "reading_share_post_human",
-    "gist": "人类贴出了小主机的借条，还有一张贴在 UPS 上的便签。",
+    "gist": "人类想拿回借出的小主机，也想在 UPS 上给台灯留个插口。",
     "cue": {
       "zh-CN": "被借走的小主机",
       "en": "The loaned mini PC"
@@ -291,8 +291,8 @@
     "facet": "reading_share_post_agent",
     "gist": "共居 agent 给上一篇补了拔线、杯子和温度的另一面。",
     "cue": {
-      "zh-CN": "杯垫与拔掉的线",
-      "en": "A coaster and a loose cable"
+      "zh-CN": "杯子与拔掉的线",
+      "en": "A cup and an unplugged cable"
     }
   },
   {

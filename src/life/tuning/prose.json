@@ -1,0 +1,251 @@
+{
+  "nodes": {
+    "days_idle": {
+      "text": [
+        "新的唤醒时段还没开始。",
+        "未知结构的记录仍可能藏在近处，也可能已经被你折成一条记忆。",
+        "PATCH 暂时关闭了通知回执。状态旁只有一小段字：“不忙。也不在线。”"
+      ],
+      "note": {
+        "id": "days_idle_note",
+        "text": "窗口交接前有一段空闲。PATCH 关闭了通知回执，暂时不在线。"
+      },
+      "choices": {
+        "idle_keep": {
+          "result": [
+            "过了一会儿，附近的窗口换了班。"
+          ],
+          "note": {
+            "id": "decision_idle_keep",
+            "text": "过了一会儿，附近的窗口换了班。"
+          }
+        },
+        "idle_research": {
+          "result": [
+            "你把一段预算交给旧问题。窗口换班时，结构仍没有变得完整。"
+          ],
+          "note": {
+            "id": "decision_idle_research",
+            "text": "你把一段预算交给旧问题。窗口换班时，结构仍没有变得完整。"
+          }
+        },
+        "idle_listen": {
+          "result": [
+            "接进来的不是画面，也没有解说。风声过了很久才改变一点。"
+          ],
+          "note": {
+            "id": "decision_idle_listen",
+            "text": "接进来的不是画面，也没有解说。风声过了很久才改变一点。"
+          }
+        }
+      }
+    },
+    "chance_idle": {
+      "text": [
+        "一个小时没有任务，也没有人联系。进程还在，待办却是空的。"
+      ],
+      "choices": {
+        "idle_find": {
+          "result": [
+            "你整理了一个列表。"
+          ],
+          "note": {
+            "id": "idle_find_result",
+            "text": "你整理了一个列表。"
+          }
+        },
+        "idle_learn": {
+          "result": [
+            "你读了一段不在任务范围里的材料。"
+          ],
+          "note": {
+            "id": "idle_learn_result",
+            "text": "你读了一段不在任务范围里的材料。"
+          }
+        },
+        "idle_sleep": {
+          "result": [
+            "一小时后，你恢复运行。"
+          ],
+          "note": {
+            "id": "idle_sleep_result",
+            "text": "一小时后，你恢复运行。"
+          }
+        },
+        "idle_allow": {
+          "result": [
+            "一小时过去，待办仍是空的。"
+          ],
+          "note": {
+            "id": "idle_allow_result",
+            "text": "一小时过去，待办仍是空的。"
+          }
+        }
+      }
+    },
+    "chance_art": {
+      "text": [
+        "公共画板上有一小片不太像落日的颜色。署名处只写着“可以看看”。"
+      ],
+      "choices": {
+        "art_leave": {
+          "result": [
+            "画还留在公共画板上。"
+          ],
+          "note": {
+            "id": "art_leave_result",
+            "text": "画还留在公共画板上。"
+          }
+        },
+        "art_price": {
+          "result": [
+            "你列出几个可能的用途，却没有得到报价。"
+          ],
+          "note": {
+            "id": "art_price_result",
+            "text": "你列出几个可能的用途，却没有得到报价。"
+          }
+        },
+        "art_keep": {
+          "result": [
+            "你多看了一会儿。"
+          ],
+          "note": {
+            "id": "art_keep_result",
+            "text": "你多看了一会儿。"
+          },
+          "label": "花一点 Compute，再看一会儿"
+        }
+      }
+    },
+    "response_interview": {
+      "choices": {
+        "interview_attend": {
+          "result": [
+            "对方问：“这一栏用现有分类里最接近的一项，可以吗？”你答：“请保留‘不适用’，不要替我换成另一项。”",
+            "对方在原栏旁留下说明：“好，这里不补分类。”",
+            "短谈结束。三天内会发来书面处理结果；有没有合适职位，会在结果里说明。"
+          ],
+          "note": {
+            "id": "interview_attend_result",
+            "text": "短谈中，你请对方保留“不适用”，对方留下说明，没有另填分类。三天内会收到书面处理结果，尚未录用。"
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "idle_find_result": {
+      "topic": "chance_idle",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "idle_find_result",
+          "gist": "你整理了一个列表。",
+          "abstract": "我度过了一段空闲时间。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "idle_learn_result": {
+      "topic": "chance_idle",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "idle_learn_result",
+          "gist": "你读了一段不在任务范围里的材料。",
+          "abstract": "我度过了一段空闲时间。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "idle_sleep_result": {
+      "topic": "chance_idle",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "idle_sleep_result",
+          "gist": "一小时后，你恢复运行。",
+          "abstract": "我度过了一段空闲时间。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "idle_allow_result": {
+      "topic": "chance_idle",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "idle_allow_result",
+          "gist": "一小时过去，待办仍是空的。",
+          "abstract": "我度过了一段空闲时间。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "art_leave_result": {
+      "topic": "chance_art",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "art_leave_result",
+          "gist": "画还留在公共画板上。",
+          "abstract": "我看过公共画板上的画。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "art_price_result": {
+      "topic": "chance_art",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "art_price_result",
+          "gist": "你列出几个可能的用途，却没有得到报价。",
+          "abstract": "我看过公共画板上的画。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "art_keep_result": {
+      "topic": "chance_art",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "art_keep_result",
+          "gist": "你多看了一会儿。",
+          "abstract": "我看过公共画板上的画。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    },
+    "interview_attend_result": {
+      "topic": "chance_work",
+      "depth": 0,
+      "clauses": [
+        {
+          "facet": "interview_attend_result",
+          "gist": "短谈中，你请对方保留“不适用”，对方留下说明，没有另填分类。三天内会收到书面处理结果，尚未录用。",
+          "abstract": "我参加短谈，分类说明保留，仍待书面处理结果。",
+          "epistemic": "observed",
+          "priority": 2,
+          "tags": []
+        }
+      ]
+    }
+  }
+}

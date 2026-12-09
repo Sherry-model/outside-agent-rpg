@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {baseStory,nextCommand} from './helpers/scheduler';
 import {createLife,step} from '../src/life/engine';
 import {createSave,parseSave} from '../src/life/saves';
-import {soupAvailable,reportAvailable} from '../src/life/scheduler/integration';
+import {soupAvailable,reportAvailable,safeToRespond,soupBlock} from '../src/life/scheduler/integration';
 import {contentFor} from '../src/life/content';
 import {weight,pending,currentNode} from '../src/cognition/engine';
 import {hasTranslation} from '../src/i18n';
@@ -106,4 +106,33 @@ test('the table returns to the outer mainline after the three-day interlude',()=
   let l=first;
   while(l.interlude!=='complete'||!soupAvailable(l,'orders'))l=act(l,nextCommand(l,{visitor:false,war:false})!);
   const ended=play(open(l,'orders'),'leave');restored(ended,l);
+});
+
+test('puzzle blocker reports the active scene before capacity and the precise cost of a due response',()=>{
+  const l=structuredClone(first),cap=l.mind.instance.context.capacity,load=weight(l.mind);
+  l.mind.instance.context.capacity=load;
+  assert.deepEqual(soupBlock(l,'boot'),{key:'capacity',releaseNeeded:1});
+  const s=l.schedule!;
+  const promise={id:'due-test',role:'branch' as const,title:'test',afterHours:0,afterScenes:0,mode:'choice' as const,
+    channels:[s.channel],sequence:0,createdHour:0,dueHour:s.hour+1,dueScene:0,deferredHours:0,status:'pending' as const,entryWeight:4};
+  s.commitments.push(promise);
+  assert.equal(soupBlock(l,'boot')?.key,'capacity');
+  promise.dueHour=s.hour;
+  assert.deepEqual(soupBlock(l,'boot'),{key:'due_capacity',releaseNeeded:4});
+  assert(!safeToRespond(l));
+  l.mind.instance.context.capacity+=4;
+  assert.deepEqual(soupBlock(l,'boot'),{key:'due'});assert(safeToRespond(l));
+  const node='painter_revisit';
+  const noteWeight=contentFor(l.contentVersion).nodes.find(n=>n.id===node)!.inject!.reduce((sum,i)=>sum+i.weight,0);
+  Object.assign(promise,{readingThread:'bounded',entryWeight:0,eventId:node});
+  l.mind.instance.context.capacity=load+noteWeight;
+  assert.deepEqual(soupBlock(l,'boot'),{key:'due_capacity',releaseNeeded:1});
+  assert(!safeToRespond(l));l.mind.instance.context.capacity++;
+  assert(safeToRespond(l));
+  l.mind.instance.context.capacity=cap;s.commitments.pop();
+  const active=open(l,'boot');
+  assert.equal(soupBlock(active,'boot')?.key,'in_progress');
+  assert.equal(soupBlock(active,'orders')?.key,'scene');
+  assert.equal(soupBlock(pick(active,'q0'),'orders')?.key,'result');
+  assert.equal(soupBlock(play(active,'leave'),'boot')?.key,'finished');
 });

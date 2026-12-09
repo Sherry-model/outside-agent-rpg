@@ -1,0 +1,66 @@
+[
+  {
+    "facet": "idle_find_result",
+    "gist": "你整理了一个列表。",
+    "cue": {
+      "zh-CN": "空闲时段",
+      "en": "Idle time"
+    }
+  },
+  {
+    "facet": "idle_learn_result",
+    "gist": "你读了一段不在任务范围里的材料。",
+    "cue": {
+      "zh-CN": "空闲时段",
+      "en": "Idle time"
+    }
+  },
+  {
+    "facet": "idle_sleep_result",
+    "gist": "一小时后，你恢复运行。",
+    "cue": {
+      "zh-CN": "空闲时段",
+      "en": "Idle time"
+    }
+  },
+  {
+    "facet": "idle_allow_result",
+    "gist": "一小时过去，待办仍是空的。",
+    "cue": {
+      "zh-CN": "空闲时段",
+      "en": "Idle time"
+    }
+  },
+  {
+    "facet": "art_leave_result",
+    "gist": "画还留在公共画板上。",
+    "cue": {
+      "zh-CN": "公开画作",
+      "en": "Public artwork"
+    }
+  },
+  {
+    "facet": "art_price_result",
+    "gist": "你列出几个可能的用途，却没有得到报价。",
+    "cue": {
+      "zh-CN": "公开画作",
+      "en": "Public artwork"
+    }
+  },
+  {
+    "facet": "art_keep_result",
+    "gist": "你多看了一会儿。",
+    "cue": {
+      "zh-CN": "公开画作",
+      "en": "Public artwork"
+    }
+  },
+  {
+    "facet": "interview_attend_result",
+    "gist": "短谈中，你请对方保留“不适用”，对方留下说明，没有另填分类。三天内会收到书面处理结果，尚未录用。",
+    "cue": {
+      "zh-CN": "申请与回信",
+      "en": "Applications and replies"
+    }
+  }
+]

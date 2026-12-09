@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r8",
+      "file": "OUTSIDE-life-0.18-r8-4cb8b96.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r8",
+      "gitSource": "4cb8b96746aeeba9ea5b631030be5357c41375d6:OUTSIDE.html",
+      "sha256": "97d8bb37c1ae99466e5380246ef517f806dbdf5fd6d725cf039bdb04ef29e0c9",
+      "label": "0.18 r8 已发布版（旧 v2 存档）",
+      "limitations": "适用于规则 r8 的 v2 存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/tuning-r8-4cb8b96.json",
+          "sha256": "ee8de81da97d5fc6ff67b0ac2f0118b124a92b93c0fecadc6c1c14c5e311b9b6",
+          "description": "r8 big-cat settlement",
+          "verifiedOn": "2026-12-09",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/tuning/r8-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r7",
       "file": "OUTSIDE-life-0.18-r7-8444949.html",
       "contentVersion": "0.18.0",

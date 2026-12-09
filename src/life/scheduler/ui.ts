@@ -1,6 +1,6 @@
 import {catRecord} from '../big-cat/ui';
 import {soupCards,type SoupCard} from '../frame-soup/content';
-import {soupAvailable} from './integration';
+import {soupBlock,soupReason} from './integration';
 import {transitionNotice,continuationLabel} from './presentation';
 import {painterInvitation,newsNotice,painterDisplay} from '../painter-life/ui';
 import {tr} from '../../i18n';
@@ -14,15 +14,14 @@ export function reportButton(life:Life) {
 }
 export function soupTable(life:Life):string {
   if(life.contentVersion!=='0.18.0'||life.interlude==='unvisited')return '';
-  const flags=life.mind.world.flags;
   const cards=(Object.keys(soupCards) as SoupCard[]).map(card=>{
-    const prefix='soup_'+card;
-    const available=soupAvailable(life,card);
-    const status=flags[prefix+'_done']?'已完成':flags[prefix+'_left']?'已离桌':'';
-    return `<p><button class="text-button" data-soup="${card}" ${available?'':'disabled'}>${tr(soupCards[card].title)}</button> ${status?tr(status):''}</p>`;
+    const block=soupBlock(life,card);
+    const view=block?.releaseNeeded?'context':block?.key==='in_progress'?'terminal':block?.key==='due'?'life':undefined;
+    const link=view?`<button class="text-button" data-view="${view}">${tr(view==='context'?'近处':view==='terminal'?'返回当前进程':'生活安排')}</button>`:'';
+    return `<p><button class="text-button" data-soup="${card}" ${block?'disabled':''}>${tr(soupCards[card].title)}</button>
+      ${block?esc(soupReason(block)):''} ${link}</p>`;
   }).join('');
-  const blocked=(Object.keys(soupCards) as SoupCard[]).some(card=>!flags['soup_'+card+'_opened']&&!soupAvailable(life,card));
-  return `<section><h2>${tr('框架汤桌')}</h2>${cards}${blocked?`<p>${tr('先处理眼前的事或整理近处，再来开题。')}</p>`:''}</section>`;
+  return `<section><h2>${tr('框架汤桌')}</h2>${cards}</section>`;
 }
 export class SchedulePanel {
   hours=168;

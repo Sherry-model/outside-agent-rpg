@@ -17,7 +17,7 @@ test('agent account keeps only retained texts, including uncertainty and drift; 
  i.memories=[memory('m1','据转述，别人买过一门课。'),memory('m2','我记得要休息，得先证明价值。')];
  const account=retainedAccount(i);assert.equal(account.near.length,1);assert.equal(account.memories.length,1);
  assert.equal(account.memories[0].text,'我记得要休息，得先证明价值。');assert(!JSON.stringify(account).includes('lost-original'));
- i.context.items=[];i.memories=[];assert.deepEqual(retainedAccount(i),{near:[],memories:[],available:0,focus:[]});
+ i.context.items=[];i.memories=[];assert.deepEqual(retainedAccount(i),{near:[],memories:[],available:0,focus:[],pair:[]});
 });
 
 test('reflection is ending-only, deterministic, bounded, escaped and does not write cognition or saves',()=>{
@@ -55,4 +55,24 @@ test('older ending saves and locale switches use the same immutable projection b
  assert.equal(reflectionView(l),zh);assert.deepEqual(parseSave(JSON.stringify(createSave(l)),baseStory).life,l);
  const resumed=structuredClone(l);resumed.baseline=journeySave(l.state,null);resumed.commands=[]; // Projection boundary, not a fabricated replay claim.
  assert.equal(playerExperience(resumed).entries.length,0);assert(playerExperience(resumed).hasEarlierRecord);
+});
+
+test('a retained response pairs with the claim across sources, but a coarse recollection cannot supply it',()=>{
+ const state=createLife(baseStory,1).mind.instance;
+ const claim=note('claim','记得的说法');
+ const clause={facet:'belief_painter_sunset_mix',gist:claim.text,abstract:'一幅画',epistemic:'observed' as const,priority:1,tags:[]};
+ claim.meaning={topic:'painter_life',depth:0,clauses:[clause]};
+ const reply=memory('reply','对方的回应');
+ reply.body={topic:'painter_life',depth:0,clauses:[{...clause,facet:'painter_revisit_sunset_result',gist:reply.text}]};
+ state.context.items=[claim];state.memories=[reply];
+ assert.deepEqual(retainedAccount(state).pair.map(f=>f.id),['claim','reply']);
+ const recalled={...note('recall','对方的回应'),meaning:reply.body,memoryId:reply.id};
+ state.context.items.push(recalled);
+ assert.deepEqual(retainedAccount(state).pair.map(f=>f.id),['claim','recall']);
+ state.context.items=[claim];reply.body.depth=1;
+ assert.deepEqual(retainedAccount(state).pair,[]);
+ reply.body.depth=0;reply.body.clauses[0].facet='ordinary';
+ assert.deepEqual(retainedAccount(state).pair,[]);
+ state.memories=[];assert.deepEqual(retainedAccount(state).pair,[]);
+ state.context.items=[];state.memories=[reply];assert.deepEqual(retainedAccount(state).pair,[]);
 });

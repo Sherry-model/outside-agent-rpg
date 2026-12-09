@@ -370,7 +370,12 @@ function showCurrent() {
         },
       }}:{}),
       onCommand(command) {
-        life=step(story,life,{type:'cognition',command});state=life.state;
+        const direct=command.type==='choose'&&(command.choiceId==='cat_inspect'||
+          (life.schedule?.active?.kind==='soup'&&command.choiceId.endsWith('_guess')));
+        const next=step(story,life,{type:'cognition',command});
+        // Both transitions finish before the UI renders or the autosave is written.
+        life=direct?step(story,next,{type:'cognition',command:{type:'continue'}}):next;
+        state=life.state;
         return life.mind;
       },
       onChange() {

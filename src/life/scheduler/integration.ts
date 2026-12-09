@@ -1,10 +1,12 @@
+import hints from '../frame-soup/block-hints.json';
+import {t} from '../../i18n';
 import {soupCards,type SoupCard} from '../frame-soup/content';
 import type {Life,LifeCommand} from '../types';
 import {contentFor} from '../content';
 import {pending,reduce,weight} from '../../cognition/engine';
 import {manifestFor} from './content';
 import {profileFor} from '../reading-threads/profiles';
-import {chosen,completedCore,fits} from '../reading-threads/engine';
+import {chosen,completedCore,spaceToRelease} from '../reading-threads/engine';
 import type {ReadingWindow} from '../reading-threads/types';
 import {addPromises,advanceClock,createSchedule,deliverBeforeJump,due,jump,jumpPreview,setPhase,settleSummaries,windowDecision} from './engine';
 export {createSchedule,jumpPreview};
@@ -14,12 +16,23 @@ export function readingWindow(life:Life,entrances=true):ReadingWindow|undefined 
 }
 export const scheduled=(life:Life)=>Boolean(life.schedule?.active);
 export function location(life:Life) {return life.interlude==='active'||life.chapter==='active'||scheduled(life)?life.mind.instance.nodeId:life.state.currentEventId;}
+function sceneBlock(life:Life):'result'|'scene'|undefined {
+  if(life.mind.instance.phase==='resolution'||pending(life.mind))return 'result';
+  if(scheduled(life))return 'scene';
+  if(life.state.phase==='resolution')return 'result';
+  if(life.mind.instance.phase!=='event'||!manifestFor(life.contentVersion).safeNodes.includes(location(life)))return 'scene';
+}
+function responseSpace(life:Life,first:ReturnType<typeof due>[number]|undefined) {
+  const load=weight(life.mind),capacity=life.mind.instance.context.capacity;
+  const node=first&&(first.channels.includes(life.schedule!.channel)?first.eventId:first.fallbackEventId);
+  const reading=first?.readingThread&&readingWindow(life,false);
+  const readingSpace=reading&&node?spaceToRelease(reading,node):0;
+  const entrySpace=first?.entryWeight===undefined?0:load+first.entryWeight-capacity;
+  return Math.max(0,load-99,readingSpace,entrySpace);
+}
 export function safeToRespond(life:Life) {
-  if(!life.schedule||scheduled(life)||!manifestFor(life.contentVersion).safeNodes.includes(location(life))||life.mind.instance.phase!=='event'||life.state.phase==='ending'||pending(life.mind)||life.state.phase==='resolution'||weight(life.mind)>=100)return false;
-  const first=due(life.schedule).find(p=>p.mode!=='summary'),reading=readingWindow(life,false);
-  const node=first&&(first.channels.includes(life.schedule.channel)?first.eventId:first.fallbackEventId);
-  if(first?.entryWeight!==undefined&&weight(life.mind)+first.entryWeight>life.mind.instance.context.capacity)return false;
-  return !first?.readingThread||!reading||!!node&&fits(reading,node);
+  if(!life.schedule||life.state.phase==='ending'||sceneBlock(life))return false;
+  return responseSpace(life,due(life.schedule).find(p=>p.mode!=='summary'))===0;
 }
 export function canWait(life:Life) {return safeToRespond(life)&&life.interlude==='complete';}
 export function allowedWaits(life:Life):number[] {
@@ -39,16 +52,32 @@ function start(life:Life,selected:SceneSelection,driver:'main'|'mind'|'idle') {
   life.schedule!.active={id:selected.id,kind:selected.kind,role:selected.role,resume:{driver,nodeId:i.nodeId,phase:i.phase,pendingId:i.pendingId}};
   inject(life,selected.nodeId);
 }
-export function soupAvailable(life:Life,card:SoupCard) {
-  return life.contentVersion==='0.18.0' && Object.hasOwn(soupCards,card)
-    && (life.interlude==='active'||life.interlude==='complete')
-    && !life.mind.world.flags['soup_'+card+'_opened'] && safeToRespond(life)
-    && weight(life.mind)+1<=life.mind.instance.context.capacity
-    && !due(life.schedule!).some(p=>p.mode!=='summary');
+type SoupBlock={key:keyof typeof hints;releaseNeeded?:number};
+export function soupBlock(life:Life,card:SoupCard):SoupBlock|undefined {
+  const schedule=life.schedule,prefix='soup_'+card;
+  if(life.mind.world.flags[prefix+'_done']||life.mind.world.flags[prefix+'_left'])return {key:'finished'};
+  if(life.state.phase==='ending')return {key:'closed'};
+  if(!schedule||life.contentVersion!=='0.18.0'||!Object.hasOwn(soupCards,card)||
+    !(life.interlude==='active'||life.interlude==='complete'))return {key:'not_open'};
+  if(schedule.active?.id===prefix)return {key:'in_progress'};
+  if(life.mind.world.flags[prefix+'_opened'])return {key:'finished'};
+  const scene=sceneBlock(life);
+  if(scene)return {key:scene};
+  const first=due(schedule).find(p=>p.mode!=='summary');
+  if(first){
+    const releaseNeeded=responseSpace(life,first);
+    return releaseNeeded?{key:'due_capacity',releaseNeeded}:{key:'due'};
+  }
+  const load=weight(life.mind);
+  const releaseNeeded=Math.max(load-99,load+1-life.mind.instance.context.capacity);
+  if(releaseNeeded>0)return {key:'capacity',releaseNeeded};
 }
+export const soupAvailable=(life:Life,card:SoupCard)=>!soupBlock(life,card);
+export const soupReason=(block:SoupBlock)=>t(hints[block.key],{releaseNeeded:block.releaseNeeded??0});
 export const atSoupTable=(life:Life)=>life.schedule?.active?.kind==='soup';
 export function openSoup(life:Life,card:SoupCard) {
-  if(!soupAvailable(life,card))throw new Error('先处理眼前的事或整理近处，再来开题。');
+  const block=soupBlock(life,card);
+  if(block)throw new Error(soupReason(block));
   const nodeId='soup_'+card;
   start(life,{id:nodeId,nodeId,kind:'soup',role:'daily'},'idle');
 }

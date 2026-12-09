@@ -9,8 +9,11 @@ export function completedCore(s:Schedule,node:string,threads:ReadingThread[]) {
   if(!s.reading)return;
   for(const t of threads)if(t.themeNodes.includes(node))s.reading.themes[t.id]=s.coreScenes;
 }
+export function spaceToRelease(w:ReadingWindow,node:string) {
+  return Math.max(0,w.load+(w.weights[node]??0)+1-w.capacity);
+}
 export function fits(w:ReadingWindow,node:string) {
-  return w.load+(w.weights[node]??0)<w.capacity;
+  return spaceToRelease(w,node)===0;
 }
 export function eligible(s:Schedule,w:ReadingWindow,id:string):boolean {
   const r=w.state,t=w.threads.find(t=>t.id===id);
