@@ -450,6 +450,18 @@
                   "action"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "gap-material"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
               }
             ]
           }
@@ -677,6 +689,88 @@
             "disputed",
             "settled",
             "roll"
+          ],
+          "additionalProperties": false
+        },
+        "decisionSheet": {
+          "type": "object",
+          "properties": {
+            "initial": {
+              "enum": [
+                "A",
+                "B",
+                "unknown"
+              ]
+            },
+            "receipt": {
+              "type": "object",
+              "properties": {
+                "plan": {
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "payment": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "packageReturn": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completionPay": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "before": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "actualDelta": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 100
+                },
+                "capExcluded": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "plan",
+                "payment",
+                "packageReturn",
+                "completionPay",
+                "before",
+                "after",
+                "actualDelta",
+                "capExcluded"
+              ],
+              "additionalProperties": false
+            },
+            "after": {
+              "enum": [
+                "A",
+                "B",
+                "unknown",
+                "no_reason",
+                "unanswered"
+              ]
+            }
+          },
+          "required": [
+            "initial"
           ],
           "additionalProperties": false
         }

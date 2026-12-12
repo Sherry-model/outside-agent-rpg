@@ -12,6 +12,7 @@ export interface AutoCompression {
 }
 
 export type LifeCommand =
+  | {type:'gap-material'}
   | {type:'cat-record'; action:'pay'|'terms'}
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }
   | { type: 'auto-compress' }
@@ -36,6 +37,7 @@ export interface Life {
   interlude?: 'unvisited' | 'active' | 'complete';
   commands: LifeCommand[];
   schedule?:Schedule;
+  decisionSheet?:import('./decision-gap/transaction').DecisionSheet;
   catBill?:import('./big-cat/bill').CatBill;
   autoCompression?: AutoCompression;
   news?: import('./news').NewsDelivery[];

@@ -1,3 +1,4 @@
+import {addGapSchedule} from '../decision-gap/content';
 import {addReportPromises} from '../report-exchange/schedule';
 import Ajv from 'ajv';
 import nodeSchema from '../../../schemas/cognition/content.schema.json';
@@ -44,6 +45,7 @@ const selfInquiryManifest=withReadingSchedule(manifest,profileFor('0.16.0'));
 const painterManifest=withReadingSchedule(manifest,profileFor('0.18.0'));
 for(const id of ['painter_sync_help','painter_sync_look'])painterManifest.promises[id]=[{id:'painter_revisit',eventId:'painter_revisit',fallbackEventId:'painter_revisit',role:'branch',title:'三天后的画师回访',afterHours:72,afterScenes:0,mode:'choice',channels:['public','mail'],entryWeight:4}];
 addReportPromises(painterManifest);
+addGapSchedule(painterManifest);
 painterManifest.encounters.push({
   id:'delivery_announcement',nodeId:'delivery_announcement',sourceIds:['AIANE2-E06'],
   role:'daily',weight:1,entryWeight:1,phases:['settled','open'],channels:['public'],

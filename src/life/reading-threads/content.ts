@@ -7,6 +7,17 @@ import type {ReadingProfile} from './types';
 import {libraryFor} from '../reading';
 import type {Life} from '../types';
 
+// A continuous page stays in the same scheduled scene. Every path must return.
+function validateContinuous(base:Content,id:string,path=new Set<string>()){
+  if(id==='schedule_return')return;
+  const node=base.nodes.find(n=>n.id===id);
+  if(path.has(id)||!node||node.kind!=='EVENT'||!node.choices.length)throw new Error('连续实验页缺失、循环或没有出口。');
+  const nextPath=new Set(path).add(id);
+  for(const choice of node.choices){
+    if(choice.check||!choice.outcome)throw new Error('连续实验页需要确定的下一步。');
+    validateContinuous(base,choice.outcome.next,nextPath);
+  }
+}
 /** Validate the entire bounded branch before admitting its first scene. */
 export function validateReadingProfile(p:ReadingProfile,base:Content,version:Life['contentVersion']='0.14.0') {
   const posts=new Set(libraryFor(version).entries.map(e=>e.id));
@@ -30,7 +41,11 @@ export function validateReadingProfile(p:ReadingProfile,base:Content,version:Lif
       let longest=1;
       for(const c of n.choices){
         const a=actions[c.id];
-        if(!a||!c.outcome||c.outcome.next!=='schedule_return'||c.check)throw new Error('阅读支线必须显式返回，不能暗藏连续场景。');
+        if(!a||!c.outcome||c.check||c.outcome.next!==(a.continuous??'schedule_return'))throw new Error('阅读支线必须显式返回，不能暗藏连续场景。');
+        if(a.continuous){
+          if(a.promise||a.remaining!==0||c.capacityExempt)throw new Error('连续实验页不能另约或作为退出。');
+          validateContinuous(base,a.continuous);
+        }
         if(c.capacityExempt&&(a.promise||c.requiresTag||c.requiresWorldFlag||c.costs||c.minCompute||c.outcome.effects))throw new Error('简单退出不能接受承诺或绕过其他条件。');
         if(a.promise){
           const q=a.promise;

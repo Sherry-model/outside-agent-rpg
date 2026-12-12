@@ -6,7 +6,7 @@ export interface ReadingThread {
   id:string; rootPost:string; alternatePosts?:string[]; entry:string; maxScenes:number;
   phases:string[]; channels:string[]; themeNodes:string[];
   /** Every choice must explicitly close the line or schedule its next scene. */
-  steps:Record<string,Record<string,{remaining:number; promise?:PromiseSpec}>>;
+  steps:Record<string,Record<string,{remaining:number; continuous?:string; promise?:PromiseSpec}>>;
 }
 export interface ReadingProfile {
   id:string; threads:ReadingThread[]; nodes:Node[];

@@ -1,3 +1,5 @@
+import {recordChoice} from './decision-gap/sheet';
+import {openGapMaterial} from './scheduler/integration';
 import {termsNote} from './big-cat/content';
 import {afterCatChoice,pay,recordAvailable} from './big-cat/bill';
 import {openReport,openSoup,atSoupTable} from './scheduler/integration';
@@ -78,6 +80,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(command));
+  if(command.type==='gap-material'){openGapMaterial(life);return life;}
   if(command.type==='cat-record'){
     const bill=life.catBill;
     if(!bill||!recordAvailable(life))throw new Error('当前无法操作本单。');
@@ -111,11 +114,12 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
     life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying,!atSoupTable(life));
     if(command.command.type==='choose'){
       const id=command.command.choiceId;
+      recordChoice(before,life,id);
       afterCatChoice(before,life,id);
       if(id==='cat_inspect'&&!life.mind.instance.context.items.some(i=>i.sourceId==='cat_contract'))add(life,termsNote,'cat_contract');
       publishChoice(life,publications,before.mind.instance.nodeId,id);
     }
-    if(scheduled(before)&&before.schedule?.active?.id!=='cat_job'&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
+    if(scheduled(before)&&!['cat_job','gap_experiment','gap_return','gap_material'].includes(before.schedule?.active?.id??'')&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
       life.schedule!.scenes++;life.schedule!.scheduledScenes[life.schedule!.active!.role]++;
     }
     afterScheduledChoice(life,command);

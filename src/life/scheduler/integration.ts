@@ -1,3 +1,4 @@
+import {delivered} from '../decision-gap/sheet';
 import hints from '../frame-soup/block-hints.json';
 import {t} from '../../i18n';
 import {soupCards,type SoupCard} from '../frame-soup/content';
@@ -91,6 +92,10 @@ export function openReport(life:Life) {
   if(!reportAvailable(life))throw new Error('当前没有可打开的夜报草稿。');
   start(life,{id:'report_draft',nodeId:'report_draft',kind:'encounter',role:'branch'},'idle');
 }
+export function openGapMaterial(life:Life) {
+  if(!delivered(life)||!safeToRespond(life)||due(life.schedule!).some(p=>p.mode!=='summary'))throw new Error('请先完成眼前的安排。');
+  start(life,{id:'gap_material',nodeId:'gap_material',kind:'encounter',role:'branch'},'idle');
+}
 function receipts(life:Life,from:number) {
   const s=life.schedule!,content=contentFor(life.contentVersion);
   for(const r of s.receipts.slice(from)) {
@@ -123,7 +128,7 @@ export function finishedScheduled(life:Life,command:LifeCommand) {
 }
 export function finishScheduled(life:Life,replaying=false) {
   const s=life.schedule!,resume=s.active!.resume;
-  if(!atSoupTable(life)){
+  if(!atSoupTable(life)&&s.active!.id!=='gap_material'){
     completedCore(s,life.mind.instance.nodeId,profileFor(life.contentVersion).threads);
     s.scenes++;s.scheduledScenes[s.active!.role]++;
   }

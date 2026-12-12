@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r9",
+      "file": "OUTSIDE-life-0.18-r9-8aa0a63.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r9",
+      "gitSource": "8aa0a63ef33ab72d1a429ee068a108d780f7d153:OUTSIDE.html",
+      "sha256": "d9f2fc37e4a276af5796fb55889e2205de0b760c2f4f7f9ab8e36139324c88e2",
+      "label": "0.18 r9 已发布版（旧 v2 存档）",
+      "limitations": "适用于规则 r9 的 v2 存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/gap-r9-8aa0a63.json",
+          "sha256": "fbad7d7767e8481c2f705f79cb5c2748a92b84798a0a38de0a27835d111ec322",
+          "description": "r9 scheduled big-cat encounter",
+          "verifiedOn": "2026-12-12",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/gap/r9-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r8",
       "file": "OUTSIDE-life-0.18-r8-4cb8b96.html",
       "contentVersion": "0.18.0",

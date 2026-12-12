@@ -1,3 +1,4 @@
+import {gapProfile} from '../decision-gap/content';
 import {sharedComputer} from '../shared-computer/profile';
 import type {Life} from '../types';
 import {readingProfile} from './profile';
@@ -10,8 +11,8 @@ const empty14:ReadingProfile={id:'production',threads:[],nodes:[],semantic:{topi
 
 const production18:ReadingProfile = {
   id:'production',
-  threads:[...production17.threads, ...sharedComputer.threads],
-  nodes:[...production17.nodes, ...sharedComputer.nodes],
+  threads:[...production17.threads, ...sharedComputer.threads, ...gapProfile.threads],
+  nodes:[...production17.nodes, ...sharedComputer.nodes, ...gapProfile.nodes],
   semantic:{
     topics:{...production17.semantic.topics, ...sharedComputer.semantic.topics},
     sources:{...production17.semantic.sources, ...sharedComputer.semantic.sources},
