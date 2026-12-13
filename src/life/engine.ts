@@ -1,3 +1,4 @@
+import {gapNavigation} from './decision-gap/navigation';
 import {recordChoice} from './decision-gap/sheet';
 import {openGapMaterial} from './scheduler/integration';
 import {termsNote} from './big-cat/content';
@@ -178,7 +179,11 @@ function applyStep(story:Story,before:Life,command:LifeCommand,replaying=false):
   // Read the new return receipt / invitation before any automatic compression of it.
   const painterArrival=life.contentVersion==='0.18.0'&&before.mind.instance.nodeId!==life.mind.instance.nodeId
     &&['painter_revisit','painter_portrait'].includes(life.mind.instance.nodeId);
-  if(life.schedule?.active?.id!=='cat_job'&&!atSoupTable(before)&&!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
+  // A page opened for reading must reach its contents before any automatic compression.
+  const prior=before.mind.history.find(h=>h.id===before.mind.instance.pendingId)?.command;
+  const readingNavigation=command.type==='cognition'&&command.command.type==='continue'
+    &&prior?.type==='choose'&&gapNavigation(before.mind.instance.nodeId,prior.choiceId);
+  if(!readingNavigation&&life.schedule?.active?.id!=='cat_job'&&!atSoupTable(before)&&!painterArrival&&life.autoCompression?.enabled&&compressionBoundary(before,command)&&autoCompress(life,replaying)){
     toMain(life);syncEndingFacts(life);
   }
   if(life.autoCompression)settleExhaustion(life);

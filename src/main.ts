@@ -1,3 +1,4 @@
+import {gapNavigation} from './life/decision-gap/navigation';
 import {hasScheduler} from './life/types';
 import { readingSize } from './life/reading-size';
 import { AUTO_SELECTOR, autoCompressionIntroduction, autoCompressionPanel, autoCompressionNotice, autoCompressionAction, autoCompressionSnapshot } from './life/auto-compression-ui';
@@ -371,7 +372,7 @@ function showCurrent() {
         },
       }}:{}),
       onCommand(command) {
-        const direct=command.type==='choose'&&(command.choiceId==='cat_inspect'||
+        const direct=command.type==='choose'&&(gapNavigation(life.mind.instance.nodeId,command.choiceId)||command.choiceId==='cat_inspect'||
           (life.schedule?.active?.kind==='soup'&&command.choiceId.endsWith('_guess')));
         const next=step(story,life,{type:'cognition',command});
         // Both transitions finish before the UI renders or the autosave is written.

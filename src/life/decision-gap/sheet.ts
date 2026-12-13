@@ -17,7 +17,7 @@ export function fields(sheet:DecisionSheet){
 }
 function evidence(life:Life,id:string,text:string,abstract:string,sourceLabel:string,facet=id,amount=1){
   const note:NoteTemplate={id,text,sourceLabel,weight:amount,tags:[],confidence:'HIGH',
-    meaning:{topic:facet,depth:0,clauses:[{facet,gist:text,abstract,epistemic:facet==='gap_actual'?'observed':'reported',priority:2,tags:[]}]}};
+    meaning:{topic:facet==='gap_actual'?'gap_experiment':facet,depth:0,clauses:[{facet,gist:text,abstract,epistemic:facet==='gap_actual'?'observed':'reported',priority:2,tags:[]}]}};
   life.mind.instance.context.items.push({...note,id:id+'-'+life.commands.length,pinned:false,sourceId:id,historyId:'life-'+life.commands.length});
 }
 export function recordChoice(before:Life,life:Life,id:string){

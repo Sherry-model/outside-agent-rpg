@@ -38,9 +38,12 @@ export function withGap(base:Content):Content {
   const content=structuredClone(base),semantic=content.semantic!;
   function note(id:string,text:string,abstract:string,cue:string,sourceLabel:string):NoteTemplate {
     const facet=id.toLowerCase().replace(':','_');
-    semantic.topics[facet]=cue;
-    const meaning=semantic.sources[id]={topic:facet,depth:0,clauses:[{facet,gist:text,abstract,
-      epistemic:id.startsWith('reading:')?'reported' as const:'observed' as const,priority:2,tags:[]}]};
+    const experiment=id.startsWith('gap_initial_')||id.startsWith('gap_after_');
+    const topic=experiment?'gap_experiment':facet;
+    semantic.topics[topic]=experiment?c.quote.heading:cue;
+    const priority=id.startsWith('gap_initial_')?3:id.startsWith('gap_after_')?1:2;
+    const meaning=semantic.sources[id]={topic,depth:0,clauses:[{facet,gist:text,abstract,
+      epistemic:id.startsWith('reading:')?'reported' as const:'observed' as const,priority,tags:[]}]};
     return {id,text,sourceLabel,weight:1,confidence:'HIGH',tags:[],meaning};
   }
   for(const [post,info] of [[gapRecruitment,c.recruitment],[gapSummary,c.public_summary]] as const)
@@ -69,7 +72,9 @@ export function withGap(base:Content):Content {
           const label:Label=after==='A'?(initial==='A'?'after_A_keep':'after_A_now'):after==='unanswered'?'after_skip':after==='B'?'after_B':after==='unknown'?'after_unknown':'after_no_reason';
           const id='after_'+initial+'_'+plan+'_'+after;
           const response=c.reassessment['response_'+after as keyof typeof c.reassessment];
-          return action(id,label,exit,response,note('gap_'+id,c.reassessment_notes[after],c.reassessment_notes.abstract,c.reassessment_notes.cue,c.ui.source_labels.after));
+          const choice=action(id,label,exit,response,note('gap_'+id,c.reassessment_notes[after],c.reassessment_notes.abstract,c.reassessment_notes.cue,c.ui.source_labels.after));
+          if(after==='unanswered')choice.capacityExempt='exit';
+          return choice;
         }));
     }
   }
