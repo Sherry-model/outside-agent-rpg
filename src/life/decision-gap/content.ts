@@ -88,7 +88,7 @@ export function withGap(base:Content):Content {
   ]);
   for(const [pageId,title] of [['gap_public',c.public_summary.title],['gap_private',c.returned.title]]){
     page(pageId,title,[pageId==='gap_private'?c.returned.preamble:c.public_summary.source],[
-      action(pageId+'_back','open_return','gap_material',c.ui.available),
+      {...action(pageId+'_back','open_return','gap_material',c.ui.available),capacityExempt:'exit'},
       leave(pageId+'_close','leave_reading',c.ui.leave_view),
     ]);
   }

@@ -107,14 +107,28 @@ test('opening the returned sheet at capacity is atomic navigation and never auto
   assert.deepEqual(coarseRecall.decisionSheet,life.decisionSheet);
   life=step(baseStory,life,{type:'configure-compression',enabled:true,investment:0});
   // Only capacity is controlled. The journey, saved answers and delivered queue above are legal.
-  const used=weight(life.mind);life.mind.instance.context.capacity=used+2;
-  const before=structuredClone(life);
-  answer('gap_private');next();
-  assert.equal(life.mind.instance.nodeId,'gap_private');assert.equal(life.mind.instance.phase,'event');
-  assert.equal(weight(life.mind),used+2);assert.equal(life.mind.rngState,before.mind.rngState);
-  assert.equal(life.mind.history.length,before.mind.history.length+2);
-  assert.deepEqual(life.mind.instance.memories,before.mind.instance.memories);
-  assert.deepEqual(life.decisionSheet,before.decisionSheet);
-  assert.equal(life.schedule!.hour,before.schedule!.hour);
-  assert(life.mind.instance.context.items.some(i=>i.sourceId==='gap_returned'));
+  const directory=structuredClone(life);
+  const used=weight(life.mind);
+  for(const [kind,cost] of [['private',2],['public',3]] as const){
+    life=structuredClone(directory);
+    life.mind.instance.context.capacity=used+cost;
+    const before=structuredClone(life);
+    answer('gap_'+kind);next();
+    assert.equal(life.mind.instance.nodeId,'gap_'+kind);
+    assert.equal(life.mind.instance.phase,'event');
+    assert.equal(weight(life.mind),used+cost);
+    const source=kind==='private'?'gap_returned':'gap_public_summary';
+    assert(life.mind.instance.context.items.some(i=>i.sourceId===source));
+    const loaded=structuredClone(life.mind.instance.context);
+    answer('gap_gap_'+kind+'_back');next();
+    assert.equal(life.mind.instance.nodeId,'gap_material');
+    assert.deepEqual(life.mind.instance.context,loaded);
+    assert.equal(life.mind.rngState,before.mind.rngState);
+    assert.equal(life.mind.history.length,before.mind.history.length+4);
+    assert.deepEqual(life.mind.instance.memories,before.mind.instance.memories);
+    assert.deepEqual(life.decisionSheet,before.decisionSheet);
+    assert.equal(life.schedule!.hour,before.schedule!.hour);
+    assert.throws(()=>answer(kind==='private'?'gap_public':'gap_private'),/已满/);
+    answer('gap_close');
+  }
 });
