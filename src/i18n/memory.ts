@@ -6,17 +6,23 @@ import {getLocale, hasTranslation, t} from './index';
 export function memoryText(source: string, meaning?: Meaning): string {
   if (!meaning?.clauses.length) return getLocale() === 'en' ? legacyMemoryText(source) : source;
   const clauses = meaning.clauses;
-  const canonical = clauses.map(c => (c.epistemic === 'reported' ? '据转述，' : c.epistemic === 'unknown' ? '尚不能确定：' : '') + c.gist).join('；') + '。';
+  const parts = clauses.map(c => (c.epistemic === 'reported' ? '据转述，' : c.epistemic === 'unknown' ? '尚不能确定：' : '') + c.gist);
+  const canonical = parts.join('；') + '。';
   if (getLocale() !== 'en') {
     // Repair only reducer-added separators, not stored wording, recall cost or unknown formats.
-    return canonical === source ? source.replace(/。(?=；|。$)/g, '') : source;
+    if (canonical !== source) return source;
+    return parts.map((part, i) => {
+      if (/[。！？]”$|[！？]$/u.test(part)) return part;
+      return part.replace(/。$/u, '') + (i === parts.length - 1 ? '。' : '；');
+    }).join('');
   }
   // Old/unknown formats and partially translated summaries fall back as a whole.
   if (canonical !== source || clauses.some(c => !hasTranslation(c.gist))) return t(source);
   return clauses.map(c => {
-    const gist = t(c.gist).replace(/\.$/, '');
-    return c.epistemic === 'reported' ? t('据转述，{gist}', {gist}) : c.epistemic === 'unknown' ? t('尚不能确定：{gist}', {gist}) : gist;
-  }).join('. ') + '.';
+    const gist = t(c.gist);
+    const text = c.epistemic === 'reported' ? t('据转述，{gist}', {gist}) : c.epistemic === 'unknown' ? t('尚不能确定：{gist}', {gist}) : gist;
+    return /[.!?][”’"]?$/u.test(text) ? text : text + '.';
+  }).join(' ');
 }
 export function contextText(item: ContextItem): string {
   return item.memoryId ? memoryText(item.text, item.meaning) : t(item.text);

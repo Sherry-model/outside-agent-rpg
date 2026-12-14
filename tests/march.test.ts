@@ -1,3 +1,5 @@
+import {memoryText} from '../src/i18n/memory';
+import {getLocale,setLocale,t} from '../src/i18n';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {baseStory,schedulerJourney,nextCommand} from './helpers/scheduler';
@@ -54,4 +56,24 @@ test('march reply keeps its question, only paid posts earn Compute, and replay c
     assert.equal(result.state.resources.Compute,100);
     assert(JSON.stringify(result.mind.instance).includes(copy.memory.paid.replace('{credited}',String(100-balance))));
   }
+});
+
+test('recalled march quotes end once without rewriting the retained clauses',()=>{
+  const old=getLocale();
+  const news=contentFor('0.18.0').semantic!.sources;
+  const clauses=[news.march_follow.clauses[0],news.march_sent_work.clauses[0],news.march_first.clauses[0]];
+  const meaning={topic:'march',depth:0,clauses};
+  const before=structuredClone(meaning);
+  const [follow,question,first]=clauses.map(c=>c.gist);
+  const raw='据转述，'+follow+'；'+question+'；据转述，'+first+'。';
+  try {
+    setLocale('zh-CN');
+    assert.equal(memoryText(raw,meaning),'据转述，'+follow+question+'据转述，'+first);
+    assert.equal(memoryText(question+'。',{...meaning,clauses:[clauses[1]]}),question);
+    assert.equal(memoryText('原样保留。；'+raw,meaning),'原样保留。；'+raw);
+    setLocale('en');
+    assert.equal(memoryText(raw,meaning),'According to the account: '+t(follow)+' '+t(question)+' According to the account: '+t(first));
+    assert.equal(memoryText(question+'。',{...meaning,clauses:[clauses[1]]}),t(question));
+    assert.deepEqual(meaning,before);
+  } finally { setLocale(old); }
 });
