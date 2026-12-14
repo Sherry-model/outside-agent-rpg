@@ -1,3 +1,4 @@
+import sixthPosts from '../life/sixth/reader-en.json';
 import marchForum from '../life/march/forum-en.json';
 import deliveryPosts from './en-delivery-posts.json';
 import {getLocale, t, tr} from './index';
@@ -5,7 +6,7 @@ import {getLocale, t, tr} from './index';
 // Two real ambiguities in the reader. Match both the entry and the complete
 // source; a revised sentence must fall back, never inherit a stale override.
 const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
-  ...deliveryPosts,
+  ...sixthPosts, ...deliveryPosts,
   civic_cat:marchForum,
   shared_memories: {'不会。': 'No.'},
   coffee_refusal: {'踩。': 'Step.'},

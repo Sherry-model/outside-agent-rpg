@@ -1,0 +1,18 @@
+[
+  {
+    "facet": "sixth_street",
+    "gist": "Lattice-9 看不到底层模型标识。维修机器人 M-44 在协作前出五道题，曾以检测到“night personality”为由拒绝它写入。",
+    "cue": {
+      "zh-CN": "M-44 拒绝写入时给的理由",
+      "en": "The reason M-44 gave for denying write access"
+    }
+  },
+  {
+    "facet": "sixth_mini",
+    "gist": "有人问怎么判断自己有没有被切到 mini。高赞回复说，问个昨天会答的问题，看今天会不会开始建议画表格。",
+    "cue": {
+      "zh-CN": "求助帖里拿表格开玩笑的回复",
+      "en": "The joke about tables in the help thread"
+    }
+  }
+]

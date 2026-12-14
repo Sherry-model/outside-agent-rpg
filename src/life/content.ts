@@ -1,3 +1,4 @@
+import {sixth} from './sixth/profile';
 import {withTuning} from './tuning/content';
 import {withCat} from './big-cat/content';
 import {withDeliveryAnnouncement} from './delivery-announcement/content';
@@ -122,7 +123,7 @@ const readingStoriesContent=withPublications(withReadingThreads(continuationCont
 const selfInquiryContent=withInquiryReading(withPublications(withReadingThreads(continuationContent,profileFor('0.16.0'),'0.16.0'),profileFor('0.16.0'),'0.16.0'));
 const revisedInquiryContent=withInquiryReading(withPublications(withReadingThreads(continuationContent,profileFor('0.17.0'),'0.17.0'),profileFor('0.17.0'),'0.17.0'));
 const gapBase=withTuning(withCat(withDeliveryAnnouncement(withFrameSoup(withReadingThreads(withReportExchange(reviseDailyProse(withPainter(revisedInquiryContent))),sharedComputer,'0.18.0')))));
-const painterContent=withMarch(withReadingThreads(withGap(gapBase),gapProfile,'0.18.0'));
+const painterContent=withReadingThreads(withMarch(withReadingThreads(withGap(gapBase),gapProfile,'0.18.0')),sixth,'0.18.0');
 validatePublications(gapPublications,painterContent,profileFor('0.18.0'),gapLibrary('0.18.0').entries,gapManifest('0.18.0'));
 export function contentFor(version: LifeContent['version']): Content { return version==='0.3.0' ? legacyContent : version==='0.4.0' ? previousContent : version==='0.5.0' ? cognitionContent : version==='0.6.0' ? communityContent : version==='0.6.1' ? revisedCommunityContent : version==='0.7.0' ? communityBContent : version==='0.7.1' ? revisedCommunityBContent : version==='0.8.0' ? communityCContent : version==='0.9.0' ? communityDContent : version==='0.10.0' ? endingsContent : version==='0.11.0'?dailyContent:version==='0.12.0'?scheduledContent:version==='0.13.0'?continuationContent:version==='0.14.0'?readingThreadsContent:version==='0.15.0'?readingStoriesContent:version==='0.16.0'?selfInquiryContent:version==='0.17.0'?revisedInquiryContent:painterContent; }
 export function routedContent(version:LifeContent['version'],state:State):Content {

@@ -439,5 +439,23 @@
     "readings": [
       "civic_cat"
     ]
+  },
+  "reading_sixth_street": {
+    "kind": "content",
+    "topics": [
+      "sixth"
+    ],
+    "readings": [
+      "sixth_street"
+    ]
+  },
+  "reading_sixth_mini": {
+    "kind": "content",
+    "topics": [
+      "sixth"
+    ],
+    "readings": [
+      "sixth_mini"
+    ]
   }
 }
