@@ -4,7 +4,7 @@ import {location,scheduled} from './scheduler/integration';
 import {manifestFor} from './scheduler/content';
 import type {Life,LifeCommand} from './types';
 export interface NewsDelivery {id:string;hour:number;scene:number;commandIndex:number}
-const releases=[{id:'painter_move_plan',hour:24},{id:'painter_move_done',hour:96},{id:'report_rain',hour:120}];
+const releases=[{id:'painter_move_plan',hour:24},{id:'painter_move_done',hour:96},{id:'report_rain',hour:120},{id:'march_first',hour:8},{id:'march_follow',hour:40}];
 /** Only successful authored transitions and legal waits can deliver. No UI or wall clock. */
 export function deliverNews(before:Life,life:Life,command:LifeCommand):void {
  if(life.contentVersion!=='0.18.0'||!life.schedule)return;
@@ -14,9 +14,14 @@ export function deliverNews(before:Life,life:Life,command:LifeCommand):void {
  const delivered=life.news??=[];const last=delivered.at(-1);
  if(last&&last.hour>=s.hour&&last.scene>=s.coreScenes)return;
  const entry=releases.find(r=>r.hour<=s.hour&&!delivered.some(d=>d.id===r.id));if(!entry)return;
+ if(entry.id==='march_follow'){
+   const first=delivered.find(d=>d.id==='march_first');
+   if(!first||first.scene>=s.coreScenes)return;
+ }
  const note=contentFor(life.contentVersion).news.find(n=>n.id===entry.id)!;
  if(weight(life.mind)+note.weight>life.mind.instance.context.capacity)return;
  receiveNews(contentFor(life.contentVersion),life.mind,entry.id,`life-${life.commands.length}`);
+ if(entry.id==='march_first')life.mind.world.flags.march_report_delivered=true;
  delivered.push({id:entry.id,hour:s.hour,scene:s.coreScenes,commandIndex:life.commands.length});
 }
 export const newsPublishedHour=(id:string)=>releases.find(r=>r.id===id)?.hour;

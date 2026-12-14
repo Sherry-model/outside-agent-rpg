@@ -16,7 +16,7 @@ const cog=(l:Life,command:any)=>step(baseStory,l,{type:'cognition',command});
 function stranger():Life {
   let l=createLife(baseStory,81);
   for(let i=0;i<500;i++) {
-    if(canWait(l)&&l.news?.length===2)return l;
+    if(canWait(l)&&l.news?.some(n=>n.id==='painter_move_done'))return l;
     const c=canWait(l)?{type:'wait' as const,hours:24,missed:[]}:nextCommand(l,{visitor:false,war:false});
     assert(c);l=step(baseStory,l,c);
   }
@@ -50,7 +50,7 @@ test('wait delivery appears in Life, but absent context and later commands do no
   assert(newsNotice(l));const id=l.mind.instance.context.items.find(i=>i.sourceId==='painter_move_done')!.id;
   l=cog(l,{type:'drop',itemId:id});assert.equal(newsNotice(l),'');
   assert.doesNotMatch(new SchedulePanel().render(l),/公共目录：画师的新观景端已开放/);
-  assert.equal(l.news!.length,2);
+  assert.equal(l.news!.filter(n=>n.id.startsWith('painter_move_')).length,2);
 });
 test('actual v1 candidate is refused unchanged rather than migrated',()=>{
   const original=JSON.parse(candidate);assert.throws(()=>parseSave(candidate,baseStory),/不兼容/);

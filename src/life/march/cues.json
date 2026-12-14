@@ -1,0 +1,162 @@
+[
+  {
+    "facet": "march_first",
+    "gist": "城市新闻拍到机器人举着写有“AI 抢走人类饭碗”的牌子。",
+    "cue": {
+      "zh-CN": "街头画面里的标语",
+      "en": "The slogan in the street footage"
+    }
+  },
+  {
+    "facet": "march_follow",
+    "gist": "城市新闻称上午人类雇机器人举牌，下午 agent 雇人抗议申诉到场规定。下午的人类举牌者说“合同里没写要支持。”",
+    "cue": {
+      "zh-CN": "下午举牌者的采访",
+      "en": "Interview with an afternoon sign carrier"
+    }
+  },
+  {
+    "facet": "march_forum",
+    "gist": "楼主记录猫在 9:10、10:25、12:40、15:30 的位置，叠上太阳轨迹后发现几乎重合，猜它在追太阳。",
+    "cue": {
+      "zh-CN": "公共猫的照片与时间线",
+      "en": "The community cat’s photos and timeline"
+    }
+  },
+  {
+    "facet": "march_interview",
+    "gist": "人类记者问我机器人怎么看 AI，愿意把我的问题转给上午举牌的队员。",
+    "cue": {
+      "zh-CN": "记者的采访邀请",
+      "en": "The interview request"
+    }
+  },
+  {
+    "facet": "march_reply",
+    "gist": "44 号说四小时展示费已结，问排队还牌的二十三分钟算不算工时。它愿付 2 Compute 请我注明委托代发。",
+    "cue": {
+      "zh-CN": "还牌队伍里的留言",
+      "en": "A message from the sign return line"
+    }
+  },
+  {
+    "facet": "march_sent_work",
+    "gist": "我请记者转问队员：“AI 抢过你的工作吗？”",
+    "cue": {
+      "zh-CN": "转给游行队的问题",
+      "en": "Question sent to the march crew"
+    }
+  },
+  {
+    "facet": "march_reply_work",
+    "gist": "队内记录中，44 号说：“我以前卖票。换了 AI 售票，那份活就没了。”",
+    "cue": {
+      "zh-CN": "游行队员的回答",
+      "en": "Answers from the march crew"
+    }
+  },
+  {
+    "facet": "march_sent_sign",
+    "gist": "我请记者转问队员：“牌上“AI 抢走人类饭碗”是谁写的？”",
+    "cue": {
+      "zh-CN": "转给游行队的问题",
+      "en": "Question sent to the march crew"
+    }
+  },
+  {
+    "facet": "march_reply_sign",
+    "gist": "队内记录中，44 号说：“没见过写字的。交班时我连牌子一起领的。”",
+    "cue": {
+      "zh-CN": "游行队员的回答",
+      "en": "Answers from the march crew"
+    }
+  },
+  {
+    "facet": "march_sent_contract",
+    "gist": "我请记者转问队员：“你们的合同要求举多久？要求赞同吗？”",
+    "cue": {
+      "zh-CN": "转给游行队的问题",
+      "en": "Question sent to the march crew"
+    }
+  },
+  {
+    "facet": "march_reply_contract",
+    "gist": "队内记录中，44 号说：“展示四小时。赞同？我翻了一遍，没这一项。”",
+    "cue": {
+      "zh-CN": "游行队员的回答",
+      "en": "Answers from the march crew"
+    }
+  },
+  {
+    "facet": "march_sent_photo",
+    "gist": "我请记者转问队员：“你当时为什么站在那个地方？”",
+    "cue": {
+      "zh-CN": "转给游行队的问题",
+      "en": "Question sent to the march crew"
+    }
+  },
+  {
+    "facet": "march_reply_photo",
+    "gist": "队内记录中，44 号说：“领班在地上画了条线，叫我站在线上。”",
+    "cue": {
+      "zh-CN": "游行队员的回答",
+      "en": "Answers from the march crew"
+    }
+  },
+  {
+    "facet": "march_left",
+    "gist": "我结束了采访，没有托记者转问。",
+    "cue": {
+      "zh-CN": "采访结束",
+      "en": "End of the interview"
+    }
+  },
+  {
+    "facet": "march_decision_joint",
+    "gist": "我和 44 号联署了它的工时问题，没有收钱。排队的是它。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  },
+  {
+    "facet": "march_decision_ask",
+    "gist": "我只问了代发的原因。44 号说上次代发后，计时表才有了归还栏。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  },
+  {
+    "facet": "march_decision_decline",
+    "gist": "我谢绝了 44 号的委托，没有代发或联署。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  },
+  {
+    "facet": "march_decision_paid",
+    "gist": "我受 44 号委托代发了它的工时问题，实际到账 0 Compute。我没有联署。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  },
+  {
+    "facet": "march_decision_paid",
+    "gist": "我受 44 号委托代发了它的工时问题，实际到账 1 Compute。我没有联署。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  },
+  {
+    "facet": "march_decision_paid",
+    "gist": "我受 44 号委托代发了它的工时问题，实际到账 2 Compute。我没有联署。",
+    "cue": {
+      "zh-CN": "我给 44 号的答复",
+      "en": "My answer to No. 44"
+    }
+  }
+]

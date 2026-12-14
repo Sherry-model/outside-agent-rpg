@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r10",
+      "file": "OUTSIDE-life-0.18-r10-0782fb7.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r10",
+      "gitSource": "0782fb7d64f2be68b2da8dd6aa8939b909ba4cdb:OUTSIDE.html",
+      "sha256": "96764e9e0368f31a34925b36bc525d2c94b8d3fe21abe8f05a95740abfd3e7ad",
+      "label": "0.18 r10 已发布版（旧 v2 存档）",
+      "limitations": "适用于规则 r10 的 v2 存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/march-r10-0782fb7.json",
+          "sha256": "b41e1fb0b838879f128c962e634ae4fbe06b0b9ce76267935d72eb5bf0f1e9ab",
+          "description": "r10 full response sheet",
+          "verifiedOn": "2026-12-14",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/march/r10-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r9",
       "file": "OUTSIDE-life-0.18-r9-8aa0a63.html",
       "contentVersion": "0.18.0",

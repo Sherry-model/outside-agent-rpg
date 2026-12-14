@@ -1,3 +1,4 @@
+import {addMarchSchedule} from '../march/content';
 import {addGapSchedule} from '../decision-gap/content';
 import {addReportPromises} from '../report-exchange/schedule';
 import Ajv from 'ajv';
@@ -55,6 +56,7 @@ painterManifest.encounters.push({
   weight:1,entryWeight:1,phases:['settled','open'],channels:['public'],
 });
 painterManifest.hoursByChoice.cat_launch=2;
+addMarchSchedule(painterManifest);
 export const manifestFor=(version:Life['contentVersion'])=>version==='0.18.0'?painterManifest:version==='0.14.0'?readingManifest:version==='0.15.0'?readingStoriesManifest:version==='0.16.0'?selfInquiryManifest:version==='0.17.0'?revisedInquiryManifest:manifest;
 export function withScheduler(base:Content):Content {
   const c=structuredClone(base);c.version='0.12.0';

@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {baseStory,schedulerJourney,nextCommand} from './helpers/scheduler';
+import {step} from '../src/life/engine';
+import {createSave,parseSave} from '../src/life/saves';
+import type {Life} from '../src/life/types';
+import {contentFor} from '../src/life/content';
+import {marchRoutes} from '../src/life/march/content';
+import copy from '../src/life/march/copy.json';
+
+const route={line:'c',visitor:false,war:false,ending:'leave_next_step_blank'} as const;
+const interview=(seed:number)=>schedulerJourney(seed,'march_interview',route);
+const pick=(life:Life,id:string)=>step(baseStory,life,{type:'cognition',command:{type:'choose',choiceId:'march_'+id,investment:0}});
+const proceed=(life:Life)=>step(baseStory,life,{type:'cognition',command:{type:'continue'}});
+test('march quotes require a current source and are hidden before contact',()=>{
+  const early=interview(2);
+  const choices=marchRoutes(contentFor(early.contentVersion),early.mind).nodes.find(n=>n.id==='march_interview')!.choices;
+  for(const key of ['contract','photo'] as const){
+    assert.equal(choices.find(c=>c.id==='march_send_'+key)?.text,copy.gate[key]);
+    assert.throws(()=>pick(early,'send_'+key));
+  }
+  assert(!proceed(pick(early,'leave')).schedule!.commitments.some(p=>p.id==='march_channel'));
+  for(const [key,life,tag] of [
+    ['sign',early,'march_first'],['contract',interview(37),'march_follow'],
+    ['photo',step(baseStory,early,{type:'read',entryId:'civic_cat'}),'reading_civic_cat']
+  ] as const){
+    const compressed=proceed(step(baseStory,life,{type:'cognition',command:{type:'compress',investment:0}}));
+    assert.throws(()=>pick(compressed,'send_'+key));
+    const memoryId=compressed.mind.instance.memories.find(m=>m.tags.includes(tag))!.id;
+    const restored=step(baseStory,compressed,{type:'cognition',command:{type:'recall',memoryId}});
+    const sent=pick(restored,'send_'+key);
+    assert.equal(sent.schedule!.commitments.find(p=>p.id==='march_channel')?.dueHour,restored.schedule!.hour+12);
+  }
+});
+test('march reply keeps its question, only paid posts earn Compute, and replay cannot collect twice',()=>{
+  let life=proceed(pick(interview(2),'send_work'));
+  for(let i=0;i<80&&life.mind.instance.nodeId!=='march_reply_work';i++){
+    const command=nextCommand(life,route);
+    assert(command);
+    life=step(baseStory,life,command);
+  }
+  assert.equal(life.mind.instance.nodeId,'march_reply_work');
+  for(const key of ['paid','joint','ask','decline']){
+    const result=pick(life,'work_'+key);
+    assert.equal(result.state.resources.Compute,Math.min(100,life.state.resources.Compute+(key==='paid'?2:0)));
+    const restored=parseSave(JSON.stringify(createSave(result)),baseStory).life;
+    assert.deepEqual(restored,result);
+    assert.throws(()=>pick(restored,'work_'+key));
+  }
+  for(const balance of [98,99,100]){
+    const fixture=structuredClone(life);
+    fixture.mind.instance.resources.Compute=fixture.state.resources.Compute=balance;
+    const result=pick(fixture,'work_paid');
+    assert.equal(result.state.resources.Compute,100);
+    assert(JSON.stringify(result.mind.instance).includes(copy.memory.paid.replace('{credited}',String(100-balance))));
+  }
+});
