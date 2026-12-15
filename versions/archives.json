@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r12",
+      "file": "OUTSIDE-life-0.18-r12-666a5e7.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r12",
+      "gitSource": "666a5e77802170c4a86a0daebf2aa6e591919783:OUTSIDE.html",
+      "sha256": "c84046f81291036c8db5eef59de872575776f7fd0f5bc6cc07d826d0f99e7fca",
+      "label": "0.18 r12 验收候选（旧 v2 存档）",
+      "limitations": "仅用于 r12 验收候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/home-r12-666a5e7.json",
+          "sha256": "85f213e04b0610163d707d39868fd4a9d93646836bea3112a063116539aab7d1",
+          "description": "r12 pending table response",
+          "verifiedOn": "2026-12-15",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/cat-review/r12-export.json"
+        }
+      ]
+    },
+    {
       "id": "life-r11",
       "file": "OUTSIDE-life-0.18-r11-11c9d10.html",
       "contentVersion": "0.18.0",

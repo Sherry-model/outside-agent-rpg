@@ -1,3 +1,4 @@
+import reviewPost from './cat-review/post.json';
 import sixthPosts from './sixth/posts.json';
 import civicCat from './march/reading.json';
 import {gapRecruitment,gapSummary} from './decision-gap/posts';
@@ -41,7 +42,7 @@ export const library = parseReading({...raw,version:'0.4.0',sections,entries:[..
 const dailyLibrary = parseReading({...library,entries:[...library.entries,...dailyForum]});
 const publicationLibrary=parseReading({...dailyLibrary,entries:[...dailyLibrary.entries,...publications.posts]});
 const inquiryLibrary=parseReading({...publicationLibrary,entries:[...publicationLibrary.entries,...selfInquiry]});
-const reportLibrary=parseReading({...inquiryLibrary,entries:[...inquiryLibrary.entries,...reportPosts,...sharedPosts,...soupPost,...deliveryPosts,gapRecruitment,gapSummary,civicCat,...sixthPosts]});
+const reportLibrary=parseReading({...inquiryLibrary,entries:[...inquiryLibrary.entries,...reportPosts,...sharedPosts,...soupPost,...deliveryPosts,gapRecruitment,gapSummary,civicCat,...sixthPosts,reviewPost]});
 export const libraryFor = (version:Life['contentVersion']) => version==='0.18.0'?reportLibrary:(version==='0.16.0'||version==='0.17.0')?inquiryLibrary:hasPublications(version)?publicationLibrary:(version==='0.11.0'||version==='0.12.0'||version==='0.13.0'||version==='0.14.0')?dailyLibrary:library;
 const communityPages=parseReading({...raw,version:'0.4.0',sections,entries:currentPages}).entries;
 // Used only to validate local bookmark preferences; game availability is readingEntries.
