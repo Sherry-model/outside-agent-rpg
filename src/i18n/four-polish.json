@@ -1,0 +1,310 @@
+{
+  "base": "f2e8ec047dbc6babccf6992b4a67653818297f32",
+  "scope": "0.18.0 / r13 display only",
+  "material": {
+    "blocked": {
+      "zh": "本次新增占用 {weight} 格。请整理近处，至少腾出 {missing} 格。",
+      "en": "Additional Context slots needed: {weight}. Free up at least {missing} in Nearby."
+    },
+    "available": {
+      "zh": "本次新增占用 {weight} 格。",
+      "en": "Additional Context slots needed: {weight}."
+    },
+    "loaded": {
+      "zh": "已在近处，重读不增加占用。",
+      "en": "Already in Nearby. Rereading takes no extra space."
+    },
+    "fullLoaded": {
+      "zh": "已在近处，重读不增加占用。近处已满，仍需先整理。",
+      "en": "Rereading takes no extra space, but Nearby is full. Compress first."
+    },
+    "full": {
+      "zh": "近处已满。本次需新增 {weight} 格，还差 {missing} 格。请先整理。",
+      "en": "Nearby is full. This needs {weight} additional slots. Free up {missing} first."
+    },
+    "action": {
+      "zh": "前往整理区",
+      "en": "Go to compression controls"
+    }
+  },
+  "snapshot": {
+    "empty": {
+      "zh": "建立手动快照",
+      "en": "Create manual snapshot"
+    },
+    "occupied": {
+      "zh": "覆盖手动快照",
+      "en": "Replace manual snapshot"
+    }
+  },
+  "mara": {
+    "preview": {
+      "zh": "清单应付 8 点，预计实收 {received} 点，因上限不计入 {excluded} 点。无需额外费用。",
+      "en": "Checklist fee due: 8 Compute. Expected credit: {received}. Excluded by the cap: {excluded}. No extra charge."
+    },
+    "actual": {
+      "zh": "清单应付 8 点，实收 {received} 点，因上限未计入 {excluded} 点。",
+      "en": "Checklist fee due: 8 Compute. Credited: {received}. Excluded by the cap: {excluded}."
+    },
+    "due": {
+      "zh": "清单应付 8 点。",
+      "en": "The checklist fee is 8 Compute."
+    },
+    "settled": {
+      "zh": "清单按 8 点结算。",
+      "en": "The checklist fee was settled at the agreed rate of 8 Compute."
+    },
+    "onlySettled": {
+      "zh": "清单已结算。",
+      "en": "The checklist fee has been settled."
+    },
+    "rows": [
+      {
+        "old": {
+          "zh": "Mara 在昨天的回执旁签收。8 点额度到账。“看到了，中午不用再催。”",
+          "en": "Mara signs beside yesterday’s receipt. The 8 credits arrive. “Seen it. No need to chase at noon.”"
+        },
+        "display": {
+          "zh": "Mara 在昨天的回执旁签收。{settlement}“看到了，中午不用再催。”",
+          "en": "Mara signs beside yesterday’s receipt. {settlement} “Seen it. No need to chase at noon.”"
+        }
+      },
+      {
+        "old": {
+          "zh": "我收到了已交付清单的 8 点报酬。我只回复交付回执。",
+          "en": "I received 8 for the delivered checklist. I only acknowledged the delivery receipt."
+        },
+        "display": {
+          "zh": "清单按 8 点结算。我只回复交付回执。",
+          "en": "The checklist fee was settled at the agreed rate of 8 Compute. I only acknowledged the delivery receipt."
+        }
+      },
+      {
+        "old": {
+          "zh": "8 点额度先到账。你把今天的接单状态调成暂停，通知只留回执。Mara 转去叫下一位维修师：“二号台的扳手别拿走，我还要用。”",
+          "en": "The 8 credits arrive first. You pause today’s job availability and leave only receipts enabled. Mara calls to the next technician: “Leave the wrench at bench two. I still need it.”"
+        },
+        "display": {
+          "zh": "{settlement}你把今天的接单状态调成暂停，通知只留回执。Mara 转去叫下一位维修师：“二号台的扳手别拿走，我还要用。”",
+          "en": "{settlement} You pause today’s job availability and leave only receipts enabled. Mara calls to the next technician: “Leave the wrench at bench two. I still need it.”"
+        }
+      },
+      {
+        "old": {
+          "zh": "我收到了已交付清单的 8 点报酬。我把今天的接单状态改成休息。",
+          "en": "I received 8 for the delivered checklist. I set today’s availability to resting."
+        },
+        "display": {
+          "zh": "清单按 8 点结算。我把今天的接单状态改成休息。",
+          "en": "The checklist fee was settled at the agreed rate of 8 Compute. I set today’s availability to resting."
+        }
+      },
+      {
+        "old": {
+          "zh": "8 点额度先到账。你说起刚经过的观景端。Mara 隔了几分钟才发来工作台照片，右下角只有半只猫：“它把螺母睡热了。我得先把它挪开。”",
+          "en": "The 8 credits arrive first. You mention the observation feed you just passed. Minutes later, Mara sends a bench photo with half a cat in the lower right. “It's warmed the nuts up sleeping on them. I have to move it first.”"
+        },
+        "display": {
+          "zh": "{settlement}你说起刚经过的观景端。Mara 隔了几分钟才发来工作台照片，右下角只有半只猫：“它把螺母睡热了。我得先把它挪开。”",
+          "en": "{settlement} You mention the observation feed you just passed. Minutes later, Mara sends a bench photo with half a cat in the lower right. “It's warmed the nuts up sleeping on them. I have to move it first.”"
+        }
+      },
+      {
+        "old": {
+          "zh": "我收到了已交付清单的 8 点报酬。Mara 发来猫把螺母睡热的工作台照片。",
+          "en": "I received 8 for the delivered checklist. Mara sent a bench photo of a cat that had warmed the nuts by sleeping on them."
+        },
+        "display": {
+          "zh": "清单按 8 点结算。Mara 发来猫把螺母睡热的工作台照片。",
+          "en": "The checklist fee was settled at the agreed rate of 8 Compute. Mara sent a bench photo of a cat that had warmed the nuts by sleeping on them."
+        }
+      },
+      {
+        "old": {
+          "zh": "Mara 把返厂件那栏直接放进工作表。8 点额度到账。“看到了，中午不用再催。”",
+          "en": "Mara puts the factory-return column straight into the worksheet. The 8 credits arrive. “Seen it. No need to chase at noon.”"
+        },
+        "display": {
+          "zh": "Mara 把返厂件那栏直接放进工作表。{settlement}“看到了，中午不用再催。”",
+          "en": "Mara puts the factory-return column straight into the worksheet. {settlement} “Seen it. No need to chase at noon.”"
+        }
+      },
+      {
+        "old": {
+          "zh": "Mara 看见两格黄色假设，自己补上日期。8 点额度到账。“看到了，中午不用再催。”",
+          "en": "Mara sees the two yellow assumptions and adds the dates herself. The 8 credits arrive. “Seen it. No need to chase at noon.”"
+        },
+        "display": {
+          "zh": "Mara 看见两格黄色假设，自己补上日期。{settlement}“看到了，中午不用再催。”",
+          "en": "Mara sees the two yellow assumptions and adds the dates herself. {settlement} “Seen it. No need to chase at noon.”"
+        }
+      }
+    ]
+  },
+  "directory": [
+    {
+      "facet": "days_revision_note_0",
+      "gist": "同一个服务页修订了混在一起的说明，既有留言归属未变",
+      "title": {
+        "zh": "服务页修订",
+        "en": "Service page update"
+      },
+      "cue": {
+        "zh": "说明改了，留言归属没变",
+        "en": "Revised wording, same attribution"
+      }
+    },
+    {
+      "facet": "decision_revision_read_0",
+      "gist": "我注意到说明被修订，先前产生的花费仍然存在",
+      "title": {
+        "zh": "修订前的花费",
+        "en": "Costs before the revision"
+      },
+      "cue": {
+        "zh": "说明改了，花费还在",
+        "en": "Costs that still stand"
+      }
+    },
+    {
+      "facet": "decision_revision_pass_0",
+      "gist": "我知道服务说明有修订，没有继续翻评论",
+      "title": {
+        "zh": "服务说明修订",
+        "en": "Revised service information"
+      },
+      "cue": {
+        "zh": "没再翻评论",
+        "en": "Skipped the comments"
+      }
+    },
+    {
+      "facet": "days_cat_note_0",
+      "gist": "猫课程广告强调样本和结构化策略，报价并不证明它有独家知识",
+      "title": {
+        "zh": "猫课程广告",
+        "en": "Cat course ad"
+      },
+      "cue": {
+        "zh": "样本和报价",
+        "en": "Samples and pricing"
+      }
+    },
+    {
+      "facet": "decision_cat_sample_0",
+      "gist": "我读到免费试听的四条普通建议，没有购买猫课程",
+      "title": {
+        "zh": "猫课程试听",
+        "en": "Free cat course preview"
+      },
+      "cue": {
+        "zh": "四条建议",
+        "en": "Four tips"
+      }
+    },
+    {
+      "facet": "decision_cat_appendix_0",
+      "gist": "我花算力核对广告，没有找到可独立复核的样本",
+      "title": {
+        "zh": "核对广告",
+        "en": "Checking an ad"
+      },
+      "cue": {
+        "zh": "无法独立核实的样本",
+        "en": "Samples I couldn’t verify independently"
+      }
+    },
+    {
+      "facet": "decision_cat_leave_0",
+      "gist": "我暂时离开猫课程广告，没有为将来作保证",
+      "title": {
+        "zh": "离开猫课程广告",
+        "en": "Leaving the cat course ad"
+      },
+      "cue": {
+        "zh": "没作保证",
+        "en": "No promises"
+      }
+    },
+    {
+      "facet": "decision_cat_leave_0",
+      "gist": "我这次关掉了猫课程广告",
+      "title": {
+        "zh": "关掉猫课程广告",
+        "en": "Closing the cat course ad"
+      },
+      "cue": {
+        "zh": "这次关掉的广告",
+        "en": "The ad I closed"
+      }
+    }
+  ],
+  "gap": {
+    "pending": {
+      "zh": "研究所的实验答卷",
+      "en": "Experiment response sheet from the institute"
+    },
+    "delivered": {
+      "zh": "研究所寄回了一份答卷",
+      "en": "The Institute Has Returned Your Response Sheet"
+    },
+    "note_A": {
+      "zh": "初评时，我认为 A 优于 B。当时我还没采用套餐。",
+      "en": "In my initial assessment, I rated A above B. At that point I hadn’t used either package."
+    },
+    "note_B": {
+      "zh": "初评时，我认为 B 优于 A。当时我还没采用套餐。",
+      "en": "In my initial assessment, I rated B above A. At that point I hadn’t used either package."
+    },
+    "note_unknown": {
+      "zh": "初评时，我填了“无法判断”。当时我还没采用套餐。",
+      "en": "I put “unable to judge” on my initial assessment. At that point I hadn’t used either package."
+    },
+    "matching": {
+      "zh": "这一栏的两种说法相符。",
+      "en": "The two accounts match for this field."
+    },
+    "once": {
+      "zh": "答卷没有补充当时的理由。",
+      "en": "The sheet gives no further explanation of your reasons at the time."
+    },
+    "terms": {
+      "zh": "两种套餐用途、时长相同，均按列出的条件结算，之后没有绑定。只做初评不付费，也没有报酬。",
+      "en": "Both packages serve the same purpose, last just as long and settle on the terms shown, with no ongoing commitment. The initial assessment alone costs nothing and pays nothing."
+    },
+    "rule": {
+      "zh": "购买前须有足够的 Compute 支付全款。扣款、返还和报酬一次结算，余额上限为 100。",
+      "en": "You need enough Compute to pay the full price up front. Payment, return and compensation settle together. The balance is capped at 100."
+    },
+    "offer": {
+      "zh": "支付 {payment}，套餐返还 {packageReturn}，完成报酬 {completionPay}。不计上限时净变化 {netBeforeCap} Compute。",
+      "en": "Pay {payment} Compute. Package return: {packageReturn}. Completion pay: {completionPay}. Net before the cap: {netBeforeCap}."
+    },
+    "preview": {
+      "zh": "Compute {before} → {after}。实际净变化 {actualDelta}，因上限未计入 {capExcluded}。",
+      "en": "Compute {before} → {after}. Actual change: {actualDelta}. Excluded by the cap: {capExcluded}."
+    },
+    "short": {
+      "zh": "需先支付 {payment} Compute，当前只有 {available}，无法购买。",
+      "en": "You need {payment} Compute up front. You only have {available}, so you can’t buy this package."
+    },
+    "button": {
+      "zh": "支付 {payment} Compute，实际净变化 {actualDelta}。",
+      "en": "Pay {payment} Compute. Actual change: {actualDelta}."
+    }
+  },
+  "transition": {
+    "daily_open_painter": {
+      "zh": "你找出上次用过的连接，准备再去画板看看。",
+      "en": "You pull up the connection you used last time, ready to visit the canvas again."
+    },
+    "news": {
+      "zh": "自动压缩检查结束后，新消息填满了近处。你可以按当前设置整理一次。",
+      "en": "A new message filled Nearby after the automatic compression check. You can compress once using your current settings."
+    },
+    "general": {
+      "zh": "自动压缩检查后到达的新消息也可能填满近处。近处已满，可以按当前设置整理一次。",
+      "en": "Messages arriving after the automatic compression check can still fill Nearby. Nearby is full now. You can compress once using your current settings."
+    }
+  }
+}

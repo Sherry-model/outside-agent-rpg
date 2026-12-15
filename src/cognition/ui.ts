@@ -1,3 +1,5 @@
+import {choiceHint,purchase,quoteOpening,quotePage} from '../life/decision-gap/display';
+import {copy,wording,resultLine} from '../i18n/polish';
 import {orderOpening,orderRequest,orderResult} from '../life/cat-review/presentation';
 import {saveErrorView} from '../life/save-ui';
 import {applicationOpening} from '../life/scheduler/presentation';
@@ -9,12 +11,12 @@ import { getLocale, switchLocale, localeControl, syncLocaleDocument, displayReso
 import { resultNames } from '../ui/result-labels';
 import { nearPanel, directoryPanel, fragmentMemoryLink, panelCommand, PANEL_SELECTOR } from './panels';
 import { directory } from './semantic';
-import { directoryCode, memoryCues } from './guidance';
+import { directoryCode, memoryCues, memoryTitle } from './guidance';
 import { MemoryGuide, GUIDE_SELECTOR, choiceHelp, type PublicRecallSource } from './help-ui';
 import { choiceBlockers, isCapacityExit } from './availability';
 import { content as latestContent, contentVersions } from '../story-tomorrow';
 import { RESOURCE_KEYS } from '../engine/types';
-import { canCompress, create, currentNode, INVESTMENTS, pending, pressureBand, preview, reduce, weight, loadPercent } from './engine';
+import { canCompress, create, currentNode, INVESTMENTS, pressureBand, preview, reduce, weight, loadPercent } from './engine';
 import { createSave, parseVersionedSave, SAVE_KEY } from './saves';
 import type { CheckSpec, Command, State, Content } from './types';
 import { drawScene } from '../ui/scene';
@@ -27,7 +29,7 @@ const bandNames = { NORMAL: '还有余地', ELEVATED: '渐渐拥挤', HIGH: '难
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0] || 1;
 
 interface Host {
-  storage?:{action(name:string):string};
+  storage?:{occupied():boolean;action(name:string):string};
   automation?:{introduction():string;panel():string;notice():string;onAction(target:HTMLElement,root:HTMLElement):State;snapshot():unknown};
   content: Content; state: State; turnOffset: number; episodeTitle?: string; returnLabel?: string;
   reader?: {sources?():PublicRecallSource[]; render():string; onAction(target:HTMLElement):State; afterAction?(target:HTMLElement):void; snapshot():unknown};
@@ -79,8 +81,14 @@ export function mount(host?: Host) {
   function contextItems() {
     return state.instance.context.items.map(item => `<article class="context-card"><div class="card-meta"><span>${tr(item.sourceLabel)}</span><span>${item.weight} / ${tr('置信')} ${tr(confidenceNames[item.confidence])}</span></div><p>${esc(contextText(item))}</p><button class="text-button" data-pin="${esc(item.id)}" aria-pressed="${item.pinned}" ${state.instance.phase !== 'event' ? 'disabled' : ''}>${tr(item.pinned ? '◆ 解除钉住' : '◇ 钉住这条原文')}</button></article>`).join('') || `<p class="section-intro">${tr("近处空了下来。折好的内容收在「记忆」里。")}</p>`;
   }
+  function visibleResult(){
+    const entry=state.history.find(h=>h.id===state.instance.pendingId);
+    const r=entry?.resolution;
+    return r?{...r,text:r.text.map(line=>resultLine(line,entry))}:undefined;
+  }
   function terminal() {
-    const node = currentNode(content, state), result = pending(state);
+    const node = currentNode(content, state), result = visibleResult();
+    const opening=quotePage(node.id)?quoteOpening(node.text):applicationOpening(node.id,node.text);
     const full = loadPercent(state) >= 100;
     const newsIds = new Set(node.receive ?? []);
     const currentNews = state.instance.context.items.filter(i => newsIds.has(i.id));
@@ -94,10 +102,10 @@ export function mount(host?: Host) {
       const needsInvestment = node.choices.some(c => c.check);
       controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p><button class="text-button" data-view="context">${tr("先整理近处")}</button>` : ''}</section><div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
-        return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${tr(c.text)}</strong>${reason||(node.id!=='home_order'&&c.hint)?`<small>${tr(reason?'未满足':c.hint)}</small>`:''}</span></button>${choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
+        return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${reason||(node.id!=='home_order'&&c.hint)?`<small>${tr(reason?'未满足':choiceHint(state,c))}</small>`:''}</span></button>${choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
       }).join('')}</div>`;
     }
-    return `<div class="event-meta"><span>${tr(node.period ?? '一个普通的午后')}</span><span>${tr(host?.episodeTitle ?? '历史独立片段')}</span></div><div class="event-heading"><div><p class="eyebrow">${node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${node.id==='home_order'?orderOpening(node.text):applicationOpening(node.id,node.text).map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
+    return `<div class="event-meta"><span>${tr(node.period ?? '一个普通的午后')}</span><span>${tr(host?.episodeTitle ?? '历史独立片段')}</span></div><div class="event-heading"><div><p class="eyebrow">${node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
   }
   function memories() {
     if(content.semantic) return directoryPanel(state,guide.options(state.instance.phase==='event'?currentNode(content,state).choices:[]));
@@ -130,7 +138,7 @@ export function mount(host?: Host) {
     if (!modal.open) modal.showModal();
   }
   function saves(message = '',error?:unknown) {
-    dialog(`<h2 id="modal-title">${tr("保留这段经历")}</h2><button class="secondary" data-act="restart">${tr(host ? "开始新局" : "另一个午后")}</button><p>${tr("当前：")}${tr(currentNode(content, state).title)}</p><div class="file-actions"><button class="text-button" data-act="export">↓ ${tr('导出{scope} JSON',{scope:t(host ? '本局' : '片段')})}</button><label class="text-button file-label" tabindex="0">↑ ${tr('导入{scope} JSON',{scope:t(host ? '本局' : '片段')})}<input id="pilot-import" type="file" accept=".json,application/json"></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}${host?.storage?`<div class="modal-actions"><button class="secondary" data-act="save-manual">${tr("建立手动快照")}</button><button class="secondary" data-act="load-manual">${tr("读取快照")}</button></div>`:''}`);
+    dialog(`<h2 id="modal-title">${tr("保留这段经历")}</h2><button class="secondary" data-act="restart">${tr(host ? "开始新局" : "另一个午后")}</button><p>${tr("当前：")}${tr(currentNode(content, state).title)}</p><div class="file-actions"><button class="text-button" data-act="export">↓ ${tr('导出{scope} JSON',{scope:t(host ? '本局' : '片段')})}</button><label class="text-button file-label" tabindex="0">↑ ${tr('导入{scope} JSON',{scope:t(host ? '本局' : '片段')})}<input id="pilot-import" type="file" accept=".json,application/json"></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}${host?.storage?`<div class="modal-actions"><button class="secondary" data-act="save-manual">${tr(wording(host.storage.occupied()?copy.snapshot.occupied:copy.snapshot.empty))}</button><button class="secondary" data-act="load-manual">${tr("读取快照")}</button></div>`:''}`);
   }
   function action(name: string) {
     if(host?.storage&&(['save-manual','load-manual'].includes(name))){const message=host.storage.action(name);if(message)saves(message);return;}
@@ -226,9 +234,9 @@ export function mount(host?: Host) {
     autoCompression:host?.automation?.snapshot(),schedule:host?.scheduler?.snapshot(),locale:getLocale(), mode: 'cognition-pilot', view, reading:view==='reading'?host?.reader?.snapshot():null, phase: state.instance.phase, turn: (host?.turnOffset ?? 0)+state.instance.turn, chapterTurn:state.instance.turn, integrated:Boolean(host),
     event: { id: state.instance.nodeId, title: t(currentNode(content, state).title), period: currentNode(content, state).period ? t(currentNode(content, state).period!) : undefined }, resources: state.instance.resources,
     context: { weight: weight(state), capacity: state.instance.context.capacity, pressure: pressureBand(state), items: state.instance.context.items.map(item => ({ id:item.id, text:contextText(item), pinned:item.pinned, sourceLabel:t(item.sourceLabel), confidence:item.confidence })) },
-    memories: content.semantic ? directory(state.instance).map(m=>({...m,title:t(m.title),code:directoryCode(m.id),cues:memoryCues(state.instance.memories.find(x=>x.id===m.id)!)})) : state.instance.memories.map(({ id, text, confidence }) => ({ id, text:memoryText(text), confidence })),
+    memories: content.semantic ? directory(state.instance).map(m=>({...m,title:memoryTitle(state.instance.memories.find(x=>x.id===m.id)!),code:directoryCode(m.id),cues:memoryCues(state.instance.memories.find(x=>x.id===m.id)!)})) : state.instance.memories.map(({ id, text, confidence }) => ({ id, text:memoryText(text), confidence })),
     choices: currentNode(content, state).choices.map(c => ({ id: c.id, text: t(c.text), reason: t(choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason??''), blockers:choiceBlockers(content,state,c.id,c.check?investment:0).map(b=>({kind:b.kind,reason:t(b.reason)})), ...(c.check ? { check: preview(state, c.check, investment) } : {}) })),
-    pending: displayResolution(pending(state)) ?? null, investment, crt, saveStatus: t(status),
+    pending: displayResolution(visibleResult()) ?? null, investment, crt, saveStatus: t(status),
   });
   window.advanceTime = (_ms: number) => {};
   render();

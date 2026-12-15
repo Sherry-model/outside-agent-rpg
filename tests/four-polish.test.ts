@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {baseStory} from './helpers/scheduler';
+import {createLife} from '../src/life/engine';
+import {contentFor} from '../src/life/content';
+import {gapPanel} from '../src/life/decision-gap/ui';
+import {choiceHint,materialHelp} from '../src/life/decision-gap/display';
+import {choiceBlockers} from '../src/cognition/availability';
+import {reduce,weight} from '../src/cognition/engine';
+import type {Memory} from '../src/cognition/types';
+import {contextText,memoryText} from '../src/i18n/memory';
+import {copy,publicLabel,resultLine,wording} from '../src/i18n/polish';
+
+const content=contentFor('0.18.0');
+// Controlled reducer inputs only. These are not saves or claims of natural play.
+function at(nodeId:string){
+  const life=createLife(baseStory,1);
+  life.mind.instance.nodeId=nodeId;
+  life.mind.instance.phase='event';
+  return life;
+}
+
+test('all Mara responses separate the actual capped credit from the retained settlement',()=>{
+  for(const variant of ['live','prepared','unprepared','declined']){
+    const node=content.nodes.find(n=>n.id==='pg_e04_'+variant)!;
+    for(const c of node.choices)for(const before of [92,95,100]){
+      const {mind}=at(node.id);
+      mind.instance.resources.Compute=before;
+      const paid=variant!=='declined';
+      if(paid)mind.world.flags.pg_a_delivery_ready=true;
+      const received=paid?100-before:0;
+      const amounts={received,excluded:8-received};
+      assert.equal(choiceHint(mind,c),paid?wording(copy.mara.preview,amounts):c.hint);
+      const after=reduce(content,mind,{type:'choose',choiceId:c.id,investment:0});
+      assert.equal(after.instance.resources.Compute,before+received);
+      const entry=after.history.at(-1)!;
+      const lines=entry.resolution!.text;
+      assert.deepEqual(lines,c.outcome!.text);
+      const rendered=lines.map(line=>resultLine(line,entry)).join('');
+      if(!paid){assert.doesNotMatch(rendered,/清单应付|实收/);continue;}
+      assert.ok(rendered.includes(wording(copy.mara.actual,amounts)),rendered);
+      const note=after.instance.context.items.at(-1)!;
+      const summary=memoryText(note.meaning!.clauses[0].gist+'。',note.meaning);
+      for(const text of [contextText(note),summary,lines.map(line=>resultLine(line)).join('')]){
+        assert.match(text,/清单按 8 点结算/);
+        assert.doesNotMatch(text,/实收|到账|我收到了/);
+      }
+    }
+  }
+});
+
+test('material space follows actual blockers including loaded, full and overfull',()=>{
+  const {mind}=at('gap_material');
+  const context=mind.instance.context;
+  const help=(id:string)=>materialHelp(mind,id,choiceBlockers(content,mind,id));
+  for(const free of [3,2,1,0,-1]){
+    context.capacity=weight(mind)+free;
+    for(const [id,cost] of [['gap_public',3],['gap_private',2]] as const){
+      const label=free>=cost?copy.material.available:free>0?copy.material.blocked:copy.material.full;
+      assert.ok(help(id).includes(wording(label,{weight:cost,missing:cost-free})));
+      assert.equal(help(id).includes('data-auto-compression'),free<cost);
+    }
+  }
+  context.items.push({...context.items[0],sourceId:'gap_returned',weight:2});
+  context.capacity=weight(mind);
+  assert.ok(help('gap_private').includes(copy.material.fullLoaded.zh));
+  context.capacity++;
+  assert.ok(help('gap_private').includes(copy.material.loaded.zh));
+  assert.ok(help('gap_public').includes('至少腾出 2 格'));
+});
+
+test('quotes retain up-front constraints and signed net deltas at the cap',()=>{
+  const life=at('gap_choose_a');
+  for(const before of [1,2,4,99,100]){
+    life.mind.instance.resources.Compute=before;
+    const html=gapPanel(life);
+    assert.equal(html.split('无法购买').length-1,before<2?2:before<4?1:0);
+    if(before>=4)assert.match(html,/实际净变化 −1/);
+    if(before>=2)assert.ok(html.includes('实际净变化 '+(before===100?'0':before===99?'+1':'+2')));
+    assert.doesNotMatch(html,/\{\w+\}/);
+  }
+});
+
+test('directory specificity needs retained, matching, unmixed public clauses',()=>{
+  const label=(clauses:{facet:string;gist:string}[],depth=0)=>publicLabel({body:{depth,topic:'public',clauses}} as Memory);
+  for(const row of copy.directory){
+    assert.equal(label([row])?.title,row.title.zh);
+    assert.equal(label([row],1),undefined);
+    assert.equal(label([{...row,gist:'没有保留原句'}]),undefined);
+  }
+  assert.equal(label([copy.directory[0],copy.directory.at(-1)!]),undefined);
+});

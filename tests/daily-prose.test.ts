@@ -9,14 +9,14 @@ import {parseSave,SaveError} from '../src/life/saves';
 import {SAVE_CONTRACT} from '../src/life/save-contract';
 import {baseStory} from './helpers/scheduler';
 
-test('revised observations retain their coarse directory cues and translations', () => {
+test('revised observations retain their specific directory cues and translations', () => {
   const content = contentFor('0.18.0');
   const application = content.nodes.find(n => n.id === 'chance_application')!;
   const cat = content.nodes.find(n => n.id === 'days_cat')!;
   const leave = cat.choices.find(c => c.id === 'cat_leave')!.outcome!;
   const cases = [
     [application.inject!.find(n => n.id === 'chance_application_observation')!, 'Applications and replies'],
-    [leave.inject!.find(n => n.id === 'decision_cat_leave')!, 'Public discussion'],
+    [leave.inject!.find(n => n.id === 'decision_cat_leave')!, 'The ad I closed'],
   ] as const;
   assert.equal(cases[0][0].text, application.text[0]);
   assert.equal(cases[1][0].text, leave.text[0]);

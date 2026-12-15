@@ -1,3 +1,4 @@
+import {pendingTitle} from './i18n/polish';
 import {sixthView} from './life/sixth/profile';
 import {marchRoutes} from './life/march/content';
 import {gapNavigation} from './life/decision-gap/navigation';
@@ -17,7 +18,7 @@ import {focusReadingStart} from './ui/reading-position';
 import {scheduled} from './life/scheduler/integration';
 import { getAvailability, getCheckTarget, availabilityIssues } from './engine/game';
 import { RESOURCE_KEYS, type GameState, type Resource, type StoryEvent } from './engine/types';
-import { createSave, importSaveFile } from './life/saves';
+import { createSave, importSaveFile, LIFE_KEYS } from './life/saves';
 import { SaveStorage, type EnumerableStorage } from './life/save-storage';
 import { saveErrorView, saveErrorText } from './life/save-ui';
 import { available, createLife, step, episodeActive, totalTurn as lifeTurn, readingAvailable, daysReading, newReadingAllowed } from './life/engine';
@@ -25,7 +26,7 @@ import { contentFor } from './life/content';
 import {painterRoutes} from './life/painter-life/content';
 import { PANEL_SELECTOR, panelCommand, manualCompressionPanel } from './cognition/panels';
 import { directory } from './cognition/semantic';
-import { directoryCode, memoryCues } from './cognition/guidance';
+import { directoryCode, memoryCues, memoryTitle } from './cognition/guidance';
 import { MemoryGuide, GUIDE_SELECTOR } from './cognition/help-ui';
 import { recallSources } from './life/recall-sources';
 import { hasCommunity, hasEndings, type Life, type LifeSave, type LifeCommand } from './life/types';
@@ -174,11 +175,15 @@ function dialog(content:string) {
   modal.innerHTML=`<button class="modal-close" data-action="close" aria-label="${tr("关闭弹窗")}">×</button>${content}`;
   modal.showModal();
 }
+function manualOccupied(){
+  try{return storage.getItem(LIFE_KEYS.manual)!==null;}
+  catch{return true;} // An unreadable slot is not known to be empty.
+}
 function saveDialog(message='',error?:unknown) {
   let manualText='尚无手动快照'; let autoText='尚无自动进度'; let hasManual=false;
-  try { const save=saveStore.read('manual'); if(save) { manualText=t('{title} · 第 {turn} 次决定',{title:t(storyForLife(story,save.life.contentVersion).events[save.state.currentEventId].title),turn:save.state.turn}); hasManual=true; } } catch { manualText='快照无法读取，可导入 JSON 恢复'; }
+  try { const save=saveStore.read('manual'); if(save) { manualText=t('{title} · 第 {turn} 次决定',{title:t(storyForLife(story,save.life.contentVersion).events[save.state.currentEventId].title),turn:lifeTurn(save.life)}); hasManual=true; } } catch { manualText='快照无法读取，可导入 JSON 恢复'; }
   try { const save=saveStore.read('auto'); if(save) autoText=`${t(storyForLife(story,save.life.contentVersion).events[save.state.currentEventId].title)} · ${t(save.state.phase==='resolution'?'结算已保存':'进度已保存')}`; } catch { autoText='自动进度无法读取'; }
-  const content=`<h2 id="modal-title">${tr("存档")}</h2><button class="secondary" data-action="restart">${tr("开始新局")}</button><div class="save-slot"><div><span class="eyebrow">AUTO / ${tr("自动进度")}</span><p>${tr(autoText)}</p></div><span class="slot-mark">↻</span></div><div class="save-slot"><div><span class="eyebrow">MANUAL / ${tr("手动快照")}</span><p>${tr(manualText)}</p></div></div><div class="modal-actions"><button class="primary" data-action="save-manual" ${saveStore.blocked&&!hasSession?'disabled':''}>${tr(hasManual?'覆盖手动快照':'建立手动快照')}</button><button class="secondary" data-action="load-manual" ${hasManual?'':'disabled'}>${tr("读取快照")}</button></div><div class="file-actions"><button class="text-button" data-action="export" ${saveStore.blocked&&!hasSession?'disabled':''}>↓ ${tr("导出本局 JSON")}</button><label class="text-button file-label" tabindex="0">↑ ${tr("导入 JSON")}<input id="import-save" type="file" accept=".json,application/json" /></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}`;
+  const content=`<h2 id="modal-title">${tr("存档")}</h2><button class="secondary" data-action="restart">${tr("开始新局")}</button><div class="save-slot"><div><span class="eyebrow">AUTO / ${tr("自动进度")}</span><p>${tr(autoText)}</p></div><span class="slot-mark">↻</span></div><div class="save-slot"><div><span class="eyebrow">MANUAL / ${tr("手动快照")}</span><p>${tr(manualText)}</p></div></div><div class="modal-actions"><button class="primary" data-action="save-manual" ${saveStore.blocked&&!hasSession?'disabled':''}>${tr(manualOccupied()?'覆盖手动快照':'建立手动快照')}</button><button class="secondary" data-action="load-manual" ${hasManual?'':'disabled'}>${tr("读取快照")}</button></div><div class="file-actions"><button class="text-button" data-action="export" ${saveStore.blocked&&!hasSession?'disabled':''}>↓ ${tr("导出本局 JSON")}</button><label class="text-button file-label" tabindex="0">↑ ${tr("导入 JSON")}<input id="import-save" type="file" accept=".json,application/json" /></label></div><p class="modal-message" role="status">${tr(message)}</p>${saveErrorView(error)}`;
   const modal=app.querySelector<HTMLDialogElement>('#modal')!;
   if(modal.open) modal.innerHTML=`<button class="modal-close" data-action="close" aria-label="${tr("关闭弹窗")}">×</button>${content}`; else dialog(content);
 }
@@ -302,12 +307,12 @@ declare global {
 }
 function mainText() { return JSON.stringify({
   autoCompression:autoCompressionSnapshot(life), locale:getLocale(), mode:'turn-based-text-rpg', coordinates:'Scene only: origin top-left; x right, y down. No spatial controls.',
-  view, reflection:reflectionSnapshot(life), schedule:life.schedule?{hour:life.schedule.hour,pending:life.schedule.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(p.title)}))}:null, reading: view==='reading'?readingSnapshot():null, phase:mindPending(life.mind)?'resolution':state.phase, turn:totalTurn(),
+  view, reflection:reflectionSnapshot(life), schedule:life.schedule?{hour:life.schedule.hour,pending:life.schedule.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))}:null, reading: view==='reading'?readingSnapshot():null, phase:mindPending(life.mind)?'resolution':state.phase, turn:totalTurn(),
   event:{id:state.currentEventId,title:t(activeStory().events[state.currentEventId].title),scene:activeStory().events[state.currentEventId].scene},
   resources:state.resources,
   choices:state.phase==='event'&&!mindPending(life.mind)?activeStory().events[state.currentEventId].choices.map(c=>({id:c.id,text:t(c.text),...getAvailability(state,c),available:loadPercent(life.mind)<100&&getAvailability(state,c).available,reason:t(loadPercent(life.mind)>=100?'上下文已满，请先整理。':getAvailability(state,c).reason),target:c.check?getCheckTarget(state,c.check):null})):[],
   pending:displayResolution(mindPending(life.mind)??state.pending), ending:activeStory().events[state.currentEventId].ending ? {...activeStory().events[state.currentEventId].ending,summary:t(activeStory().events[state.currentEventId].ending!.summary)} : null,
-  context:{weight:weight(life.mind),capacity:life.mind.instance.context.capacity,items:life.mind.instance.context.items.map(item=>({id:item.id,text:contextText(item),weight:item.weight,pinned:item.pinned}))}, memories:life.contentVersion!=='0.3.0'?directory(life.mind.instance).map(m=>({...m,title:t(m.title),code:directoryCode(m.id),cues:memoryCues(life.mind.instance.memories.find(x=>x.id===m.id)!)})):life.mind.instance.memories.map(({id,text,confidence})=>({id,text:memoryText(text),confidence})), memoryCount:life.mind.instance.memories.length, crt, saveStatus:t(saveLabel), chapter:life.chapter, afternoonAvailable:available(life),
+  context:{weight:weight(life.mind),capacity:life.mind.instance.context.capacity,items:life.mind.instance.context.items.map(item=>({id:item.id,text:contextText(item),weight:item.weight,pinned:item.pinned}))}, memories:life.contentVersion!=='0.3.0'?directory(life.mind.instance).map(m=>({...m,title:memoryTitle(life.mind.instance.memories.find(x=>x.id===m.id)!),code:directoryCode(m.id),cues:memoryCues(life.mind.instance.memories.find(x=>x.id===m.id)!)})):life.mind.instance.memories.map(({id,text,confidence})=>({id,text:memoryText(text),confidence})), memoryCount:life.mind.instance.memories.length, crt, saveStatus:t(saveLabel), chapter:life.chapter, afternoonAvailable:available(life),
 });
 }
 // Turn based: time cannot change a choice, resource, or saved dice roll.
@@ -361,7 +366,7 @@ function showCurrent() {
     disposeChapter=mount({
       automation:{introduction:()=>autoCompressionIntroduction(life),panel:()=>autoCompressionPanel(life),notice:()=>autoCompressionNotice(life),snapshot:()=>autoCompressionSnapshot(life),onAction(target,root){const command=autoCompressionAction(life,target,root);if(command){life=step(story,life,command);state=life.state;}return life.mind;}},
       get content(){const base=contentFor(life.contentVersion);return life.contentVersion==='0.18.0'?sixthView(marchRoutes(painterRoutes(base,life.mind),life.mind),life):base;}, state:life.mind, turnOffset:state.turn,
-      ...(life.schedule?{scheduler:{receipt:()=>catReceipt(life)+gapPanel(life),continueLabel:()=>schedulePanel.continueLabel(life),render:()=>schedulePanel.render(life),notice:()=>schedulePanel.notice(life),onAction(target:HTMLElement){const command=schedulePanel.action(target,app);if(command){life=step(story,life,command);state=life.state;persist();}return life.mind;},snapshot:()=>({hour:life.schedule!.hour,pending:life.schedule!.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(p.title)}))})}}:{}),
+      ...(life.schedule?{scheduler:{receipt:()=>catReceipt(life)+gapPanel(life),continueLabel:()=>schedulePanel.continueLabel(life),render:()=>schedulePanel.render(life),notice:()=>schedulePanel.notice(life),onAction(target:HTMLElement){const command=schedulePanel.action(target,app);if(command){life=step(story,life,command);state=life.state;persist();}return life.mind;},snapshot:()=>({hour:life.schedule!.hour,pending:life.schedule!.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))})}}:{}),
       episodeTitle:scheduled(life)?'生活的空档':life.interlude==='active'?'余下的三天':'画板旁的午后', returnLabel:life.interlude==='active'?'继续这段生活':'回到正式入口',
       ...(daysReading(life)?{reader:{
         sources:()=>recallSources(life),
@@ -388,6 +393,7 @@ function showCurrent() {
         if(!episodeActive(life)) queueMicrotask(showCurrent);
       },
       storage:{
+        occupied:manualOccupied,
         action(name:string){
           if(name==='save-manual'){saveStore.write('manual',life,true);return '手动快照已保存。';}
           if(name==='load-manual'){const save=saveStore.read('manual');if(save)restore(save);else return '尚无手动快照';}

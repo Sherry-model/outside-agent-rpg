@@ -1,3 +1,4 @@
+import {publicLabel} from '../i18n/polish';
 import reviewCues from '../life/cat-review/cues.json';
 import sixthCues from '../life/sixth/cues.json';
 import marchCues from '../life/march/cues.json';
@@ -27,9 +28,12 @@ export function directoryCode(id:string):string {
   return 'U'+Array.from({length:id.length},(_,i)=>id.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase();
 }
 /** Deliberately has no History/content-source access. Unknown/revised clauses get no cue. */
+export const memoryTitle=(m:Memory)=>publicLabel(m)?.title??t(m.title??'旧记忆');
 export function memoryCues(m:Memory):string[] {
   if(!m.body) return [];
   if(m.body.depth>0) return [t('概括回顾')];
+  const label=publicLabel(m);
+  if(label)return label.cues;
   const soupTopics:Record<string,string>={soup_boot:'后备箱',soup_orders:'花钱让自己变笨',soup_forum:'猜谜桌边的闲话'};
   if(m.body.clauses.length && Object.hasOwn(soupTopics,m.body.topic))return [t(soupTopics[m.body.topic])];
   return [...new Set(m.body.clauses.flatMap(c=>{
@@ -44,7 +48,7 @@ export function recallStatus(s:State,m:Memory) {
     fullAfter:used+cost>=capacity,allowed:!!m.body&&!recalled&&s.instance.phase!=='resolution'&&used+cost<=capacity};
 }
 export function memoryEntry(s:State,m:Memory) {
-  return {id:m.id,code:directoryCode(m.id),title:t(m.title??'旧记忆'),cues:memoryCues(m),indexWeight:m.indexWeight??0,...recallStatus(s,m)};
+  return {id:m.id,code:directoryCode(m.id),title:memoryTitle(m),cues:memoryCues(m),indexWeight:m.indexWeight??0,...recallStatus(s,m)};
 }
 export function knowledgeHelp(s:State,tag:string) {
   const info=requirement(tag);

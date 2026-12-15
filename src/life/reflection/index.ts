@@ -1,3 +1,4 @@
+import {pendingTitle,resultLine} from '../../i18n/polish';
 import type {State} from '../../cognition/types';
 import {contextText,memoryText} from '../../i18n/memory';
 import {t,tr} from '../../i18n';
@@ -86,13 +87,13 @@ export function playerExperience(life:Life) {
     if(c.type==='choose'){
       const j=main[a++];if(j)entries.push({order:index+1,choice:j.choiceText,result:[...j.text],kind:'action'});
     }else if(c.type==='cognition'&&c.command.type==='choose'){
-      const h=mind[b++];if(h?.resolution)entries.push({order:index+1,choice:h.resolution.title,result:[...h.resolution.text],kind:'action'});
+      const h=mind[b++];if(h?.resolution)entries.push({order:index+1,choice:h.resolution.title,result:h.resolution.text.map(line=>resultLine(line,h)),kind:'action'});
     }else if(c.type==='wait')entries.push({order:index+1,choice:t('等待 {hours} 小时',{hours:c.hours}),result:[],kind:'wait'});
   });
   const counts={choices:entries.filter(e=>e.kind==='action').length,readings:new Set(life.commands.filter(c=>c.type==='read').map(c=>c.entryId)).size,
     compressions:life.mind.history.filter(h=>h.command.type==='compress').length,
     recalls:life.commands.filter(c=>c.type==='cognition'&&c.command.type==='recall').length};
-  const pending=life.schedule?.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:p.title}))??[];
+  const pending=life.schedule?.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:pendingTitle(p)}))??[];
   return {entries,counts,pending,hasEarlierRecord:Boolean(life.baseline)};
 }
 export function reflectionSnapshot(life:Life) {

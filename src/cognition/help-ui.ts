@@ -1,3 +1,4 @@
+import {materialHelp,purchase} from '../life/decision-gap/display';
 import { tr } from '../i18n';
 import { contextText } from '../i18n/memory';
 import { knowledgeHelp, recallStatus, requirement, usedContext, type DirectoryOptions } from './guidance';
@@ -92,7 +93,10 @@ function helperButton(action:string,choice:string,label:string) {return `<button
 
 export function choiceHelp(content:Content,s:State,c:Choice,investment:number,guide:MemoryGuide,readings:PublicRecallSource[]=[]):string {
   const issues=choiceBlockers(content,s,c.id,c.check?investment:0);
-  const blocks=resourceHelp(s,c,investment,issues);
+  // A purchase card already displays the exact funding shortfall.
+  const blocks=resourceHelp(s,c,investment,purchase(c.id)?issues.filter(i=>i.kind!=='resource'||i.resource!=='Compute'):issues);
+  const space=materialHelp(s,c.id,issues);
+  if(space)blocks.push(space);
   const tags=[...new Set([c.requiresTag,c.check?.supportTag].filter((tag):tag is string=>!!tag))];
   for(const tag of content.semantic?tags:[]) {
     const h=knowledgeHelp(s,tag),support=tag!==c.requiresTag;
