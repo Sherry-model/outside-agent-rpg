@@ -15,7 +15,7 @@ export function autoCompressionIntroduction(life:Life):string {
 }
 function receipt(life:Life):string {
   const r=life.autoCompression?.receipt;if(!r)return '';
-  return `<p class="auto-receipt">${tr('上次自动整理：近处 {before} → {after} · Compute −{cost} · d100 {value} / 目标 ≤ {target} · {result}',{before:r.before,after:r.after,cost:r.roll.investment,value:r.roll.value,target:r.roll.target,result:t(resultNames[r.roll.result])})}</p><button class="text-button" data-view="memory">${tr('看看留下了什么')}</button>`;
+  return `<p class="auto-receipt">${tr('上次自动整理：近处 {before} → {after} · Compute {cost} · d100 {value} / 目标 ≤ {target} · {result}',{before:r.before,after:r.after,cost:r.roll.investment?'−'+r.roll.investment:'0',value:r.roll.value,target:r.roll.target,result:t(resultNames[r.roll.result])})}</p><button class="text-button" data-view="memory">${tr('看看留下了什么')}</button>`;
 }
 export function autoCompressionPanel(life:Life):string {
   if(!hasScheduler(life.contentVersion))return '';

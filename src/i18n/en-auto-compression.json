@@ -14,7 +14,7 @@
   "查看自动压缩设置": "Automatic compression settings",
   "近处仍然满着。自动整理停在这里，等你决定。": "Context is still full. Automatic compression has stopped here for your decision.",
   "近处满了。可以继续手动整理，也可以开启自动压缩。": "Context is full. Compress manually, or enable automatic compression.",
-  "上次自动整理：近处 {before} → {after} · Compute −{cost} · d100 {value} / 目标 ≤ {target} · {result}": "Last automatic compression: Context {before} → {after} · Compute −{cost} · d100 {value} / target ≤ {target} · {result}",
+  "上次自动整理：近处 {before} → {after} · Compute {cost} · d100 {value} / 目标 ≤ {target} · {result}": "Last automatic compression: Context {before} → {after} · Compute {cost} · d100 {value} / target ≤ {target} · {result}",
   "自动压缩尚未开启。": "Automatic compression is off.",
   "先读完当前结果，或结束这一段经历。": "Finish the current result or this part of your journey first.",
   "近处还有空间，暂不自动整理。": "There is room in Context; no automatic compression is needed.",

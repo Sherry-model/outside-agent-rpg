@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {baseStory} from './helpers/scheduler';
 import {createLife} from '../src/life/engine';
 import {contentFor} from '../src/life/content';
+import {autoCompressionPanel} from '../src/life/auto-compression-ui';
+import {getLocale,setLocale} from '../src/i18n';
 import {gapPanel} from '../src/life/decision-gap/ui';
 import {choiceHint,materialHelp} from '../src/life/decision-gap/display';
 import {choiceBlockers} from '../src/cognition/availability';
@@ -89,4 +91,21 @@ test('directory specificity needs retained, matching, unmixed public clauses',()
     assert.equal(label([{...row,gist:'没有保留原句'}]),undefined);
   }
   assert.equal(label([copy.directory[0],copy.directory.at(-1)!]),undefined);
+});
+
+test('automatic compression receipt shows zero without a debit sign and uses the recorded cost',()=>{
+  const previous=getLocale();
+  try {
+    for(const locale of ['zh-CN','en'] as const){
+      setLocale(locale);
+      for(const investment of [0,4,8,12] as const){
+        const life=at('gap_material');
+        life.autoCompression={version:1,enabled:true,investment:8,receipt:{
+          commandIndex:68,before:100,after:37,roll:{value:14,target:38,result:'success',investment}
+        }};
+        const expected=investment===0?'0':'−'+investment;
+        assert.ok(autoCompressionPanel(life).includes('100 → 37 · Compute '+expected+' · d100'));
+      }
+    }
+  } finally {setLocale(previous);}
 });
