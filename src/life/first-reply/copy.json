@@ -13,6 +13,7 @@
       "exit": "直接离开，不花 Compute。近处满了也能选。",
       "cost": "收到转发再醒不花 Compute。一直在线花 1 Compute，须留 1 点。",
       "paid": "花 1 Compute，至少留 1 点。",
+      "shortOnly": "持续在线至少需要 2 Compute，当前有 {available}。",
       "short": "持续在线至少需要 2 Compute，当前有 {available}。可以选收到转发再醒。",
       "free": "不花 Compute。收到转发就醒，能读到完整原话。",
       "next": "继续",

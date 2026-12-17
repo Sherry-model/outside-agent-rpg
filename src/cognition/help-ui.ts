@@ -99,8 +99,10 @@ export function choiceHelp(content:Content,s:State,c:Choice,investment:number,gu
     const full=usedContext(s)>=s.instance.context.capacity;
     const short=c.minCompute&&s.instance.resources.Compute<c.minCompute;
     if(!short&&!reserved.missing)return '';
+    const shortHint=short&&choiceBlockers(content,s,'first_reply_suspend').length
+      ?ui.shortOnly:ui.short;
     return '<aside class="choice-help">'+(reserved.missing?`<p data-reply-space>${full?tr(ui.full)+' ':''}${tr(ui.load,reserved)}</p><button class="text-button" data-auto-compression="organize">${tr(ui.organize)}</button>`:'')+
-      (short?`<p>${tr(ui.short,{available:s.instance.resources.Compute})}</p>`:'')+'</aside>';
+      (short?`<p>${tr(shortHint,{available:s.instance.resources.Compute})}</p>`:'')+'</aside>';
   }
   // A purchase card already displays the exact funding shortfall.
   const blocks=resourceHelp(s,c,investment,purchase(c.id)?issues.filter(i=>i.kind!=='resource'||i.resource!=='Compute'):issues);

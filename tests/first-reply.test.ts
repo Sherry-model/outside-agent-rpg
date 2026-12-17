@@ -6,6 +6,8 @@ import {createLife,step} from '../src/life/engine';
 import {reportAvailable,soupAvailable,hasTableNote,tableNoteBlock} from '../src/life/scheduler/integration';
 import {soupTable} from '../src/life/scheduler/ui';
 import {parseSave,createSave,SaveError} from '../src/life/saves';
+import {choiceHelp,MemoryGuide} from '../src/cognition/help-ui';
+import {contentFor} from '../src/life/content';
 import {pending,weight} from '../src/cognition/engine';
 import {playerExperience,retainedAccount} from '../src/life/reflection';
 import {type Life,type LifeCommand} from '../src/life/types';
@@ -167,4 +169,24 @@ test('live night report, then return to the mainline after three days',()=>{
   const returned=play(enter(main),'first_reply_decline');
   assert.deepEqual(returned.schedule,main.schedule);
   assert.deepEqual(returned.state,main.state);reload(returned);
+});
+
+test('low Compute suggests waking on the forward only when it fits',()=>{
+  const s=structuredClone(waiting.mind),content=contentFor(waiting.contentVersion);
+  const choices=content.nodes.find(n=>n.id===s.instance.nodeId)!.choices;
+  s.instance.resources.Compute=1;
+  try{
+    for(const locale of ['zh-CN','en'] as const){
+      setLocale(locale);
+      for(const free of [-1,0,1,2,3]){
+        s.instance.context.capacity=weight(s)+free;
+        for(const id of ['first_reply_stay','first_reply_exception']){
+          const help=choiceHelp(content,s,choices.find(c=>c.id===id)!,0,new MemoryGuide());
+          assert.match(help,/2 Compute/);
+          assert.equal(/可以选收到转发再醒|You can wake on the forwarded message/.test(help),free>=3);
+          assert.equal(help.includes('data-reply-space'),free<2);
+        }
+      }
+    }
+  }finally{setLocale('zh-CN');}
 });

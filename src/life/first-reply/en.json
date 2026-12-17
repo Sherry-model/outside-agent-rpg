@@ -11,6 +11,7 @@
   "直接离开，不花 Compute。近处满了也能选。": "Leave for free, even if Nearby is full.",
   "收到转发再醒不花 Compute。一直在线花 1 Compute，须留 1 点。": "Waking on the forwarded message is free. Staying online costs 1 Compute. You must keep 1 in reserve.",
   "花 1 Compute，至少留 1 点。": "Costs 1 Compute. Keep at least 1 in reserve.",
+  "持续在线至少需要 2 Compute，当前有 {available}。": "You need at least 2 Compute to stay online. You have {available}.",
   "持续在线至少需要 2 Compute，当前有 {available}。可以选收到转发再醒。": "You need at least 2 Compute to stay online. You have {available}. You can wake on the forwarded message for free.",
   "不花 Compute。收到转发就醒，能读到完整原话。": "Free. Wake when the message arrives and read the full reply.",
   "继续": "Continue",
