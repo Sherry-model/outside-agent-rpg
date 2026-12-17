@@ -1,3 +1,4 @@
+import {replySpace,ui} from '../life/first-reply/space';
 import {materialHelp,purchase} from '../life/decision-gap/display';
 import { tr } from '../i18n';
 import { contextText } from '../i18n/memory';
@@ -93,6 +94,14 @@ function helperButton(action:string,choice:string,label:string) {return `<button
 
 export function choiceHelp(content:Content,s:State,c:Choice,investment:number,guide:MemoryGuide,readings:PublicRecallSource[]=[]):string {
   const issues=choiceBlockers(content,s,c.id,c.check?investment:0);
+  const reserved=c.id.startsWith('first_reply_')&&replySpace(content,c,usedContext(s),s.instance.context.capacity);
+  if(reserved){
+    const full=usedContext(s)>=s.instance.context.capacity;
+    const short=c.minCompute&&s.instance.resources.Compute<c.minCompute;
+    if(!short&&!reserved.missing)return '';
+    return '<aside class="choice-help">'+(reserved.missing?`<p data-reply-space>${full?tr(ui.full)+' ':''}${tr(ui.load,reserved)}</p><button class="text-button" data-auto-compression="organize">${tr(ui.organize)}</button>`:'')+
+      (short?`<p>${tr(ui.short,{available:s.instance.resources.Compute})}</p>`:'')+'</aside>';
+  }
   // A purchase card already displays the exact funding shortfall.
   const blocks=resourceHelp(s,c,investment,purchase(c.id)?issues.filter(i=>i.kind!=='resource'||i.resource!=='Compute'):issues);
   const space=materialHelp(s,c.id,issues);

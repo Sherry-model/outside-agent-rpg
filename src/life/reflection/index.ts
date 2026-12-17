@@ -87,7 +87,15 @@ export function playerExperience(life:Life) {
     if(c.type==='choose'){
       const j=main[a++];if(j)entries.push({order:index+1,choice:j.choiceText,result:[...j.text],kind:'action'});
     }else if(c.type==='cognition'&&c.command.type==='choose'){
-      const h=mind[b++];if(h?.resolution)entries.push({order:index+1,choice:h.resolution.title,result:h.resolution.text.map(line=>resultLine(line,h)),kind:'action'});
+      const h=mind[b++];
+      if(h?.resolution){
+        const result=h.resolution.text.map(line=>resultLine(line,h));
+        // Only the recorded next confirmation can add a forward to this player's choice.
+        const confirmation=life.mind.history[h.sequence];
+        if(confirmation?.sourceId==='first_reply_waiting'&&confirmation.command.type==='continue'&&confirmation.resolution)
+          result.push(...confirmation.resolution.text);
+        entries.push({order:index+1,choice:h.resolution.title,result,kind:'action'});
+      }
     }else if(c.type==='wait')entries.push({order:index+1,choice:t('等待 {hours} 小时',{hours:c.hours}),result:[],kind:'wait'});
   });
   const counts={choices:entries.filter(e=>e.kind==='action').length,readings:new Set(life.commands.filter(c=>c.type==='read').map(c=>c.entryId)).size,

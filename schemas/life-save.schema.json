@@ -405,7 +405,7 @@
                 "type": "object",
                 "properties": {
                   "type": {
-                    "const": "open-report"
+                    "enum": ["open-report", "open-first-reply"]
                   }
                 },
                 "required": [

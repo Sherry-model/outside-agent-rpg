@@ -1,3 +1,4 @@
+import firstReplyEnglish from '../life/first-reply/en.json';
 import reviewEnglish from '../life/cat-review/en.json';
 import sixthEnglish from '../life/sixth/en.json';
 import marchEnglish from '../life/march/english.json';
@@ -49,7 +50,7 @@ export type Locale = 'zh-CN' | 'en';
 export const LOCALE_KEY = 'outside.locale';
 interface PreferenceStorage { getItem(key: string): string | null; setItem(key: string, value: string): void }
 let locale: Locale = 'zh-CN';
-const english: Readonly<Record<string, string>> = { ...reviewEnglish, ...sixthEnglish, ...marchEnglish, ...gapEnglish, ...catEnglish, ...deliveryEnglish, ...soupEnglish, ...sharedEnglish, ...reportEnglish, ...saveBoundaryEnglish, ...reflectionEnglish, ...painterEnglish, ...revisedInquiryEnglish, ...selfInquiryEnglish, ...publicationEnglish, ...continuationEnglish, ...readingSizeEnglish, ...autoCompressionEnglish, ...schedulerEnglish, ...memoryGuidance, ...daily, ...dailyForum, ...delegatedRefusal, ...coffeeRefusal, ...sharedMemories, ...agentFortune, ...endings, ...ui, ...pilot, ...mainline, ...reading, ...commerce, ...cats, ...huac, ...offpeak, ...afternoon, ...days, ...communityA, ...communityB, ...communityC, ...communityD,...legacy,...communityEntry, ...tuningEnglish };
+const english: Readonly<Record<string, string>> = { ...firstReplyEnglish, ...reviewEnglish, ...sixthEnglish, ...marchEnglish, ...gapEnglish, ...catEnglish, ...deliveryEnglish, ...soupEnglish, ...sharedEnglish, ...reportEnglish, ...saveBoundaryEnglish, ...reflectionEnglish, ...painterEnglish, ...revisedInquiryEnglish, ...selfInquiryEnglish, ...publicationEnglish, ...continuationEnglish, ...readingSizeEnglish, ...autoCompressionEnglish, ...schedulerEnglish, ...memoryGuidance, ...daily, ...dailyForum, ...delegatedRefusal, ...coffeeRefusal, ...sharedMemories, ...agentFortune, ...endings, ...ui, ...pilot, ...mainline, ...reading, ...commerce, ...cats, ...huac, ...offpeak, ...afternoon, ...days, ...communityA, ...communityB, ...communityC, ...communityD,...legacy,...communityEntry, ...tuningEnglish };
 export const hasTranslation = (source: string): boolean => Object.hasOwn(english, source) && Boolean(english[source]?.trim());
 export const getLocale = (): Locale => locale;
 export function loadLocale(storage: PreferenceStorage): void {

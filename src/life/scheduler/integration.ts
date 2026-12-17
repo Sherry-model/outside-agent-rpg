@@ -62,6 +62,9 @@ export function soupBlock(life:Life,card:SoupCard):SoupBlock|undefined {
     !(life.interlude==='active'||life.interlude==='complete'))return {key:'not_open'};
   if(schedule.active?.id===prefix)return {key:'in_progress'};
   if(life.mind.world.flags[prefix+'_opened'])return {key:'finished'};
+  return tableBlock(life,schedule);
+}
+function tableBlock(life:Life,schedule:NonNullable<Life['schedule']>):SoupBlock|undefined {
   const scene=sceneBlock(life);
   if(scene)return {key:scene};
   const first=due(schedule).find(p=>p.mode!=='summary');
@@ -75,7 +78,21 @@ export function soupBlock(life:Life,card:SoupCard):SoupBlock|undefined {
 }
 export const soupAvailable=(life:Life,card:SoupCard)=>!soupBlock(life,card);
 export const soupReason=(block:SoupBlock)=>t(hints[block.key],{releaseNeeded:block.releaseNeeded??0});
-export const atSoupTable=(life:Life)=>life.schedule?.active?.kind==='soup';
+export const atSoupTable=(life:Life)=>life.schedule?.active?.kind==='soup'||life.schedule?.active?.kind==='table-note';
+export function hasTableNote(life:Life){
+  const flags=life.mind.world.flags;
+  return life.contentVersion==='0.18.0'&&!!life.schedule&&life.state.phase!=='ending'&&
+    (life.interlude==='active'||life.interlude==='complete')&&life.schedule.active?.kind!=='soup'&&
+    !flags.first_reply_opened&&Object.keys(soupCards).some(card=>flags['soup_'+card+'_done']);
+}
+export function tableNoteBlock(life:Life):SoupBlock|undefined{
+  return hasTableNote(life)?tableBlock(life,life.schedule!):{key:'not_open'};
+}
+export function openFirstReply(life:Life){
+  const block=tableNoteBlock(life);
+  if(block)throw new Error(soupReason(block));
+  start(life,{id:'first_reply',nodeId:'first_reply',kind:'table-note',role:'daily'},'idle');
+}
 export function openSoup(life:Life,card:SoupCard) {
   const block=soupBlock(life,card);
   if(block)throw new Error(soupReason(block));

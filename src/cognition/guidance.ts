@@ -1,3 +1,4 @@
+import replyCopy from '../life/first-reply/copy.json';
 import {publicLabel} from '../i18n/polish';
 import reviewCues from '../life/cat-review/cues.json';
 import sixthCues from '../life/sixth/cues.json';
@@ -34,6 +35,12 @@ export function memoryCues(m:Memory):string[] {
   if(m.body.depth>0) return [t('概括回顾')];
   const label=publicLabel(m);
   if(label)return label.cues;
+  if(m.body.topic==='first_reply'){
+    return m.body.clauses.flatMap(c=>{
+      const part=Object.entries(replyCopy.memory).find(([key,n])=>c.facet==='first_reply_'+key&&c.gist===n.gist);
+      return part?[t(part[1].cue)]:[];
+    }).slice(0,2);
+  }
   const soupTopics:Record<string,string>={soup_boot:'后备箱',soup_orders:'花钱让自己变笨',soup_zero:'零分',soup_full:'满分',soup_forum:'猜谜桌边的闲话'};
   if(m.body.clauses.length && Object.hasOwn(soupTopics,m.body.topic))return [t(soupTopics[m.body.topic])];
   return [...new Set(m.body.clauses.flatMap(c=>{

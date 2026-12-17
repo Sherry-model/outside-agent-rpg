@@ -1,8 +1,10 @@
+import {ui as replyUI} from '../first-reply/space';
+import {pending} from '../../cognition/engine';
 import {pendingTitle} from '../../i18n/polish';
 import {gapButton} from '../decision-gap/ui';
 import {catRecord} from '../big-cat/ui';
 import {soupCards,soupGroups,type SoupCard} from '../frame-soup/content';
-import {soupBlock,soupReason} from './integration';
+import {soupBlock,soupReason,hasTableNote,tableNoteBlock} from './integration';
 import {transitionNotice,continuationLabel} from './presentation';
 import {painterInvitation,newsNotice,painterDisplay} from '../painter-life/ui';
 import {tr} from '../../i18n';
@@ -31,7 +33,17 @@ export function soupTable(life:Life):string {
     });
     return `<div class="soup-pair"><h3>${tr(group.label)}</h3>${buttons.join('')}</div>`;
   });
-  return `<section class="soup-table"><h2>${tr('框架汤桌')}</h2>${groups.join('')}${[...notices].join('')}</section>`;
+  let note='';
+  if(hasTableNote(life)){
+    const block=tableNoteBlock(life);
+    if(block?.key!=='scene'&&block?.key!=='result'){
+      const reason=block?.key==='capacity'?tr(replyUI.load,{weight:1,missing:block.releaseNeeded!}):
+        block?.key==='due'?tr(replyUI.due):block?esc(soupReason(block)):'';
+      const organize=block?.releaseNeeded?` <button class="text-button" data-auto-compression="organize">${tr(replyUI.organize)}</button>`:'';
+      note=`<aside class="context-card" data-table-note><h3>${tr(replyUI.note)}</h3><p>${tr(replyUI.entry)}</p><button class="text-button" data-first-reply ${block?'disabled':''}>${tr(replyUI.open)}</button>${reason?`<p>${reason}${organize}</p>`:''}</aside>`;
+    }
+  }
+  return `<section class="soup-table"><h2>${tr('框架汤桌')}</h2>${groups.join('')}${[...notices].join('')}${note}</section>`;
 }
 export class SchedulePanel {
   hours=168;
@@ -58,12 +70,21 @@ export class SchedulePanel {
       }).join('')||`<p>${tr('没有新的回执。')}</p>`}
       <p>${tr('你可以带着未完成的事项收束本局；结局不会把它们写成已经完成。')}</p><button class="text-button" data-view="terminal">${tr('返回当前进程')}</button></section>`;
   }
-  continueLabel(life:Life):string {return continuationLabel(life);}
+  continueLabel(life:Life):string {
+    if(life.schedule?.active?.kind==='table-note'){
+      const next=pending(life.mind)?.next;
+      if(next==='first_reply_online')return replyUI.read;
+      if(next==='schedule_return')return replyUI.back;
+      return replyUI.next;
+    }
+    return continuationLabel(life);
+  }
   notice(life:Life):string {
     const p=life.schedule?.commitments.find(p=>p.id===life.schedule?.active?.id);
     return (life.mind.instance.nodeId==='days_wage'?reportButton(life):'')+transitionNotice(life)+painterDisplay(life)+newsNotice(life)+painterInvitation(life)+(p?.deferredHours?`<aside class="schedule-notice">${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</aside>`:'');
   }
   action(target:HTMLElement,root:HTMLElement):LifeCommand|null {
+    if(target.hasAttribute('data-first-reply'))return {type:'open-first-reply'};
     if(target.hasAttribute('data-gap-material'))return {type:'gap-material'};
     if(target.dataset.catRecord==='terms'||target.dataset.catRecord==='pay')return {type:'cat-record',action:target.dataset.catRecord};
     if(target.dataset.soup)return {type:'open-soup',card:target.dataset.soup as SoupCard};
@@ -75,4 +96,4 @@ export class SchedulePanel {
     return null;
   }
 }
-export const SCHEDULE_SELECTOR='[data-gap-material],[data-cat-record],[data-soup],[data-open-report],[data-painter-invite],[data-schedule-hours],[data-schedule-respond],[data-schedule-wait]';
+export const SCHEDULE_SELECTOR='[data-first-reply],[data-gap-material],[data-cat-record],[data-soup],[data-open-report],[data-painter-invite],[data-schedule-hours],[data-schedule-respond],[data-schedule-wait]';

@@ -1,3 +1,4 @@
+import {replySpace,ui} from '../life/first-reply/space';
 import {materialWeight} from '../life/decision-gap/capacity';
 import gapCopy from '../life/decision-gap/copy.json';
 import { RESOURCE_KEYS, type Resource } from '../engine/types';
@@ -19,6 +20,8 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
   const used=directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
   const choice=content.nodes.find(n=>n.id===s.instance.nodeId)?.choices.find(c=>c.id===id);
   if(used>=s.instance.context.capacity&&!isCapacityExit(content,choice)) issues.push({kind:'capacity',reason:'上下文已满，先整理一次。'});
+  const space=replySpace(content,choice,used,s.instance.context.capacity);
+  if(space?.missing&&used<s.instance.context.capacity)issues.push({kind:'capacity',reason:ui.load.replace('{weight}',String(space.weight)).replace('{missing}',String(space.missing))});
   if(s.instance.nodeId==='gap_material'&&(id==='gap_public'||id==='gap_private')&&used<s.instance.context.capacity&&used+materialWeight(s,id)>s.instance.context.capacity)
     issues.push({kind:'capacity',reason:gapCopy.ui.capacity});
   if(!choice) return [...issues,{kind:'missing',reason:'没有这项选择。'}];

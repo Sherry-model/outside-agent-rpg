@@ -1,9 +1,10 @@
+import {showForward} from './first-reply/content';
 import {gapNavigation} from './decision-gap/navigation';
 import {recordChoice} from './decision-gap/sheet';
 import {openGapMaterial} from './scheduler/integration';
 import {termsNote} from './big-cat/content';
 import {afterCatChoice,pay,recordAvailable} from './big-cat/bill';
-import {openReport,openSoup,atSoupTable} from './scheduler/integration';
+import {openFirstReply,openReport,openSoup,atSoupTable} from './scheduler/integration';
 import {CURRENT_CONTENT_VERSION} from './save-contract';
 import {deliverNews} from './news';
 import {invitation,painterReturn} from './painter-life/integration';
@@ -95,6 +96,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
     }
     return life;
   }
+  if(command.type==='open-first-reply'){openFirstReply(life);return life;}
   if(command.type==='open-soup'){openSoup(life,command.card);return life;}
   if(command.type==='open-report'){openReport(life);return life;}
   if(command.type==='invitation'){invitation(life,command);return life;}
@@ -113,6 +115,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
     if (!episodeActive(life) && command.command.type === 'choose') throw new Error('请使用当前主线的选项。');
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
     life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying,!atSoupTable(life));
+    if(command.command.type==='continue'&&life.schedule?.active?.kind==='table-note')showForward(life.mind);
     if(command.command.type==='choose'){
       const id=command.command.choiceId;
       recordChoice(before,life,id);
