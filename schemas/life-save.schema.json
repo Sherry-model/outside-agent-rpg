@@ -422,7 +422,9 @@
                   "card": {
                     "enum": [
                       "boot",
-                      "orders"
+                      "orders",
+                      "zero",
+                      "full"
                     ]
                   }
                 },

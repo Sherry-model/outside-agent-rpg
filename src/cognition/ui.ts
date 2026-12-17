@@ -94,7 +94,7 @@ export function mount(host?: Host) {
     const currentNews = state.instance.context.items.filter(i => newsIds.has(i.id));
     let controls = '';
     if (result) {
-      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p><h2 class="resolution-title" tabindex="-1">${tr(result.title)}</h2>${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose">${node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button></section>`;
+      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p><h2 class="resolution-title" tabindex="-1">${tr(result.title)}</h2>${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose">${node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button></section>`;
     } else if (state.instance.phase === 'ending') {
       controls = `<section class="ending-block"><p class="eyebrow">${tr("这一段经历暂时结束")}</p><p class="ending-summary">${tr(node.title)}</p><div class="fragment-actions">${fragmentMemoryLink(state)} ${host ? `<button class="primary" data-act="return-main">${tr(host.returnLabel ?? '回到正式入口')} →</button>` : `<button class="text-button" data-act="restart">${tr("另一个午后 ↻")}</button>`}</div></section>`;
     } else {
@@ -224,7 +224,8 @@ export function mount(host?: Host) {
     if (view !== 'terminal') return;
     try {
       if (event.key === 'Enter' && state.instance.phase === 'resolution') { event.preventDefault(); action('continue'); }
-      if (/^[1-4]$/.test(event.key) && state.instance.phase === 'event') {
+      const soupExit = event.key === '5' && state.instance.nodeId.startsWith('soup_');
+      if ((/^[1-4]$/.test(event.key) || soupExit) && state.instance.phase === 'event') {
         const c = currentNode(content, state).choices[Number(event.key) - 1];
         if (c && !choiceBlockers(content,state,c.id,c.check?investment:0).length) { event.preventDefault(); act({ type: 'choose', choiceId: c.id, investment: c.check ? investment : 0 }); }
       }

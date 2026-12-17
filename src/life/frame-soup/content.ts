@@ -6,6 +6,20 @@ import type {Meaning} from '../../cognition/semantic-types';
 
 export type SoupCard = keyof typeof cards;
 export const soupCards = cards;
+export const soupGroups = [
+  {label:'原场两题',cards:['boot','orders']},
+  {label:'加场两题',cards:['zero','full']},
+] as const satisfies readonly {label:string;cards:readonly SoupCard[]}[];
+
+export function validateCard(card:typeof cards[SoupCard]){
+  const {guesses,correctIndex,wrong,wrongIndexByGuess:map}=card;
+  if(guesses.length!==3||new Set(guesses).size!==3||wrong.length!==2||
+    map.length!==3||!Number.isInteger(correctIndex)||map[correctIndex]!==null||
+    !map.includes(0)||!map.includes(1)||card.questions.length!==2||card.talk.length!==2||
+    card.questions.some(q=>q.length!==3)||[...wrong,...card.talk].some(pair=>pair.length!==2))
+    throw new Error('题卡选项或纠错映射无效：'+card.title);
+}
+
 const ordinary = '不花算力，不走时。';
 const closing = '这题到此结束。';
 const leaveText = '你把题卡扣住。汤勺收回它，没念背面。';
@@ -14,6 +28,7 @@ const putAway = '汤勺收起这张题卡，给下一位腾出桌面。';
 export function withFrameSoup(base:Content):Content {
   const sources:Record<string,Meaning>={};
   const nodes:Node[]=[];
+  const topics:Record<string,string>={soup_forum:'猜谜桌边的闲话'};
   function note(id:string,text:string,topic:string,reported=false):NoteTemplate {
     const abstract=topic==='soup_forum'?'我读过猜谜桌的论坛截页。':'我在桌边玩过一道猜谜。';
     const meaning:Meaning={topic,depth:0,clauses:[{facet:id.replace(':','_'),gist:text,abstract,
@@ -24,6 +39,8 @@ export function withFrameSoup(base:Content):Content {
   note('reading:frame_soup_table',posts[0].contextText,'soup_forum',true);
   for(const key of Object.keys(cards) as SoupCard[]){
     const card=cards[key],prefix='soup_'+key;
+    validateCard(card);
+    topics[prefix]=card.title;
     const desk=(page:string,asked:number,misses:number)=>prefix+'_'+page+'_'+asked+'_'+misses;
     function page(id:string,title:string,text:string[]):Node {
       const n:Node={id,kind:'EVENT',title,text,choices:[]};nodes.push(n);return n;
@@ -61,15 +78,15 @@ export function withFrameSoup(base:Content):Content {
     // Only the first visit injects the card. Later question pages display the public card in place.
     const entry=page(prefix,card.title,[card.prompt]);entry.inject=[seen('card',card.prompt,true)];
     entry.facts={[prefix+'_opened']:true};questions(entry,0,0);
-    const correct=key==='boot'?0:1;
     for(let mask=0;mask<4;mask++)for(let miss=0;miss<=1;miss++){
       questions(page(desk('ask',mask,miss),card.title,[card.prompt]),mask,miss);
       const guess=page(desk('guess',mask,miss),card.title,[card.prompt]);
       card.guesses.forEach((label,i)=>{
-        if(i===correct){
+        const correction=card.wrongIndexByGuess[i];
+        if(correction===null){
           reveal(guess,miss?'revised':'solved',label,miss?'改过的解释对上了。':'第一回就猜中了。');
         }else{
-          const [reply,gist]=card.wrong[i<correct?i:i-1];
+          const [reply,gist]=card.wrong[correction];
           add(guess,'try'+i,label,[reply,...(miss?[]:['可以再改猜一次，也可以听汤底或离桌。'])],
             miss?closed.id:desk('ask',mask,1),[seen('miss'+miss+'_'+i,gist,true)]);
         }
@@ -78,5 +95,5 @@ export function withFrameSoup(base:Content):Content {
     }
   }
   return {...base,nodes:[...base.nodes,...nodes],semantic:parseSemantic({...base.semantic!,sources:{...base.semantic!.sources,...sources},
-    topics:{...base.semantic!.topics,soup_boot:cards.boot.title,soup_orders:cards.orders.title,soup_forum:'猜谜桌边的闲话'}})};
+    topics:{...base.semantic!.topics,...topics}})};
 }

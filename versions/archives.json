@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r13",
+      "file": "OUTSIDE-life-0.18-r13-baf32e6.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r13",
+      "gitSource": "baf32e6a9a94a1409d8e0eb77a7c779826b8f392:OUTSIDE.html",
+      "sha256": "e3941311a721479e20aed6d02da3b1f0ca4051924a0eba1933a83ad41abaec6e",
+      "label": "0.18 r13 已发布版（旧 v2 存档）",
+      "limitations": "用于恢复 r13 存档，不包含加场题卡。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/soup-r13-baf32e6.json",
+          "sha256": "9384ac3cb71fdfaed49ad503ec4d28c715ee5e39ae8c5cf4207c01a4a7e8245d",
+          "description": "r13 original puzzle, pending reply to the first question",
+          "verifiedOn": "2026-12-17",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/zero-full/archive-390zh-r13.json"
+        }
+      ]
+    },
+    {
       "id": "life-r12",
       "file": "OUTSIDE-life-0.18-r12-666a5e7.html",
       "contentVersion": "0.18.0",

@@ -7,7 +7,7 @@ import {soupAvailable,reportAvailable,safeToRespond,soupBlock} from '../src/life
 import {contentFor} from '../src/life/content';
 import {weight,pending,currentNode} from '../src/cognition/engine';
 import {hasTranslation} from '../src/i18n';
-import {soupCards,type SoupCard} from '../src/life/frame-soup/content';
+import {soupCards,soupGroups,validateCard,type SoupCard} from '../src/life/frame-soup/content';
 import type {Life,LifeCommand} from '../src/life/types';
 
 const act=(life:Life,cmd:LifeCommand)=>step(baseStory,life,cmd);
@@ -30,9 +30,10 @@ function restored(l:Life,before:Life){
   assert.deepEqual(l.schedule,before.schedule);assert.deepEqual(l.state,before.state);
   assert.equal(l.mind.instance.turn,before.mind.instance.turn);
   assert.equal(l.mind.rngState,before.mind.rngState);
+  assert.deepEqual(l.mind.instance.resources,before.mind.instance.resources);
   assert.equal(l.mind.instance.nodeId,before.mind.instance.nodeId);replay(l);
 }
-for(const card of ['boot','orders'] as const)test(card+': both questions, answer sources, one revision and explicit exit',()=>{
+for(const card of ['boot','orders','zero','full'] as const)test(card+': both questions, answer sources, one revision and explicit exit',()=>{
   const start=open(first,card);assert.throws(()=>open(start,card));
   const data=soupCards[card];
   assert.equal(weight(start.mind),weight(first.mind)+1);
@@ -51,10 +52,16 @@ for(const card of ['boot','orders'] as const)test(card+': both questions, answer
     const chosen=options(g).find(c=>c.text===label)!;
     const key=chosen.id.slice(g.mind.instance.nodeId.length+1);
     const result=pick(g,key);replay(result);
+    const correct={boot:0,orders:1,zero:1,full:2}[card];
+    assert.equal(key,i===correct?'solved':'try'+i);
     if(key==='solved'){
       assert.deepEqual(pending(result.mind)?.text,['第一回就猜中了。',data.answer]);
       restored(play(advance(result),'finish'),first);continue;
     }
+    const [reply,gist]=data.wrong[i<correct?i:i-1];
+    assert.equal(pending(result.mind)?.text[0],reply);
+    assert.equal(result.mind.instance.context.items.at(-1)!.text,gist);
+    assert(!JSON.stringify(result.mind.instance.context).includes(data.answer));
     const retry=play(advance(result),'guess');const revised=pick(retry,'revised');
     assert.deepEqual(pending(revised.mind)?.text,['改过的解释对上了。',data.answer]);
     restored(play(advance(revised),'talk0'),first);
@@ -81,7 +88,7 @@ test('table honors pending replies, capacity and reading reservations; dropping 
   const reserved=structuredClone(first);reserved.schedule!.reading!.active={id:'share_housemates',status:'accepted'};reserved.schedule!.reading!.reserved=2;
   assert.deepEqual(play(open(reserved,'boot'),'leave').schedule,reserved.schedule);
 });
-test('both cards keep each screen within five choices and all player-facing content bilingual',()=>{
+test('all cards keep each screen within five choices and all player-facing content bilingual',()=>{
   for(const n of contentFor('0.18.0').nodes.filter(n=>n.id.startsWith('soup_'))){
     assert(n.choices.length<=5);
     for(const s of [n.title,...n.text,...n.choices.flatMap(c=>[c.text,c.hint,...c.outcome!.text,...(c.outcome!.inject??[]).map(i=>i.text)])])assert(hasTranslation(s),s);
@@ -135,4 +142,36 @@ test('puzzle blocker reports the active scene before capacity and the precise co
   assert.equal(soupBlock(active,'orders')?.key,'scene');
   assert.equal(soupBlock(pick(active,'q0'),'orders')?.key,'result');
   assert.equal(soupBlock(play(active,'leave'),'boot')?.key,'finished');
+});
+
+test('table groups cover the registry once, invalid correction maps and unknown commands fail closed',()=>{
+  assert.deepEqual(soupGroups.flatMap(g=>[...g.cards]),Object.keys(soupCards));
+  const card=soupCards.full;
+  for(const wrongIndexByGuess of [[0,0,null],[0,null,1],[0,1,2],[null,1]])
+    assert.throws(()=>validateCard({...card,wrongIndexByGuess}));
+  assert.throws(()=>validateCard({...card,guesses:card.guesses.slice(1)}));
+  assert.throws(()=>validateCard({...card,wrong:card.wrong.slice(1)}));
+  const bad=createSave(open(first,'zero'));
+  Object.assign(bad.life.commands.at(-1)!,{card:'missing'});
+  assert.throws(()=>parseSave(JSON.stringify(bad),baseStory),/格式或字段/);
+  Object.assign(bad.life.commands.at(-1)!,{card:'full'});
+  assert.throws(()=>parseSave(JSON.stringify(bad),baseStory),/不一致/);
+});
+
+test('extra pair can start either way, no automatic next card and no answer after two misses and exit',()=>{
+  for(const [a,b] of [['full','zero'],['zero','full']] as const){
+    const wrong=play(play(open(first,a),'guess'),'try0');
+    const last=play(play(wrong,'guess'),a==='full'?'try1':'try2');
+    const left=play(last,'leave');
+    restored(left,first);
+    assert(!JSON.stringify(left.mind.instance.context).includes(soupCards[a].answer));
+    assert(!left.mind.world.flags['soup_'+b+'_opened']);
+    assert(!soupAvailable(left,a));assert(soupAvailable(left,b));
+    const other=play(play(open(left,b),'heard'),'finish');
+    restored(other,first);
+    assert(!soupAvailable(other,a)&&!soupAvailable(other,b));
+    assert(soupAvailable(other,'boot')&&soupAvailable(other,'orders'));
+    assert.deepEqual(Object.keys(other.mind.world.flags).filter(k=>!(k in first.mind.world.flags)).sort(),
+      ['soup_'+a+'_opened','soup_'+a+'_left','soup_'+b+'_opened','soup_'+b+'_done'].sort());
+  }
 });

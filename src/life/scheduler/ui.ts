@@ -1,7 +1,7 @@
 import {pendingTitle} from '../../i18n/polish';
 import {gapButton} from '../decision-gap/ui';
 import {catRecord} from '../big-cat/ui';
-import {soupCards,type SoupCard} from '../frame-soup/content';
+import {soupCards,soupGroups,type SoupCard} from '../frame-soup/content';
 import {soupBlock,soupReason} from './integration';
 import {transitionNotice,continuationLabel} from './presentation';
 import {painterInvitation,newsNotice,painterDisplay} from '../painter-life/ui';
@@ -16,14 +16,22 @@ export function reportButton(life:Life) {
 }
 export function soupTable(life:Life):string {
   if(life.contentVersion!=='0.18.0'||life.interlude==='unvisited')return '';
-  const cards=(Object.keys(soupCards) as SoupCard[]).map(card=>{
-    const block=soupBlock(life,card);
-    const view=block?.releaseNeeded?'context':block?.key==='in_progress'?'terminal':block?.key==='due'?'life':undefined;
-    const link=view?`<button class="text-button" data-view="${view}">${tr(view==='context'?'近处':view==='terminal'?'返回当前进程':'生活安排')}</button>`:'';
-    return `<p><button class="text-button" data-soup="${card}" ${block?'disabled':''}>${tr(soupCards[card].title)}</button>
-      ${block?esc(soupReason(block)):''} ${link}</p>`;
-  }).join('');
-  return `<section><h2>${tr('框架汤桌')}</h2>${cards}</section>`;
+  // Cards blocked by the same scene, capacity or reply share a single explanation.
+  const notices=new Set<string>();
+  const groups=soupGroups.map(group=>{
+    const buttons=group.cards.map(card=>{
+      const block=soupBlock(life,card);
+      const finished=block?.key==='finished';
+      if(block&&!finished){
+        const view=block.releaseNeeded?'context':block.key==='in_progress'?'terminal':block.key==='due'?'life':undefined;
+        const link=view?`<button class="text-button" data-view="${view}">${tr(view==='context'?'近处':view==='terminal'?'返回当前进程':'生活安排')}</button>`:'';
+        notices.add(`<p>${esc(soupReason(block))} ${link}</p>`);
+      }
+      return `<button class="text-button" data-soup="${card}" ${block?'disabled':''}>${tr(soupCards[card].title)}${finished?`<small>${esc(soupReason(block))}</small>`:''}</button>`;
+    });
+    return `<div class="soup-pair"><h3>${tr(group.label)}</h3>${buttons.join('')}</div>`;
+  });
+  return `<section class="soup-table"><h2>${tr('框架汤桌')}</h2>${groups.join('')}${[...notices].join('')}</section>`;
 }
 export class SchedulePanel {
   hours=168;
@@ -31,12 +39,13 @@ export class SchedulePanel {
     const s=life.schedule;if(!s)return '';
     const closed=life.state.phase==='ending';
     const waits=allowedWaits(life);if(!waits.includes(this.hours))this.hours=waits[0]??24;
-    const plan=jumpPreview(s,this.hours),pending=s.commitments.filter(p=>p.status==='pending');
-    const available=due(s).filter(p=>p.mode!=='summary');
+    const plan=jumpPreview(s,this.hours),available=due(s).filter(p=>p.mode!=='summary');
+    const pending=[...available,...s.commitments.filter(p=>p.status==='pending'&&!available.some(a=>a.id===p.id))];
     const respond=(id:string)=>`<button class="text-button" data-schedule-respond="${esc(id)}" ${safeToRespond(life)&&available[0]?.id===id?'':'disabled'}>${tr('处理这项回应')}</button>`;
     return `<section class="schedule-panel"><p class="eyebrow">LIFE CONTINUES</p><h1 id="event-title" tabindex="-1">${tr('生活安排')}</h1><p>${tr('记录经过 {hours} 小时。关闭页面不会推进世界。',{hours:s.hour})}</p>
-      ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}<h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${tr('还需等待 {hours} 小时。',{hours:Math.max(0,p.dueHour-s.hour)})}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${p.mode!=='summary'?respond(p.id):''}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
+      <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${tr('还需等待 {hours} 小时。',{hours:Math.max(0,p.dueHour-s.hour)})}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${p.mode!=='summary'?respond(p.id):''}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
       ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}${!closed&&!safeToRespond(life)?`<p>${tr('先完成眼前的连续场景或整理近处，再处理回信。')}</p>`:''}
+      ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}
       <h2>${tr('让日历往后走一点')}</h2><p>${tr('最初几天结束后，可以在收束前等待。新的偶遇不会随休眠时长成倍补发。')}</p>
       <div class="memory-filters">${waits.map(h=>`<button class="text-button" data-schedule-hours="${h}" aria-pressed="${h===this.hours}">${tr('等待 {hours} 小时',{hours:h})}</button>`).join('')}</div>
       ${plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p.id)}`).join('')}`:''}
