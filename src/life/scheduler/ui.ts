@@ -50,7 +50,7 @@ export class SchedulePanel {
       <div class="memory-filters">${waits.map(h=>`<button class="text-button" data-schedule-hours="${h}" aria-pressed="${h===this.hours}">${tr('等待 {hours} 小时',{hours:h})}</button>`).join('')}</div>
       ${plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p.id)}`).join('')}`:''}
       ${plan.missable.map(p=>`<label class="context-card"><input type="checkbox" data-schedule-miss="${esc(p.id)}"> ${tr(pendingTitle(p))}：${tr(p.missedPreview!)}</label>`).join('')}
-      ${plan.summaries.length?`<p>${tr('期间 {count} 项无需选择的回执会合并列在下方，不逐条弹窗。',{count:plan.summaries.length})}</p>`:''}
+      ${plan.summaries.length?`<p>${plan.summaries.length===1?tr('期间有 1 项无需选择的回执会列在下方，不另弹窗。'):tr('期间 {count} 项无需选择的回执会合并列在下方，不逐条弹窗。',{count:plan.summaries.length})}</p>`:''}
       <button class="primary" data-schedule-wait ${canWait(life)&&!plan.required.length?'':'disabled'}>${tr('按以上安排等待')}</button>
       <h2>${tr('已经送达的回执')}</h2>${s.receipts.map(r=>{
         const p=s.commitments.find(p=>p.id===r.id),item=life.mind.instance.context.items.find(i=>i.meaning?.clauses.some(c=>c.facet===p?.receiptSource));

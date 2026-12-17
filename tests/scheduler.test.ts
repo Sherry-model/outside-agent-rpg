@@ -124,3 +124,23 @@ test('late real application blocks a month-long sleep, then permits explicitly m
  l=step(baseStory,l,{type:'wait',hours:720,missed:['application_appointment']});assert.equal(l.schedule!.commitments.find(p=>p.id==='application_appointment')!.status,'missed');
  assert(!l.mind.world.flags.response_interview_seen);roundtrip(l);
 });
+
+test('life plans distinguish a single automatic receipt from a group',()=>{
+ const l=schedulerJourney(1234,'days_job');
+ const panel=new SchedulePanel();
+ const summary=(id:string):PromiseSpec=>({...promise(id),mode:'summary',afterHours:2});
+ try {
+  for(const count of [0,1,2]){
+   l.schedule=queue(Array.from({length:count},(_,i)=>summary('receipt'+i))).s;
+   setLocale('en');
+   const en=panel.render(l);
+   assert(!en.includes('1 receipts'));
+   assert.equal(en.includes('One receipt requiring no decision'),count===1);
+   assert.equal(en.includes('2 receipts needing no decision'),count===2);
+   setLocale('zh-CN');
+   const zh=panel.render(l);
+   assert.equal(zh.includes('期间有 1 项无需选择的回执'),count===1);
+   assert.equal(zh.includes('期间 2 项无需选择的回执'),count===2);
+  }
+ } finally {setLocale('zh-CN');}
+});

@@ -81,6 +81,7 @@
   "最初几天结束后，可以在收束前等待。新的偶遇不会随休眠时长成倍补发。": "After the first few days, you can wait before closing this run. Longer sleep does not produce a backlog of chance encounters.",
   "等待 {hours} 小时": "Wait {hours} hours",
   "这次等待前，先处理以下必须本人回应的事项：": "Before this wait, handle these matters that need your decision:",
+  "期间有 1 项无需选择的回执会列在下方，不另弹窗。": "One receipt requiring no decision will appear below without a popup.",
   "期间 {count} 项无需选择的回执会合并列在下方，不逐条弹窗。": "{count} receipts needing no decision will be listed together below, without separate popups.",
   "按以上安排等待": "Wait with these arrangements",
   "已经送达的回执": "Delivered receipts",
