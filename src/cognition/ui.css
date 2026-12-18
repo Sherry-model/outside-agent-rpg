@@ -50,3 +50,12 @@
 .reader-prose h2{font-size:1em;margin:1.2em 0 .6em;color:var(--accent)}
 .order-record strong{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
 .result-prose .order-review{margin:14px 0;padding:12px 16px;white-space:pre-line;border-left:3px solid var(--accent);background:#151915;color:#e1e6d8;font-size:1.08em}
+
+.reader-prose blockquote{margin:.65em 0 0;border-left:2px solid var(--accent);padding:0 .85em;color:#e1e6d8}
+.reader-prose ul{margin:.7em 0;padding-left:1.4em}
+.reader-prose li::marker{color:var(--accent)}
+.cue-strip,.cue-frame{margin:1em 0;border-left:2px solid var(--accent);padding:.55em .85em;background:#151915;font-variant-numeric:tabular-nums}
+.prose .cue-strip p,.result-prose .cue-frame p{margin:0;line-height:1.65}
+.result-prose .cue-frame p+p{color:var(--accent);margin-top:.35em}
+.handoff-question{margin-top:.65em;border-left:2px solid var(--accent);padding-left:.85em}
+.handoff-question blockquote,.handoff-question p{display:inline;margin:0;padding:0;border:0}

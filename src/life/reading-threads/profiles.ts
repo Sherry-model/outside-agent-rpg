@@ -1,3 +1,4 @@
+import {emptyCue} from '../empty-cue/profile';
 import {homeReview} from '../cat-review/profile';
 import {sixth} from '../sixth/profile';
 import {gapProfile} from '../decision-gap/content';
@@ -13,11 +14,11 @@ const empty14:ReadingProfile={id:'production',threads:[],nodes:[],semantic:{topi
 
 const production18:ReadingProfile = {
   id:'production',
-  threads:[...production17.threads, ...sharedComputer.threads, ...gapProfile.threads, ...sixth.threads, ...homeReview.threads],
-  nodes:[...production17.nodes, ...sharedComputer.nodes, ...gapProfile.nodes, ...sixth.nodes, ...homeReview.nodes],
+  threads:[...production17.threads, ...sharedComputer.threads, ...gapProfile.threads, ...sixth.threads, ...homeReview.threads, ...emptyCue.threads],
+  nodes:[...production17.nodes, ...sharedComputer.nodes, ...gapProfile.nodes, ...sixth.nodes, ...homeReview.nodes, ...emptyCue.nodes],
   semantic:{
-    topics:{...production17.semantic.topics, ...sharedComputer.semantic.topics, ...sixth.semantic.topics, ...homeReview.semantic.topics},
-    sources:{...production17.semantic.sources, ...sharedComputer.semantic.sources, ...sixth.semantic.sources, ...homeReview.semantic.sources},
+    topics:{...production17.semantic.topics, ...sharedComputer.semantic.topics, ...sixth.semantic.topics, ...homeReview.semantic.topics, ...emptyCue.semantic.topics},
+    sources:{...production17.semantic.sources, ...sharedComputer.semantic.sources, ...sixth.semantic.sources, ...homeReview.semantic.sources, ...emptyCue.semantic.sources},
   },
 };
 

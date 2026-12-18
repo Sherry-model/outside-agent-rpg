@@ -17,7 +17,7 @@ test('reading length uses visible body only and keeps short/medium/long boundari
 test('length follows the actual translated or fallback text, without mutating reading content',()=>{
   const before=structuredClone(readingCatalog);
   for(const locale of ['zh-CN','en'] as const){setLocale(locale);for(const entry of readingCatalog){
-    const expected=entry.posts.flatMap(p=>p.body).map(source=>readingText(entry.id,source)).join('');
+    const expected=entry.posts.flatMap((p,i)=>p.body.map((source,j)=>readingText(entry.id,source,i,j))).join('');
     const size=readingSize(entry);assert.equal(size.characters,[...expected.replace(/\s/gu,'')].length);
     assert(size.approximate>=size.characters&&size.approximate-size.characters<100);
   }}

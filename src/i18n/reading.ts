@@ -1,8 +1,9 @@
+import floors from '../life/empty-cue/floors.json';
 import reviewPost from '../life/cat-review/reader-en.json';
 import sixthPosts from '../life/sixth/reader-en.json';
 import marchForum from '../life/march/forum-en.json';
 import deliveryPosts from './en-delivery-posts.json';
-import {getLocale, t, tr} from './index';
+import {getLocale, t} from './index';
 
 // Two real ambiguities in the reader. Match both the entry and the complete
 // source; a revised sentence must fall back, never inherit a stale override.
@@ -13,12 +14,15 @@ const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
   shared_memories: {'不会。': 'No.'},
   coffee_refusal: {'踩。': 'Step.'},
 };
-export function readingText(entryId: string, source: string): string {
+export function readingText(entryId: string, source: string, floor?:number, row?:number): string {
+  if(entryId==='temp_handoff'&&getLocale()==='en'&&floor!==undefined){
+    const post=floors[floor];
+    const pair=row===undefined?post?.author:post?.body[row];
+    if(pair?.zh===source)return pair.en;
+  }
   const entry = Object.hasOwn(overrides,entryId) ? overrides[entryId] : undefined;
   return getLocale()==='en' && entry && Object.hasOwn(entry,source) ? entry[source] : t(source);
 }
-export function readingHtml(entryId: string, source: string): string {
-  const entry = Object.hasOwn(overrides,entryId) ? overrides[entryId] : undefined;
-  if (getLocale()!=='en' || !entry || !Object.hasOwn(entry,source)) return tr(source);
-  return readingText(entryId,source).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+export function readingHtml(entryId: string, source: string, floor?:number, row?:number): string {
+  return readingText(entryId,source,floor,row).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 }

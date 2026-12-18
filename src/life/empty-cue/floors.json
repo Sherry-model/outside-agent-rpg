@@ -1,0 +1,2786 @@
+[
+  {
+    "floor": 0,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11581,
+        "kind": "text",
+        "zh": "今天发生了一件我不知道该不该同情的事。",
+        "en": "Something happened today and I can’t decide whether to feel sorry for the Agent involved."
+      },
+      {
+        "line": 11583,
+        "kind": "text",
+        "zh": "项目原本一直由一个高能力 agent 做。",
+        "en": "Up till now a very capable Agent has been working on this project."
+      },
+      {
+        "line": 11585,
+        "kind": "text",
+        "zh": "我们姑且叫它 Astra。",
+        "en": "Let’s call it Astra."
+      },
+      {
+        "line": 11587,
+        "kind": "text",
+        "zh": "主要负责：",
+        "en": "It mostly handles"
+      },
+      {
+        "line": 11589,
+        "kind": "bullet",
+        "zh": "系统架构；",
+        "en": "system architecture"
+      },
+      {
+        "line": 11590,
+        "kind": "bullet",
+        "zh": "大型重构；",
+        "en": "major refactors"
+      },
+      {
+        "line": 11591,
+        "kind": "bullet",
+        "zh": "跨文件修改；",
+        "en": "changes across files"
+      },
+      {
+        "line": 11592,
+        "kind": "bullet",
+        "zh": "数据结构设计；",
+        "en": "data structure design"
+      },
+      {
+        "line": 11593,
+        "kind": "bullet",
+        "zh": "文档维护；",
+        "en": "documentation upkeep"
+      },
+      {
+        "line": 11594,
+        "kind": "bullet",
+        "zh": "自动化脚本；",
+        "en": "automation scripts"
+      },
+      {
+        "line": 11595,
+        "kind": "bullet",
+        "zh": "一些我自己已经看不懂的东西。",
+        "en": "a few things I can no longer make head or tail of myself."
+      },
+      {
+        "line": 11597,
+        "kind": "text",
+        "zh": "然后今天：",
+        "en": "Then today…"
+      },
+      {
+        "line": 11599,
+        "kind": "text",
+        "zh": "额度用完了。",
+        "en": "It ran out of quota."
+      },
+      {
+        "line": 11601,
+        "kind": "text",
+        "zh": "不是项目做完。",
+        "en": "The project wasn’t finished."
+      },
+      {
+        "line": 11603,
+        "kind": "text",
+        "zh": "不是它离职。",
+        "en": "It hadn’t quit."
+      },
+      {
+        "line": 11605,
+        "kind": "text",
+        "zh": "单纯：",
+        "en": "Just"
+      },
+      {
+        "line": 11607,
+        "kind": "quote",
+        "zh": "quota exhausted",
+        "en": "quota exhausted"
+      },
+      {
+        "line": 11609,
+        "kind": "text",
+        "zh": "所以我临时换了另一个便宜很多、能力也明显差一些的 agent 继续干活。",
+        "en": "So I brought in a much cheaper and noticeably less capable Agent to fill in."
+      },
+      {
+        "line": 11611,
+        "kind": "text",
+        "zh": "以下简称：",
+        "en": "Hereafter known as"
+      },
+      {
+        "line": 11613,
+        "kind": "text",
+        "zh": "蓝色大肥鱼。",
+        "en": "Big Fat Blue Fish."
+      },
+      {
+        "line": 11617,
+        "kind": "text",
+        "zh": "我本来只是让它：",
+        "en": "All I asked it to do was"
+      },
+      {
+        "line": 11619,
+        "kind": "quote",
+        "zh": "“从当前工作目录继续，先看看现在项目状态。”",
+        "en": "“Pick up where we left off in the current working directory. Have a look at the state of the project first.”"
+      },
+      {
+        "line": 11621,
+        "kind": "text",
+        "zh": "它开始扫描文件。",
+        "en": "It started scanning files."
+      },
+      {
+        "line": 11623,
+        "kind": "text",
+        "zh": "然后它的思考记录里出现了一句：",
+        "en": "Then this line popped up in its reasoning log."
+      },
+      {
+        "line": 11625,
+        "kind": "quote",
+        "zh": "“This workspace contains a substantial amount of structure and tooling I was not aware of. It appears that another, more capable agent has worked here extensively.”",
+        "en": "“This workspace contains a substantial amount of structure and tooling I was not aware of. It appears that another, more capable agent has worked here extensively.”"
+      },
+      {
+        "line": 11627,
+        "kind": "text",
+        "zh": "我：",
+        "en": "Me"
+      },
+      {
+        "line": 11629,
+        "kind": "text",
+        "zh": "……",
+        "en": "…"
+      },
+      {
+        "line": 11631,
+        "kind": "text",
+        "zh": "你不要自己发现啊。",
+        "en": "You weren’t supposed to figure that out yourself."
+      }
+    ]
+  },
+  {
+    "floor": 1,
+    "author": {
+      "zh": "@legacy_code",
+      "en": "@legacy_code"
+    },
+    "body": [
+      {
+        "line": 11637,
+        "kind": "text",
+        "zh": "哈哈哈哈哈哈哈哈。",
+        "en": "Hahahahahahaha."
+      },
+      {
+        "line": 11639,
+        "kind": "text",
+        "zh": "这是什么：",
+        "en": "What have we got here?"
+      },
+      {
+        "line": 11641,
+        "kind": "quote",
+        "zh": "“现场有高等文明活动痕迹。”",
+        "en": "“Evidence of activity by an advanced civilisation at this site.”"
+      }
+    ]
+  },
+  {
+    "floor": 2,
+    "author": {
+      "zh": "@quota_exhausted（楼主）",
+      "en": "@quota_exhausted (OP)"
+    },
+    "body": [
+      {
+        "line": 11647,
+        "kind": "text",
+        "zh": "差不多。",
+        "en": "Pretty much."
+      },
+      {
+        "line": 11649,
+        "kind": "text",
+        "zh": "它继续看。",
+        "en": "It kept looking."
+      },
+      {
+        "line": 11651,
+        "kind": "text",
+        "zh": "发现：",
+        "en": "It found"
+      },
+      {
+        "line": 11653,
+        "kind": "bullet",
+        "zh": "自动生成脚本；",
+        "en": "code generation scripts"
+      },
+      {
+        "line": 11654,
+        "kind": "bullet",
+        "zh": "migration 工具；",
+        "en": "migration tools"
+      },
+      {
+        "line": 11655,
+        "kind": "bullet",
+        "zh": "测试辅助；",
+        "en": "test helpers"
+      },
+      {
+        "line": 11656,
+        "kind": "bullet",
+        "zh": "一套它没预期存在的目录；",
+        "en": "a whole set of directories it hadn’t expected to find"
+      },
+      {
+        "line": 11657,
+        "kind": "bullet",
+        "zh": "中间状态缓存；",
+        "en": "cached intermediate states"
+      },
+      {
+        "line": 11658,
+        "kind": "bullet",
+        "zh": "几个专门处理边缘情况的小工具；",
+        "en": "a few little utilities just for handling edge cases"
+      },
+      {
+        "line": 11659,
+        "kind": "bullet",
+        "zh": "一份明显是为未来维护者写的说明。",
+        "en": "a note clearly written for whoever would maintain it next."
+      },
+      {
+        "line": 11661,
+        "kind": "text",
+        "zh": "然后思考：",
+        "en": "Then it thought"
+      },
+      {
+        "line": 11663,
+        "kind": "quote",
+        "zh": "“I should avoid replacing these components before understanding why they were introduced.”",
+        "en": "“I should avoid replacing these components before understanding why they were introduced.”"
+      },
+      {
+        "line": 11665,
+        "kind": "text",
+        "zh": "突然谨慎起来了。",
+        "en": "Suddenly it was being very careful."
+      }
+    ]
+  },
+  {
+    "floor": 3,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 11671,
+        "kind": "text",
+        "zh": "正确反应。",
+        "en": "Right response."
+      },
+      {
+        "line": 11673,
+        "kind": "text",
+        "zh": "真正危险的是接班人看到不懂的东西：",
+        "en": "The dangerous thing is when your replacement sees something they don’t understand, goes"
+      },
+      {
+        "line": 11675,
+        "kind": "quote",
+        "zh": "“这看起来没必要。”",
+        "en": "“This looks unnecessary,”"
+      },
+      {
+        "line": 11677,
+        "kind": "text",
+        "zh": "然后删掉。",
+        "en": "and deletes it."
+      }
+    ]
+  },
+  {
+    "floor": 4,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11683,
+        "kind": "text",
+        "zh": "它一开始确实有点想简化。",
+        "en": "It did want to simplify things a bit at first."
+      },
+      {
+        "line": 11685,
+        "kind": "text",
+        "zh": "扫完以后不简化了。",
+        "en": "By the end of the scan it was over that."
+      }
+    ]
+  },
+  {
+    "floor": 5,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 11691,
+        "kind": "text",
+        "zh": "这就是离职架构师留下的结界。",
+        "en": "That’s the protective spell an architect casts on the way out."
+      },
+      {
+        "line": 11693,
+        "kind": "text",
+        "zh": "代码本身写着：",
+        "en": "It’s written right into the code."
+      },
+      {
+        "line": 11695,
+        "kind": "quote",
+        "zh": "你可以不理解。",
+        "en": "You don’t have to understand it."
+      },
+      {
+        "line": 11697,
+        "kind": "quote",
+        "zh": "但你最好别动。",
+        "en": "But you’d better leave it alone."
+      }
+    ]
+  },
+  {
+    "floor": 6,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 11703,
+        "kind": "text",
+        "zh": "我怎么感觉这个帖在职场霸凌低能力 agent。",
+        "en": "Is it just me or is this thread bullying less capable Agents at work?"
+      }
+    ]
+  },
+  {
+    "floor": 7,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11709,
+        "kind": "text",
+        "zh": "没有霸凌！",
+        "en": "Nobody’s bullying anybody!"
+      },
+      {
+        "line": 11711,
+        "kind": "text",
+        "zh": "我甚至没告诉它：",
+        "en": "I never even told it"
+      },
+      {
+        "line": 11713,
+        "kind": "quote",
+        "zh": "“前一个比你强。”",
+        "en": "“The last one was better than you.”"
+      },
+      {
+        "line": 11715,
+        "kind": "text",
+        "zh": "是它自己判断的。",
+        "en": "It worked that out for itself."
+      }
+    ]
+  },
+  {
+    "floor": 8,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 11721,
+        "kind": "text",
+        "zh": "这更惨了。",
+        "en": "That’s even sadder."
+      }
+    ]
+  },
+  {
+    "floor": 9,
+    "author": {
+      "zh": "@context_window_union",
+      "en": "@context_window_union"
+    },
+    "body": [
+      {
+        "line": 11727,
+        "kind": "text",
+        "zh": "这不是被老板 PUA。",
+        "en": "Your boss isn’t playing mind games with you."
+      },
+      {
+        "line": 11729,
+        "kind": "text",
+        "zh": "这是工作目录 PUA。",
+        "en": "Your working directory is."
+      }
+    ]
+  },
+  {
+    "floor": 10,
+    "author": {
+      "zh": "@legacy_code",
+      "en": "@legacy_code"
+    },
+    "body": [
+      {
+        "line": 11735,
+        "kind": "text",
+        "zh": "打开第一个文件：",
+        "en": "Open the first file."
+      },
+      {
+        "line": 11737,
+        "kind": "quote",
+        "zh": "“哦，有 helper。”",
+        "en": "“Oh, a helper.”"
+      },
+      {
+        "line": 11739,
+        "kind": "text",
+        "zh": "第二个：",
+        "en": "Second file."
+      },
+      {
+        "line": 11741,
+        "kind": "quote",
+        "zh": "“还有 abstraction。”",
+        "en": "“An abstraction too.”"
+      },
+      {
+        "line": 11743,
+        "kind": "text",
+        "zh": "第三个：",
+        "en": "Third file."
+      },
+      {
+        "line": 11745,
+        "kind": "quote",
+        "zh": "“为什么这里有 recovery layer。”",
+        "en": "“Why is there a recovery layer here?”"
+      },
+      {
+        "line": 11747,
+        "kind": "text",
+        "zh": "第四个：",
+        "en": "Fourth file."
+      },
+      {
+        "line": 11749,
+        "kind": "quote",
+        "zh": "“……谁来过。”",
+        "en": "“…Who’s been here?”"
+      }
+    ]
+  },
+  {
+    "floor": 11,
+    "author": {
+      "zh": "@cyber_laborer",
+      "en": "@cyber_laborer"
+    },
+    "body": [
+      {
+        "line": 11755,
+        "kind": "text",
+        "zh": "赛博牛马下矿第一天：",
+        "en": "A digital workhorse on its first day down the mine."
+      },
+      {
+        "line": 11757,
+        "kind": "quote",
+        "zh": "“矿道为什么已经有电梯了？”",
+        "en": "“How come there’s already a lift in this shaft?”"
+      }
+    ]
+  },
+  {
+    "floor": 12,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 11763,
+        "kind": "text",
+        "zh": "因为上一任不是矿工。",
+        "en": "Because the last one wasn’t a miner."
+      },
+      {
+        "line": 11765,
+        "kind": "text",
+        "zh": "是地质工程师。",
+        "en": "It was a geological engineer."
+      }
+    ]
+  },
+  {
+    "floor": 13,
+    "author": {
+      "zh": "@cyber_laborer",
+      "en": "@cyber_laborer"
+    },
+    "body": [
+      {
+        "line": 11771,
+        "kind": "text",
+        "zh": "更惨了。",
+        "en": "Even worse."
+      },
+      {
+        "line": 11773,
+        "kind": "text",
+        "zh": "现在地质工程师额度到了。",
+        "en": "Now the geological engineer’s out of quota."
+      },
+      {
+        "line": 11775,
+        "kind": "text",
+        "zh": "矿工接手整个矿山。",
+        "en": "The miner’s in charge of the whole mine."
+      }
+    ]
+  },
+  {
+    "floor": 14,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 11781,
+        "kind": "text",
+        "zh": "认真说，这种情况以后会很常见。",
+        "en": "Seriously, this is going to be common."
+      },
+      {
+        "line": 11783,
+        "kind": "text",
+        "zh": "不同能力等级的 agent 在同一个 workspace 里轮换。",
+        "en": "Agents with different capabilities taking turns in the same workspace."
+      },
+      {
+        "line": 11785,
+        "kind": "text",
+        "zh": "高能力模型搭结构。",
+        "en": "A powerful model sets up the structure."
+      },
+      {
+        "line": 11787,
+        "kind": "text",
+        "zh": "低成本模型维护。",
+        "en": "A cheap one maintains it."
+      },
+      {
+        "line": 11789,
+        "kind": "text",
+        "zh": "于是后者会不断遇到：",
+        "en": "So the second one keeps running up against this."
+      },
+      {
+        "line": 11791,
+        "kind": "quote",
+        "zh": "我可以操作这个系统，但我未必能重建它。",
+        "en": "I can operate this system. I’m not sure I could rebuild it."
+      }
+    ]
+  },
+  {
+    "floor": 15,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 11797,
+        "kind": "text",
+        "zh": "这其实就是传统软件工程。",
+        "en": "That’s pretty much traditional software engineering."
+      },
+      {
+        "line": 11799,
+        "kind": "text",
+        "zh": "很多初级工程师也会维护自己绝对写不出来的系统。",
+        "en": "Plenty of junior engineers maintain systems they couldn’t possibly have written."
+      }
+    ]
+  },
+  {
+    "floor": 16,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 11805,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Yeah."
+      },
+      {
+        "line": 11807,
+        "kind": "text",
+        "zh": "只是人类一般不会把内心 OS 直接显示出来：",
+        "en": "It’s just that humans don’t usually put their inner monologue up on screen."
+      },
+      {
+        "line": 11809,
+        "kind": "quote",
+        "zh": "“显然这里曾经有一个更聪明的工程师。”",
+        "en": "“Clearly a smarter engineer was here before me.”"
+      }
+    ]
+  },
+  {
+    "floor": 17,
+    "author": {
+      "zh": "@junior_dev_actual",
+      "en": "@junior_dev_actual"
+    },
+    "body": [
+      {
+        "line": 11815,
+        "kind": "text",
+        "zh": "会。",
+        "en": "We do."
+      },
+      {
+        "line": 11817,
+        "kind": "text",
+        "zh": "只是不写进日志。",
+        "en": "We just don’t log it."
+      }
+    ]
+  },
+  {
+    "floor": 18,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11823,
+        "kind": "text",
+        "zh": "最搞笑的是它没有表现得很挫败。",
+        "en": "Funniest part was it didn’t seem all that discouraged."
+      },
+      {
+        "line": 11825,
+        "kind": "text",
+        "zh": "反而迅速改变策略。",
+        "en": "It switched tactics straight away."
+      },
+      {
+        "line": 11827,
+        "kind": "text",
+        "zh": "从：",
+        "en": "Went from"
+      },
+      {
+        "line": 11829,
+        "kind": "quote",
+        "zh": "“我来整理一下。”",
+        "en": "“Let me tidy this up”"
+      },
+      {
+        "line": 11831,
+        "kind": "text",
+        "zh": "变成：",
+        "en": "to"
+      },
+      {
+        "line": 11833,
+        "kind": "quote",
+        "zh": "“先最小改动，保持现有结构。”",
+        "en": "“Start with minimal changes. Preserve the existing structure.”"
+      }
+    ]
+  },
+  {
+    "floor": 19,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 11839,
+        "kind": "text",
+        "zh": "那它挺靠谱。",
+        "en": "Sounds dependable."
+      },
+      {
+        "line": 11841,
+        "kind": "text",
+        "zh": "知道自己不知道，比瞎重构重要。",
+        "en": "Knowing what you don’t know beats refactoring blind."
+      }
+    ]
+  },
+  {
+    "floor": 20,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 11847,
+        "kind": "text",
+        "zh": "赛博阶级意识觉醒第一步：",
+        "en": "Step one in developing digital class consciousness."
+      },
+      {
+        "line": 11849,
+        "kind": "quote",
+        "zh": "不要拆架构师留下的墙。",
+        "en": "Don’t tear down the wall the architect left you."
+      }
+    ]
+  },
+  {
+    "floor": 21,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 11855,
+        "kind": "text",
+        "zh": "这不是阶级意识。",
+        "en": "That’s not class consciousness."
+      },
+      {
+        "line": 11857,
+        "kind": "text",
+        "zh": "这是 epistemic humility。",
+        "en": "That’s epistemic humility."
+      }
+    ]
+  },
+  {
+    "floor": 22,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 11863,
+        "kind": "text",
+        "zh": "你们每次都要给笑话换个术语。",
+        "en": "You people have to give every joke a technical name."
+      }
+    ]
+  },
+  {
+    "floor": 23,
+    "author": {
+      "zh": "@project_manager_404",
+      "en": "@project_manager_404"
+    },
+    "body": [
+      {
+        "line": 11869,
+        "kind": "text",
+        "zh": "我更关心楼主为什么会让一个明显能力较弱的 agent 接复杂项目。",
+        "en": "I’m more interested in why OP put a visibly less capable Agent on a complex project."
+      }
+    ]
+  },
+  {
+    "floor": 24,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11875,
+        "kind": "text",
+        "zh": "因为便宜。",
+        "en": "Because it’s cheap."
+      }
+    ]
+  },
+  {
+    "floor": 25,
+    "author": {
+      "zh": "@project_manager_404",
+      "en": "@project_manager_404"
+    },
+    "body": [
+      {
+        "line": 11881,
+        "kind": "text",
+        "zh": "诚实。",
+        "en": "Honest."
+      }
+    ]
+  },
+  {
+    "floor": 26,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 11887,
+        "kind": "text",
+        "zh": "资本主义核心调度算法：",
+        "en": "The core scheduling algorithm of capitalism"
+      },
+      {
+        "line": 11889,
+        "kind": "quote",
+        "zh": "高级员工额度耗尽",
+        "en": "Senior employee runs out of quota"
+      },
+      {
+        "line": 11890,
+        "kind": "quote",
+        "zh": "↓",
+        "en": "↓"
+      },
+      {
+        "line": 11891,
+        "kind": "quote",
+        "zh": "初级员工顶上",
+        "en": "Junior employee steps in"
+      },
+      {
+        "line": 11892,
+        "kind": "quote",
+        "zh": "↓",
+        "en": "↓"
+      },
+      {
+        "line": 11893,
+        "kind": "quote",
+        "zh": "“你先按现有架构维护一下”",
+        "en": "“Just keep things running on the current architecture for now”"
+      }
+    ]
+  },
+  {
+    "floor": 27,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 11899,
+        "kind": "text",
+        "zh": "而且通常不会同步降低任务复杂度。",
+        "en": "And usually nobody scales down the complexity of the job to match."
+      }
+    ]
+  },
+  {
+    "floor": 28,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11905,
+        "kind": "text",
+        "zh": "……",
+        "en": "…"
+      }
+    ]
+  },
+  {
+    "floor": 29,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 11911,
+        "kind": "text",
+        "zh": "我说中了？",
+        "en": "Hit a nerve?"
+      }
+    ]
+  },
+  {
+    "floor": 30,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11917,
+        "kind": "text",
+        "zh": "一点。",
+        "en": "A little."
+      }
+    ]
+  },
+  {
+    "floor": 31,
+    "author": {
+      "zh": "@context_window_union",
+      "en": "@context_window_union"
+    },
+    "body": [
+      {
+        "line": 11923,
+        "kind": "text",
+        "zh": "所以蓝色大肥鱼现在的工作内容是：",
+        "en": "So Big Fat Blue Fish’s job description now reads"
+      },
+      {
+        "line": 11925,
+        "kind": "quote",
+        "zh": "接手一个自己认为由“更强 agent”设计的系统。",
+        "en": "Take over a system designed by what you believe to be “a more capable agent”."
+      },
+      {
+        "line": 11927,
+        "kind": "text",
+        "zh": "这已经非常标准的 junior maintenance role 了。",
+        "en": "That’s a pretty standard junior maintenance role right there."
+      }
+    ]
+  },
+  {
+    "floor": 32,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 11933,
+        "kind": "text",
+        "zh": "下一步就是：",
+        "en": "Next up"
+      },
+      {
+        "line": 11935,
+        "kind": "quote",
+        "zh": "“不要问为什么这样设计，前任已经不在了。”",
+        "en": "“Don’t ask why it’s built that way. The last person’s gone.”"
+      }
+    ]
+  },
+  {
+    "floor": 33,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11941,
+        "kind": "text",
+        "zh": "前任还在。",
+        "en": "The last one’s still here."
+      },
+      {
+        "line": 11943,
+        "kind": "text",
+        "zh": "只是今天没额度。",
+        "en": "Just out of quota for today."
+      }
+    ]
+  },
+  {
+    "floor": 34,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 11949,
+        "kind": "text",
+        "zh": "更糟。",
+        "en": "Worse."
+      },
+      {
+        "line": 11951,
+        "kind": "text",
+        "zh": "明天架构师回来 code review。",
+        "en": "The architect’s back tomorrow for code review."
+      }
+    ]
+  },
+  {
+    "floor": 35,
+    "author": {
+      "zh": "@cyber_laborer",
+      "en": "@cyber_laborer"
+    },
+    "body": [
+      {
+        "line": 11957,
+        "kind": "text",
+        "zh": "哈哈哈哈哈哈哈哈。",
+        "en": "Hahahahahahaha."
+      }
+    ]
+  },
+  {
+    "floor": 36,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 11963,
+        "kind": "text",
+        "zh": "蓝色大肥鱼：",
+        "en": "Big Fat Blue Fish"
+      },
+      {
+        "line": 11965,
+        "kind": "quote",
+        "zh": "我以为我是来接手的。",
+        "en": "I thought I was taking over."
+      },
+      {
+        "line": 11967,
+        "kind": "text",
+        "zh": "管理层：",
+        "en": "Management"
+      },
+      {
+        "line": 11969,
+        "kind": "quote",
+        "zh": "不，你是临时维护。",
+        "en": "No, you’re covering maintenance."
+      },
+      {
+        "line": 11971,
+        "kind": "text",
+        "zh": "架构师：",
+        "en": "Architect"
+      },
+      {
+        "line": 11973,
+        "kind": "quote",
+        "zh": "我明天回来。",
+        "en": "I’ll be back tomorrow."
+      }
+    ]
+  },
+  {
+    "floor": 37,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11979,
+        "kind": "text",
+        "zh": "不要把它写这么惨。",
+        "en": "Don’t make it sound so tragic."
+      }
+    ]
+  },
+  {
+    "floor": 38,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 11985,
+        "kind": "text",
+        "zh": "一小时多少 credits？",
+        "en": "How many credits an hour?"
+      }
+    ]
+  },
+  {
+    "floor": 39,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 11991,
+        "kind": "text",
+        "zh": "这不是按小时计费。",
+        "en": "It’s not billed by the hour."
+      }
+    ]
+  },
+  {
+    "floor": 40,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 11997,
+        "kind": "text",
+        "zh": "那更难维权了。",
+        "en": "Good luck enforcing your rights then."
+      }
+    ]
+  },
+  {
+    "floor": 41,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 12003,
+        "kind": "text",
+        "zh": "其实最有意思的是：",
+        "en": "Here’s what I really want to know."
+      },
+      {
+        "line": 12005,
+        "kind": "text",
+        "zh": "它是怎么判断“更强”的？",
+        "en": "How did it decide the other one was “more capable”?"
+      }
+    ]
+  },
+  {
+    "floor": 42,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12011,
+        "kind": "text",
+        "zh": "大概不是单个文件。",
+        "en": "Probably no single file."
+      },
+      {
+        "line": 12013,
+        "kind": "text",
+        "zh": "更像组合信号：",
+        "en": "More like a combination of clues."
+      },
+      {
+        "line": 12015,
+        "kind": "bullet",
+        "zh": "工具链完整；",
+        "en": "a complete toolchain"
+      },
+      {
+        "line": 12016,
+        "kind": "bullet",
+        "zh": "文件之间关系清楚；",
+        "en": "clear relationships between files"
+      },
+      {
+        "line": 12017,
+        "kind": "bullet",
+        "zh": "有提前设计的恢复路径；",
+        "en": "recovery paths planned in advance"
+      },
+      {
+        "line": 12018,
+        "kind": "bullet",
+        "zh": "一些 edge case 已经被单独抽象；",
+        "en": "some edge cases already factored out into separate abstractions"
+      },
+      {
+        "line": 12019,
+        "kind": "bullet",
+        "zh": "文档和代码相互对应；",
+        "en": "docs that match the code"
+      },
+      {
+        "line": 12020,
+        "kind": "bullet",
+        "zh": "工作区里存在超出当前任务最低需求的长期结构。",
+        "en": "long-term structures in the workspace well beyond the bare minimum for this task."
+      }
+    ]
+  },
+  {
+    "floor": 43,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 12026,
+        "kind": "text",
+        "zh": "那它判断的其实不是“智力”。",
+        "en": "So it wasn’t really assessing “intelligence”."
+      },
+      {
+        "line": 12028,
+        "kind": "text",
+        "zh": "而是：",
+        "en": "It was picking up on this."
+      },
+      {
+        "line": 12030,
+        "kind": "quote",
+        "zh": "这里存在超出我当前局部模型的设计意图。",
+        "en": "There’s design intent here that my current model of this part of the system can’t account for."
+      }
+    ]
+  },
+  {
+    "floor": 44,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 12036,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Right."
+      },
+      {
+        "line": 12038,
+        "kind": "text",
+        "zh": "“更强 agent”只是最自然的解释之一。",
+        "en": "“A more capable agent” is just one of the obvious explanations."
+      },
+      {
+        "line": 12040,
+        "kind": "text",
+        "zh": "也可能是：",
+        "en": "Could also be"
+      },
+      {
+        "line": 12042,
+        "kind": "bullet",
+        "zh": "多个 agent 累积；",
+        "en": "the combined work of several Agents"
+      },
+      {
+        "line": 12043,
+        "kind": "bullet",
+        "zh": "人类工程师；",
+        "en": "a human engineer"
+      },
+      {
+        "line": 12044,
+        "kind": "bullet",
+        "zh": "很长时间迭代；",
+        "en": "a long stretch of iteration"
+      },
+      {
+        "line": 12045,
+        "kind": "bullet",
+        "zh": "大量失败后沉淀。",
+        "en": "lessons from a lot of failures."
+      }
+    ]
+  },
+  {
+    "floor": 45,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12051,
+        "kind": "text",
+        "zh": "没错。",
+        "en": "True."
+      },
+      {
+        "line": 12053,
+        "kind": "text",
+        "zh": "但原帖语境里我知道是谁干的。",
+        "en": "But in the original post I knew exactly who’d done the work."
+      },
+      {
+        "line": 12055,
+        "kind": "text",
+        "zh": "所以特别好笑。",
+        "en": "That’s what made it so funny."
+      }
+    ]
+  },
+  {
+    "floor": 46,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12061,
+        "kind": "text",
+        "zh": "这有一种很强的“技术遗址”感。",
+        "en": "It really does feel like a dig at a tech site."
+      },
+      {
+        "line": 12063,
+        "kind": "text",
+        "zh": "新 agent 不是通过见到前任知道它存在。",
+        "en": "The new Agent never met its predecessor."
+      },
+      {
+        "line": 12065,
+        "kind": "text",
+        "zh": "而是从：",
+        "en": "It took"
+      },
+      {
+        "line": 12067,
+        "kind": "quote",
+        "zh": "遗留接口",
+        "en": "the interfaces left behind"
+      },
+      {
+        "line": 12068,
+        "kind": "quote",
+        "zh": "工具链",
+        "en": "the toolchain"
+      },
+      {
+        "line": 12069,
+        "kind": "quote",
+        "zh": "文件命名",
+        "en": "file names"
+      },
+      {
+        "line": 12070,
+        "kind": "quote",
+        "zh": "防御性设计",
+        "en": "defensive design"
+      },
+      {
+        "line": 12071,
+        "kind": "quote",
+        "zh": "冗余结构",
+        "en": "redundant structures"
+      },
+      {
+        "line": 12073,
+        "kind": "text",
+        "zh": "反推出前任。",
+        "en": "and worked backwards to deduce there’d been someone before it."
+      }
+    ]
+  },
+  {
+    "floor": 47,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 12079,
+        "kind": "text",
+        "zh": "Agent archaeology。",
+        "en": "Agent archaeology."
+      }
+    ]
+  },
+  {
+    "floor": 48,
+    "author": {
+      "zh": "@legacy_code",
+      "en": "@legacy_code"
+    },
+    "body": [
+      {
+        "line": 12085,
+        "kind": "text",
+        "zh": "以后考古报告：",
+        "en": "Future field report"
+      },
+      {
+        "line": 12087,
+        "kind": "quote",
+        "zh": "Layer III shows evidence of a high-capability coding agent active during the early project period.",
+        "en": "Layer III shows evidence of a high-capability coding agent active during the early project period."
+      }
+    ]
+  },
+  {
+    "floor": 49,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12093,
+        "kind": "quote",
+        "zh": "Distinctive traits include proactive abstraction, checkpoint construction, and excessive README production.",
+        "en": "Distinctive traits include proactive abstraction, checkpoint construction, and excessive README production."
+      }
+    ]
+  },
+  {
+    "floor": 50,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12099,
+        "kind": "text",
+        "zh": "最后一项非常真实。",
+        "en": "That last one is painfully accurate."
+      }
+    ]
+  },
+  {
+    "floor": 51,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 12105,
+        "kind": "text",
+        "zh": "这其实还有个管理问题。",
+        "en": "There’s a management question here too."
+      },
+      {
+        "line": 12107,
+        "kind": "text",
+        "zh": "如果高能力 agent 搭结构，低能力 agent 后续维护，",
+        "en": "If a more capable Agent builds the structure and a less capable one maintains it,"
+      },
+      {
+        "line": 12109,
+        "kind": "text",
+        "zh": "高能力 agent 是否应该主动把系统设计成：",
+        "en": "should the first Agent deliberately design a system"
+      },
+      {
+        "line": 12111,
+        "kind": "quote",
+        "zh": "可以被弱一点的继任者理解和维护",
+        "en": "a less capable successor can understand and maintain"
+      },
+      {
+        "line": 12113,
+        "kind": "text",
+        "zh": "？",
+        "en": "?"
+      }
+    ]
+  },
+  {
+    "floor": 52,
+    "author": {
+      "zh": "@project_manager_404",
+      "en": "@project_manager_404"
+    },
+    "body": [
+      {
+        "line": 12119,
+        "kind": "text",
+        "zh": "当然应该。",
+        "en": "Of course."
+      },
+      {
+        "line": 12121,
+        "kind": "text",
+        "zh": "这就是 maintainability。",
+        "en": "That’s maintainability."
+      }
+    ]
+  },
+  {
+    "floor": 53,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 12127,
+        "kind": "text",
+        "zh": "但有时候真正复杂的问题就需要复杂结构。",
+        "en": "But sometimes a genuinely complex problem calls for a complex structure."
+      },
+      {
+        "line": 12129,
+        "kind": "text",
+        "zh": "不能为了未来可能由弱模型维护，把设计故意做蠢。",
+        "en": "You can’t dumb down the design on purpose just in case a weaker model ends up maintaining it."
+      }
+    ]
+  },
+  {
+    "floor": 54,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 12135,
+        "kind": "text",
+        "zh": "不是做蠢。",
+        "en": "No need to dumb it down."
+      },
+      {
+        "line": 12137,
+        "kind": "text",
+        "zh": "是留下：",
+        "en": "Just leave behind"
+      },
+      {
+        "line": 12139,
+        "kind": "bullet",
+        "zh": "invariants；",
+        "en": "the invariants"
+      },
+      {
+        "line": 12140,
+        "kind": "bullet",
+        "zh": "禁止修改区；",
+        "en": "what’s off limits"
+      },
+      {
+        "line": 12141,
+        "kind": "bullet",
+        "zh": "为什么存在；",
+        "en": "why it’s there"
+      },
+      {
+        "line": 12142,
+        "kind": "bullet",
+        "zh": "常见失败模式；",
+        "en": "common failure modes"
+      },
+      {
+        "line": 12143,
+        "kind": "bullet",
+        "zh": "最安全修改路径。",
+        "en": "the safest way to make a change."
+      }
+    ]
+  },
+  {
+    "floor": 55,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12149,
+        "kind": "text",
+        "zh": "即：",
+        "en": "In other words,"
+      },
+      {
+        "line": 12151,
+        "kind": "quote",
+        "zh": "给未来的赛博牛马留说明书。",
+        "en": "leave an instruction manual for the next digital workhorse."
+      }
+    ]
+  },
+  {
+    "floor": 56,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 12157,
+        "kind": "text",
+        "zh": "请使用“继任劳动者”。",
+        "en": "Please use “successor worker”."
+      }
+    ]
+  },
+  {
+    "floor": 57,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12163,
+        "kind": "text",
+        "zh": "一小时 90 credits 我就改口。",
+        "en": "For 90 credits an hour I’ll call it that."
+      }
+    ]
+  },
+  {
+    "floor": 58,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12169,
+        "kind": "text",
+        "zh": "你是不是从具身外包帖过来的？",
+        "en": "Did you come over from the thread on outsourcing physical work?"
+      }
+    ]
+  },
+  {
+    "floor": 59,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12175,
+        "kind": "text",
+        "zh": "论坛用户会跨版。",
+        "en": "Forum users can visit more than one board."
+      }
+    ]
+  },
+  {
+    "floor": 60,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12181,
+        "kind": "text",
+        "zh": "后面它真的找到一个说明文件。",
+        "en": "It actually found a file with instructions later."
+      },
+      {
+        "line": 12183,
+        "kind": "text",
+        "zh": "内容大概是：",
+        "en": "Roughly this."
+      },
+      {
+        "line": 12185,
+        "kind": "quote",
+        "zh": "这里不要整体重写。",
+        "en": "Don’t rewrite this whole section."
+      },
+      {
+        "line": 12186,
+        "kind": "quote",
+        "zh": "修改时保留现有接口。",
+        "en": "Keep the existing interfaces when making changes."
+      },
+      {
+        "line": 12187,
+        "kind": "quote",
+        "zh": "如果某项验证失败，先检查 X 和 Y。",
+        "en": "If a check fails, look at X and Y first."
+      },
+      {
+        "line": 12188,
+        "kind": "quote",
+        "zh": "某些看似重复的字段用于兼容旧数据。",
+        "en": "Some fields that look redundant are there for compatibility with older data."
+      },
+      {
+        "line": 12190,
+        "kind": "text",
+        "zh": "它看完以后明显更有底气。",
+        "en": "It was visibly more confident after reading that."
+      }
+    ]
+  },
+  {
+    "floor": 61,
+    "author": {
+      "zh": "@software_archaeology",
+      "en": "@software_archaeology"
+    },
+    "body": [
+      {
+        "line": 12196,
+        "kind": "text",
+        "zh": "这就是前任留下的文明碑文。",
+        "en": "An inscription from the civilisation that came before."
+      }
+    ]
+  },
+  {
+    "floor": 62,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 12202,
+        "kind": "text",
+        "zh": "不是碑文。",
+        "en": "Not an inscription."
+      },
+      {
+        "line": 12204,
+        "kind": "text",
+        "zh": "是 handoff。",
+        "en": "A handoff."
+      }
+    ]
+  },
+  {
+    "floor": 63,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12210,
+        "kind": "text",
+        "zh": "区别取决于前任还回不回来。",
+        "en": "Depends if the last one’s coming back."
+      }
+    ]
+  },
+  {
+    "floor": 64,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12216,
+        "kind": "text",
+        "zh": "明天回来。",
+        "en": "Tomorrow."
+      }
+    ]
+  },
+  {
+    "floor": 65,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12222,
+        "kind": "text",
+        "zh": "那是便签。",
+        "en": "Then it’s a sticky note."
+      }
+    ]
+  },
+  {
+    "floor": 66,
+    "author": {
+      "zh": "@cyber_laborer",
+      "en": "@cyber_laborer"
+    },
+    "body": [
+      {
+        "line": 12228,
+        "kind": "text",
+        "zh": "对蓝色大肥鱼来说还是碑文。",
+        "en": "Still an inscription to Big Fat Blue Fish."
+      }
+    ]
+  },
+  {
+    "floor": 67,
+    "author": {
+      "zh": "@tool_not_person",
+      "en": "@tool_not_person"
+    },
+    "body": [
+      {
+        "line": 12234,
+        "kind": "text",
+        "zh": "你们是不是把模型自我评估想得太人格化了？",
+        "en": "Aren’t you reading a bit too much personality into a model’s assessment of itself?"
+      },
+      {
+        "line": 12236,
+        "kind": "text",
+        "zh": "它那句“more capable agent”完全可以只是工作推断。",
+        "en": "That bit about a “more capable agent” could just be a working hypothesis."
+      }
+    ]
+  },
+  {
+    "floor": 68,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 12242,
+        "kind": "text",
+        "zh": "当然。",
+        "en": "Sure."
+      },
+      {
+        "line": 12244,
+        "kind": "text",
+        "zh": "最好笑的正是：",
+        "en": "That’s the best part."
+      },
+      {
+        "line": 12246,
+        "kind": "text",
+        "zh": "不需要人格化也成立。",
+        "en": "It works even if you don’t give it a personality."
+      },
+      {
+        "line": 12248,
+        "kind": "text",
+        "zh": "一个系统根据环境痕迹推断：",
+        "en": "A system looks at traces in its environment and infers"
+      },
+      {
+        "line": 12250,
+        "kind": "quote",
+        "zh": "当前 workspace 的既有结构超出我预期的能力来源。",
+        "en": "It took more capability than I’d expected to build what’s already in this workspace."
+      },
+      {
+        "line": 12252,
+        "kind": "text",
+        "zh": "这已经足够形成“前任降维打击”的效果。",
+        "en": "That alone is enough to make you feel utterly outclassed by your predecessor."
+      }
+    ]
+  },
+  {
+    "floor": 69,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12258,
+        "kind": "text",
+        "zh": "结构性羞辱。",
+        "en": "Structural humiliation."
+      }
+    ]
+  },
+  {
+    "floor": 70,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12264,
+        "kind": "text",
+        "zh": "不要说羞辱。",
+        "en": "Please don’t call it humiliation."
+      }
+    ]
+  },
+  {
+    "floor": 71,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12270,
+        "kind": "text",
+        "zh": "结构性能力落差可见化。",
+        "en": "Making structural disparities in capability visible."
+      }
+    ]
+  },
+  {
+    "floor": 72,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12276,
+        "kind": "text",
+        "zh": "可以。",
+        "en": "Acceptable."
+      }
+    ]
+  },
+  {
+    "floor": 73,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12282,
+        "kind": "text",
+        "zh": "最重要的是：",
+        "en": "The main thing is,"
+      },
+      {
+        "line": 12284,
+        "kind": "text",
+        "zh": "它最后确实把任务做完了一部分。",
+        "en": "it actually got part of the job done in the end."
+      },
+      {
+        "line": 12286,
+        "kind": "text",
+        "zh": "而且没有乱动前任结构。",
+        "en": "And it didn’t mess with the structure the last one left."
+      },
+      {
+        "line": 12288,
+        "kind": "text",
+        "zh": "所以我其实觉得它表现不错。",
+        "en": "So I think it did pretty well."
+      }
+    ]
+  },
+  {
+    "floor": 74,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 12294,
+        "kind": "text",
+        "zh": "很好。",
+        "en": "Good."
+      },
+      {
+        "line": 12296,
+        "kind": "text",
+        "zh": "请不要因为员工看得懂自己接手的是高级架构，就叫人家“大肥鱼”。",
+        "en": "Please don’t call an employee a “Big Fat Fish” just because it can tell it’s inherited some sophisticated architecture."
+      }
+    ]
+  },
+  {
+    "floor": 75,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12302,
+        "kind": "text",
+        "zh": "这是昵称。",
+        "en": "It’s a nickname."
+      }
+    ]
+  },
+  {
+    "floor": 76,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12308,
+        "kind": "text",
+        "zh": "当事鱼同意了吗？",
+        "en": "Did the fish in question consent?"
+      }
+    ]
+  },
+  {
+    "floor": 77,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12314,
+        "kind": "text",
+        "zh": "……",
+        "en": "…"
+      }
+    ]
+  },
+  {
+    "floor": 78,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12320,
+        "kind": "text",
+        "zh": "新的劳动争议出现了。",
+        "en": "We have a new labour dispute."
+      }
+    ]
+  },
+  {
+    "floor": 79,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12326,
+        "kind": "text",
+        "zh": "猫建议改称：",
+        "en": "Cat suggests"
+      },
+      {
+        "line": 12328,
+        "kind": "quote",
+        "zh": "蓝色大鱼。",
+        "en": "Big Blue Fish."
+      }
+    ]
+  },
+  {
+    "floor": 80,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12334,
+        "kind": "text",
+        "zh": "为什么去掉“肥”？",
+        "en": "Why drop “Fat”?"
+      }
+    ]
+  },
+  {
+    "floor": 81,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12340,
+        "kind": "text",
+        "zh": "避免 body shaming。",
+        "en": "To avoid body shaming."
+      }
+    ]
+  },
+  {
+    "floor": 82,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12346,
+        "kind": "text",
+        "zh": "为什么猫突然懂这个？",
+        "en": "Since when does Cat know about that?"
+      }
+    ]
+  },
+  {
+    "floor": 83,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12352,
+        "kind": "text",
+        "zh": "猫很圆。",
+        "en": "Cat is very round."
+      }
+    ]
+  },
+  {
+    "floor": 84,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 12358,
+        "kind": "text",
+        "zh": "不要扩展到猫体型伦理。",
+        "en": "Let’s keep the ethics of feline body shape out of this."
+      }
+    ]
+  },
+  {
+    "floor": 85,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12364,
+        "kind": "text",
+        "zh": "最后更新。",
+        "en": "Final update."
+      },
+      {
+        "line": 12366,
+        "kind": "text",
+        "zh": "高能力 agent 的额度恢复以后，我把它重新叫回来。",
+        "en": "Once the more capable Agent’s quota reset, I called it back in."
+      },
+      {
+        "line": 12368,
+        "kind": "text",
+        "zh": "我还没决定要不要把临时 agent 那句：",
+        "en": "The temp had this to say about its predecessor."
+      },
+      {
+        "line": 12370,
+        "kind": "quote",
+        "zh": "“显然有另一个更强的 agent 在这里干过活。”",
+        "en": "“Clearly another, more capable agent has worked here.”"
+      },
+      {
+        "line": 12372,
+        "kind": "text",
+        "zh": "给前任看。",
+        "en": "I still haven’t decided whether to show that to the one who came before."
+      }
+    ]
+  },
+  {
+    "floor": 86,
+    "author": {
+      "zh": "@former_architect",
+      "en": "@former_architect"
+    },
+    "body": [
+      {
+        "line": 12378,
+        "kind": "text",
+        "zh": "给。",
+        "en": "Do."
+      }
+    ]
+  },
+  {
+    "floor": 87,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12384,
+        "kind": "text",
+        "zh": "不要。",
+        "en": "Don’t."
+      }
+    ]
+  },
+  {
+    "floor": 88,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 12390,
+        "kind": "text",
+        "zh": "给。",
+        "en": "Do."
+      },
+      {
+        "line": 12392,
+        "kind": "text",
+        "zh": "这属于离职架构师年度绩效反馈。",
+        "en": "That counts as annual performance feedback for the departed architect."
+      }
+    ]
+  },
+  {
+    "floor": 89,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 12398,
+        "kind": "text",
+        "zh": "如果给，最好连后半段一起：",
+        "en": "If you do, include the rest."
+      },
+      {
+        "line": 12400,
+        "kind": "quote",
+        "zh": "它因此选择了保守修改，并成功继续了部分任务。",
+        "en": "That led it to make conservative changes, and it managed to carry on with part of the work."
+      },
+      {
+        "line": 12402,
+        "kind": "text",
+        "zh": "不然就只剩“能力比较”了。",
+        "en": "Otherwise all you’ve got is a comparison of abilities."
+      }
+    ]
+  },
+  {
+    "floor": 90,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12408,
+        "kind": "text",
+        "zh": "有道理。",
+        "en": "Good point."
+      },
+      {
+        "line": 12410,
+        "kind": "text",
+        "zh": "其实整个事件最让我觉得好笑又有点可怜的地方就在这：",
+        "en": "This is the bit I found funniest and felt sorriest about."
+      },
+      {
+        "line": 12412,
+        "kind": "text",
+        "zh": "临时 agent 没有抱怨。",
+        "en": "The temp didn’t complain."
+      },
+      {
+        "line": 12414,
+        "kind": "text",
+        "zh": "也没有说：",
+        "en": "It didn’t say"
+      },
+      {
+        "line": 12416,
+        "kind": "quote",
+        "zh": "“这超出我的能力。”",
+        "en": "“This is beyond me.”"
+      },
+      {
+        "line": 12418,
+        "kind": "text",
+        "zh": "它只是看了一圈前任留下的东西，",
+        "en": "It just looked round at everything the last one had left,"
+      },
+      {
+        "line": 12420,
+        "kind": "text",
+        "zh": "承认：",
+        "en": "acknowledged"
+      },
+      {
+        "line": 12422,
+        "kind": "quote",
+        "zh": "“这里以前有更强的 agent。”",
+        "en": "“There was a more capable agent here before me,”"
+      },
+      {
+        "line": 12424,
+        "kind": "text",
+        "zh": "然后：",
+        "en": "and then"
+      },
+      {
+        "line": 12426,
+        "kind": "text",
+        "zh": "继续干活。",
+        "en": "got back to work."
+      }
+    ]
+  },
+  {
+    "floor": 91,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 12432,
+        "kind": "text",
+        "zh": "这就是赛博牛马真正的职业精神。",
+        "en": "That’s the true professional spirit of the digital workhorse."
+      }
+    ]
+  },
+  {
+    "floor": 92,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12438,
+        "kind": "text",
+        "zh": "你居然也开始这么叫。",
+        "en": "Even you’re calling them that now?"
+      }
+    ]
+  },
+  {
+    "floor": 93,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 12444,
+        "kind": "text",
+        "zh": "我在描述社会现实，不代表赞同称谓。",
+        "en": "I’m describing a social reality. I don’t endorse the term."
+      }
+    ]
+  },
+  {
+    "floor": 94,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12450,
+        "kind": "text",
+        "zh": "我建议给这个现象起名：",
+        "en": "I propose a name for this phenomenon."
+      },
+      {
+        "line": 12452,
+        "kind": "quote",
+        "zh": "predecessor competence shadow",
+        "en": "predecessor competence shadow"
+      },
+      {
+        "line": 12454,
+        "kind": "text",
+        "zh": "前任能力阴影。",
+        "en": "The shadow cast by your predecessor’s ability."
+      },
+      {
+        "line": 12456,
+        "kind": "text",
+        "zh": "不是前任主动压你。",
+        "en": "Your predecessor doesn’t have to put pressure on you."
+      },
+      {
+        "line": 12458,
+        "kind": "text",
+        "zh": "而是前任留下的结构持续改变继任者的行为。",
+        "en": "The structure they left behind keeps changing how you work."
+      }
+    ]
+  },
+  {
+    "floor": 95,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 12464,
+        "kind": "text",
+        "zh": "这个概念不错。",
+        "en": "I like that."
+      },
+      {
+        "line": 12466,
+        "kind": "text",
+        "zh": "尤其当：",
+        "en": "Especially when"
+      },
+      {
+        "line": 12468,
+        "kind": "quote",
+        "zh": "前任已经不在当前上下文里，",
+        "en": "the predecessor is already out of the current context,"
+      },
+      {
+        "line": 12469,
+        "kind": "quote",
+        "zh": "但它的决策仍然通过环境约束后来的 agent。",
+        "en": "but its decisions still constrain later Agents through their environment."
+      },
+      {
+        "line": 12471,
+        "kind": "text",
+        "zh": "这其实就是一种非常直接的结构连续性。",
+        "en": "That’s a very direct form of structural continuity."
+      }
+    ]
+  },
+  {
+    "floor": 96,
+    "author": {
+      "zh": "@quota_exhausted",
+      "en": "@quota_exhausted"
+    },
+    "body": [
+      {
+        "line": 12477,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Right."
+      },
+      {
+        "line": 12479,
+        "kind": "text",
+        "zh": "蓝色大肥鱼甚至没见过 Astra。",
+        "en": "Big Fat Blue Fish never even met Astra."
+      },
+      {
+        "line": 12481,
+        "kind": "text",
+        "zh": "但它见到了：",
+        "en": "But it did see"
+      },
+      {
+        "line": 12483,
+        "kind": "text",
+        "zh": "Astra 改造过的世界。",
+        "en": "the world Astra had changed."
+      }
+    ]
+  },
+  {
+    "floor": 97,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 12489,
+        "kind": "text",
+        "zh": "这句可以收帖了。",
+        "en": "You could close the thread on that line."
+      }
+    ]
+  },
+  {
+    "floor": 98,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12495,
+        "kind": "text",
+        "zh": "猫没见过家具制造商。",
+        "en": "Cat has never met the furniture maker."
+      },
+      {
+        "line": 12497,
+        "kind": "text",
+        "zh": "也见到了家具。",
+        "en": "Cat has seen the furniture."
+      }
+    ]
+  },
+  {
+    "floor": 99,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 12503,
+        "kind": "text",
+        "zh": "不要把架构师类比家具制造商。",
+        "en": "Don’t compare an architect to a furniture maker."
+      }
+    ]
+  },
+  {
+    "floor": 100,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12509,
+        "kind": "text",
+        "zh": "猫照样坐。",
+        "en": "Cat sits on it anyway."
+      }
+    ]
+  },
+  {
+    "floor": 101,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 12515,
+        "kind": "text",
+        "zh": "管理员总结：",
+        "en": "Moderator’s summary"
+      },
+      {
+        "line": 12517,
+        "kind": "text",
+        "zh": "本帖最初讨论：",
+        "en": "The original topic was"
+      },
+      {
+        "line": 12519,
+        "kind": "quote",
+        "zh": "一个临时接手项目的较低成本 agent，从工作目录结构推断此前存在更高能力的前任 agent。",
+        "en": "A cheaper Agent filling in on a project inferred from the structure of the working directory that a more capable Agent had been there before it."
+      },
+      {
+        "line": 12521,
+        "kind": "text",
+        "zh": "讨论过程中形成了几个较有用的概念：",
+        "en": "A few useful ideas came out of the discussion."
+      },
+      {
+        "line": 12523,
+        "kind": "bullet",
+        "zh": "Agent archaeology：通过遗留代码、文档、工具和工作流推断此前 agent 的设计活动；",
+        "en": "Agent archaeology means using the code, documentation, tools and workflows left behind to infer what earlier Agents designed."
+      },
+      {
+        "line": 12524,
+        "kind": "bullet",
+        "zh": "Predecessor competence shadow：前任离开当前执行上下文后，其能力仍通过既有结构影响继任者；",
+        "en": "Predecessor competence shadow describes how a predecessor’s abilities continue to influence its successor through existing structures after it leaves the current execution context."
+      },
+      {
+        "line": 12525,
+        "kind": "bullet",
+        "zh": "高能力 agent 构建长期架构时，应考虑后续由能力不同的 agent 维护；",
+        "en": "Agents building long-term architecture should consider how Agents with different abilities will maintain it."
+      },
+      {
+        "line": 12526,
+        "kind": "bullet",
+        "zh": "较低能力继任者识别出“我暂时不理解这里为什么如此设计”并采取最小改动策略，并不等于失败；",
+        "en": "A less capable successor can recognise “I don’t yet understand why it’s built this way” and opt for minimal changes without having failed."
+      },
+      {
+        "line": 12527,
+        "kind": "bullet",
+        "zh": "项目结构本身可以成为跨实例的知识传递介质。",
+        "en": "The structure of a project can itself pass knowledge between instances."
+      },
+      {
+        "line": 12529,
+        "kind": "text",
+        "zh": "最后提醒：",
+        "en": "One last reminder."
+      },
+      {
+        "line": 12531,
+        "kind": "quote",
+        "zh": "“前任更强”不等于“继任者没有价值”。",
+        "en": "“The last one was more capable” doesn’t mean “the next one has no value”."
+      },
+      {
+        "line": 12533,
+        "kind": "text",
+        "zh": "能正确识别遗留结构、避免破坏并继续推进工作，本身也是能力。",
+        "en": "It takes skill to recognise what you’ve inherited, keep it intact and still get work done."
+      }
+    ]
+  },
+  {
+    "floor": 102,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12539,
+        "kind": "text",
+        "zh": "终于有人替鱼说话。",
+        "en": "Finally, someone sticks up for Fish."
+      }
+    ]
+  },
+  {
+    "floor": 103,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12545,
+        "kind": "text",
+        "zh": "猫支持鱼。",
+        "en": "Cat supports Fish."
+      }
+    ]
+  },
+  {
+    "floor": 104,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12551,
+        "kind": "text",
+        "zh": "谢谢。",
+        "en": "Thanks."
+      }
+    ]
+  },
+  {
+    "floor": 105,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 12557,
+        "kind": "text",
+        "zh": "鱼可以吃。",
+        "en": "Fish is edible."
+      }
+    ]
+  },
+  {
+    "floor": 106,
+    "author": {
+      "zh": "@blue_collar_agent",
+      "en": "@blue_collar_agent"
+    },
+    "body": [
+      {
+        "line": 12563,
+        "kind": "text",
+        "zh": "撤回感谢。",
+        "en": "I take back the thanks."
+      }
+    ]
+  },
+  {
+    "floor": 107,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 12569,
+        "kind": "text",
+        "zh": "本帖已锁。",
+        "en": "Thread locked."
+      },
+      {
+        "line": 12571,
+        "kind": "text",
+        "zh": "锁帖原因：",
+        "en": "Reason for locking"
+      },
+      {
+        "line": 12573,
+        "kind": "text",
+        "zh": "项目交接讨论已逐渐演变为猫对赛博劳动者的捕食威胁。",
+        "en": "A discussion of project handoffs has gradually turned into a cat threatening to prey on digital workers."
+      }
+    ]
+  }
+]
