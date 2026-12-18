@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r16",
+      "file": "OUTSIDE-life-0.18-r16-4822ffe.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r16",
+      "gitSource": "4822ffe9955ad43506f0fb1481dfee07da7be034:OUTSIDE.html",
+      "sha256": "a3c329b173568cc5e2d50d456dc9ea7b1c0576b8c52812baab577f725a7cb55e",
+      "label": "0.18 r16 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r16 验收候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/bell-r16-4822ffe.json",
+          "sha256": "322a01c6e3e99ce055fc0ca15c79b82ccf055eccf8d24196b77143d77efcde79",
+          "description": "r16 The Blank Cue, comparison before return",
+          "verifiedOn": "2026-12-18",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/mara-bell/archive-r16.json"
+        }
+      ]
+    },
+    {
       "id": "life-r15",
       "file": "OUTSIDE-life-0.18-r15-b7c51a2.html",
       "contentVersion": "0.18.0",

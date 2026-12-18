@@ -57,6 +57,11 @@ painterManifest.encounters.push({
 });
 painterManifest.hoursByChoice.cat_launch=2;
 addMarchSchedule(painterManifest);
+painterManifest.encounters.push({
+  id:'mara_bell',nodeId:'mara_bell',sourceIds:['WORLD_EVENT_051'],role:'daily',
+  weight:3,entryWeight:1,phases:['arrival'],channels:['public'],requiresFlags:['mara_job'],
+  afterNodes:['days_idle','days_revision'],
+});
 export const manifestFor=(version:Life['contentVersion'])=>version==='0.18.0'?painterManifest:version==='0.14.0'?readingManifest:version==='0.15.0'?readingStoriesManifest:version==='0.16.0'?selfInquiryManifest:version==='0.17.0'?revisedInquiryManifest:manifest;
 export function withScheduler(base:Content):Content {
   const c=structuredClone(base);c.version='0.12.0';

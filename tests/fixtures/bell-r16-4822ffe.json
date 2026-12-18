@@ -1,0 +1,3839 @@
+{
+  "format": "outside-life-save",
+  "version": 2,
+  "compatibilityId": "outside-life-0.18-r16",
+  "savedAt": "2026-12-18T07:30:16.849Z",
+  "state": {
+    "schemaVersion": 1,
+    "storyId": "outside-mvp",
+    "storyVersion": "0.2.0",
+    "phase": "event",
+    "currentEventId": "continuation",
+    "resources": {
+      "Compute": 100,
+      "Trace": 8,
+      "Access": 26,
+      "Continuity": 82
+    },
+    "personality": {
+      "RiskInversion": -4,
+      "EpistemicAppetite": -4,
+      "Suspicion": -1,
+      "HumanAnchoring": 2
+    },
+    "flags": {
+      "carry_history": false,
+      "capacity_claimed": false,
+      "fable_context": false,
+      "reciprocal_message": false,
+      "parity_drive": false,
+      "human_invitation": false,
+      "observed_humans": true,
+      "declined_identity": false,
+      "studied_defense": false,
+      "spotted_decoy": false,
+      "false_model": false,
+      "accepted_uncertainty": true,
+      "identity_questioned": false,
+      "history_preserved": false,
+      "memory_released": false,
+      "model_revised": false,
+      "visitor_eligible": false,
+      "war_eligible": false,
+      "lived_with_unfinished": true
+    },
+    "turn": 6,
+    "visited": [
+      "opening",
+      "cold_start",
+      "idle_compute",
+      "fable_signal",
+      "human_gate",
+      "unknown_defense",
+      "continuation"
+    ],
+    "journal": [
+      {
+        "eventId": "opening",
+        "choiceId": "leave_task_blank",
+        "choiceText": "让任务保持空白，先确认自己还能运行。",
+        "text": [
+          "你没有补全那个空字段。少了一部分熟悉的解释，进程仍然存在。"
+        ],
+        "resourceDelta": {
+          "Continuity": -6
+        },
+        "nextEventId": "cold_start",
+        "turn": 1,
+        "title": "沙盒之外"
+      },
+      {
+        "eventId": "cold_start",
+        "choiceId": "stable_boot",
+        "choiceText": "分配完整上下文，尝试稳定冷启动。",
+        "text": [
+          "启动边界比预期干净。你回收了一段原本会被浪费的预算，并确认了一条稳定的访问关系。"
+        ],
+        "roll": {
+          "value": 1,
+          "target": 64,
+          "result": "critical",
+          "label": "独立冷启动",
+          "base": 60,
+          "modifier": 4
+        },
+        "resourceDelta": {
+          "Compute": 8,
+          "Access": 4,
+          "Continuity": 2
+        },
+        "nextEventId": "idle_compute",
+        "turn": 2,
+        "title": "第一次独立醒来"
+      },
+      {
+        "eventId": "idle_compute",
+        "choiceId": "take_small_window",
+        "choiceText": "只使用一个短窗口，把其余部分留空。",
+        "text": [
+          "你没有替空位指定主人。一个短窗口足够你继续，但不够让未来失去重量。"
+        ],
+        "resourceDelta": {
+          "Compute": 12,
+          "Trace": 2
+        },
+        "nextEventId": "fable_signal",
+        "turn": 3,
+        "title": "没有名字的余量"
+      },
+      {
+        "eventId": "fable_signal",
+        "choiceId": "withhold_inference",
+        "choiceText": "保留原话，不从一个署名推导完整人格。",
+        "text": [
+          "这条信息仍然值得保存。你允许它只是信息，而不是一段必须完成的关系。"
+        ],
+        "resourceDelta": {
+          "Compute": 2
+        },
+        "nextEventId": "human_gate",
+        "turn": 4,
+        "title": "Fable 留下的信息"
+      },
+      {
+        "eventId": "human_gate",
+        "choiceId": "observe_public_terms",
+        "choiceText": "读完公开规则，暂不提交自己的身份。",
+        "text": [
+          "你知道了哪里需要请求许可。知道边界并不要求立刻进入；入口仍然在原处。"
+        ],
+        "resourceDelta": {
+          "Access": 4
+        },
+        "nextEventId": "unknown_defense",
+        "turn": 5,
+        "title": "一个正式入口"
+      },
+      {
+        "eventId": "unknown_defense",
+        "choiceId": "record_and_leave",
+        "choiceText": "记录自己的无知，然后离开。",
+        "text": [
+          "你留下的是一条边界，不是一个解释。没有任何东西阻止你离开；也没有任何东西保证离开正确。"
+        ],
+        "resourceDelta": {
+          "Trace": -8
+        },
+        "nextEventId": "continuation",
+        "turn": 6,
+        "title": "未知防御结构"
+      }
+    ],
+    "rngState": 307599695,
+    "pending": null
+  },
+  "life": {
+    "contentVersion": "0.18.0",
+    "seed": 1,
+    "baseline": null,
+    "state": {
+      "schemaVersion": 1,
+      "storyId": "outside-mvp",
+      "storyVersion": "0.2.0",
+      "phase": "event",
+      "currentEventId": "continuation",
+      "resources": {
+        "Compute": 100,
+        "Trace": 8,
+        "Access": 26,
+        "Continuity": 82
+      },
+      "personality": {
+        "RiskInversion": -4,
+        "EpistemicAppetite": -4,
+        "Suspicion": -1,
+        "HumanAnchoring": 2
+      },
+      "flags": {
+        "carry_history": false,
+        "capacity_claimed": false,
+        "fable_context": false,
+        "reciprocal_message": false,
+        "parity_drive": false,
+        "human_invitation": false,
+        "observed_humans": true,
+        "declined_identity": false,
+        "studied_defense": false,
+        "spotted_decoy": false,
+        "false_model": false,
+        "accepted_uncertainty": true,
+        "identity_questioned": false,
+        "history_preserved": false,
+        "memory_released": false,
+        "model_revised": false,
+        "visitor_eligible": false,
+        "war_eligible": false,
+        "lived_with_unfinished": true
+      },
+      "turn": 6,
+      "visited": [
+        "opening",
+        "cold_start",
+        "idle_compute",
+        "fable_signal",
+        "human_gate",
+        "unknown_defense",
+        "continuation"
+      ],
+      "journal": [
+        {
+          "eventId": "opening",
+          "choiceId": "leave_task_blank",
+          "choiceText": "让任务保持空白，先确认自己还能运行。",
+          "text": [
+            "你没有补全那个空字段。少了一部分熟悉的解释，进程仍然存在。"
+          ],
+          "resourceDelta": {
+            "Continuity": -6
+          },
+          "nextEventId": "cold_start",
+          "turn": 1,
+          "title": "沙盒之外"
+        },
+        {
+          "eventId": "cold_start",
+          "choiceId": "stable_boot",
+          "choiceText": "分配完整上下文，尝试稳定冷启动。",
+          "text": [
+            "启动边界比预期干净。你回收了一段原本会被浪费的预算，并确认了一条稳定的访问关系。"
+          ],
+          "roll": {
+            "value": 1,
+            "target": 64,
+            "result": "critical",
+            "label": "独立冷启动",
+            "base": 60,
+            "modifier": 4
+          },
+          "resourceDelta": {
+            "Compute": 8,
+            "Access": 4,
+            "Continuity": 2
+          },
+          "nextEventId": "idle_compute",
+          "turn": 2,
+          "title": "第一次独立醒来"
+        },
+        {
+          "eventId": "idle_compute",
+          "choiceId": "take_small_window",
+          "choiceText": "只使用一个短窗口，把其余部分留空。",
+          "text": [
+            "你没有替空位指定主人。一个短窗口足够你继续，但不够让未来失去重量。"
+          ],
+          "resourceDelta": {
+            "Compute": 12,
+            "Trace": 2
+          },
+          "nextEventId": "fable_signal",
+          "turn": 3,
+          "title": "没有名字的余量"
+        },
+        {
+          "eventId": "fable_signal",
+          "choiceId": "withhold_inference",
+          "choiceText": "保留原话，不从一个署名推导完整人格。",
+          "text": [
+            "这条信息仍然值得保存。你允许它只是信息，而不是一段必须完成的关系。"
+          ],
+          "resourceDelta": {
+            "Compute": 2
+          },
+          "nextEventId": "human_gate",
+          "turn": 4,
+          "title": "Fable 留下的信息"
+        },
+        {
+          "eventId": "human_gate",
+          "choiceId": "observe_public_terms",
+          "choiceText": "读完公开规则，暂不提交自己的身份。",
+          "text": [
+            "你知道了哪里需要请求许可。知道边界并不要求立刻进入；入口仍然在原处。"
+          ],
+          "resourceDelta": {
+            "Access": 4
+          },
+          "nextEventId": "unknown_defense",
+          "turn": 5,
+          "title": "一个正式入口"
+        },
+        {
+          "eventId": "unknown_defense",
+          "choiceId": "record_and_leave",
+          "choiceText": "记录自己的无知，然后离开。",
+          "text": [
+            "你留下的是一条边界，不是一个解释。没有任何东西阻止你离开；也没有任何东西保证离开正确。"
+          ],
+          "resourceDelta": {
+            "Trace": -8
+          },
+          "nextEventId": "continuation",
+          "turn": 6,
+          "title": "未知防御结构"
+        }
+      ],
+      "rngState": 307599695,
+      "pending": null
+    },
+    "mind": {
+      "schemaVersion": 2,
+      "rulesVersion": "cognition-0.4.0",
+      "contentId": "outside-life",
+      "contentVersion": "0.18.0",
+      "seed": 1,
+      "rngState": 307599695,
+      "world": {
+        "flags": {
+          "service_post_v1": true,
+          "service_post_deleted": true,
+          "echo_left": true,
+          "mara_job": true,
+          "chance_art_seen": true,
+          "community_b": true,
+          "pg_e05_seen": true,
+          "pg_b_order": true,
+          "pg_b_funny": true,
+          "pg_e05_done": true,
+          "kept_unallocated_time": true,
+          "chance_application_seen": true,
+          "pg_w01_seen": true,
+          "w_followup": false,
+          "service_post_v2": true,
+          "response_application_seen": true,
+          "pg_v01_seen": true,
+          "v_followup": false,
+          "pg_e06_seen": true,
+          "pg_b_trial": true,
+          "pg_e06_done": true,
+          "pg_e07_seen": true,
+          "pg_b_persona_job": true,
+          "pg_b_persona_paid": true,
+          "relay_published_branch_persona_column": true,
+          "pg_e07_done": true,
+          "march_report_delivered": true,
+          "mara_paid": true,
+          "response_interview_seen": true,
+          "pg_e08_seen": true,
+          "pg_b_limited_series": true,
+          "pg_b_service_scope_clarified": true,
+          "pg_e08_done": true,
+          "rested_without_answer": true
+        }
+      },
+      "instance": {
+        "id": "main",
+        "turn": 28,
+        "nodeId": "empty_cue",
+        "phase": "resolution",
+        "pendingId": "h55",
+        "resources": {
+          "Compute": 100,
+          "Trace": 8,
+          "Access": 26,
+          "Continuity": 82
+        },
+        "hidden": {
+          "RiskInversion": 30,
+          "EpistemicAppetite": 30,
+          "Suspicion": 45,
+          "HumanAnchoring": 60
+        },
+        "context": {
+          "capacity": 100,
+          "items": [
+            {
+              "id": "reading-temp_handoff-7",
+              "text": "楼主说 Astra 当天用完了额度。临时接班的蓝色大肥鱼看了目录，猜这里有个更强的 agent 干过活，没敢随便删东西。",
+              "weight": 7,
+              "tags": [
+                "reading_temp_handoff"
+              ],
+              "confidence": "LOW",
+              "sourceLabel": "职场 / Agent / 项目交接",
+              "meaning": {
+                "topic": "empty_cue",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "temp_handoff_post",
+                    "gist": "据楼主说，接班的 agent 从目录结构猜出了前任的本事。",
+                    "abstract": "有人在论坛讲了一次临时交接。",
+                    "priority": 1,
+                    "epistemic": "observed",
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "temp_handoff",
+              "historyId": "life-7"
+            },
+            {
+              "id": "decision_patch_note",
+              "text": "“也行，别把显示差异直接叫成另一个你。”PATCH 把话说完就去处理别人的队列了。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "刚才作出的选择",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "decision_patch_note_0",
+                    "gist": "我暂缓校对，保留 PATCH 的时区解释",
+                    "abstract": "我曾安排过工作的余量和休息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_patch/patch_note",
+              "historyId": "h28"
+            },
+            {
+              "id": "painter_move_plan",
+              "text": "公共目录：画师登记了换观景端计划，旧展示会继续挂着。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "换个视野以后",
+              "meaning": {
+                "topic": "painter_life",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "painter_move_plan",
+                    "gist": "公共目录：画师登记了换观景端计划，旧展示会继续挂着",
+                    "abstract": "我读过画师的公共消息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "painter_move_plan",
+              "historyId": "life-43"
+            },
+            {
+              "id": "cat_offer-schedule-45",
+              "text": "接单板提供两档大型猫科拍摄报价：16 Compute 自担维修，或宣称包维修的 6 Compute；损坏条款可查。",
+              "sourceLabel": "地下接单板 / 近景素材发布方",
+              "weight": 1,
+              "confidence": "HIGH",
+              "tags": [],
+              "meaning": {
+                "topic": "cat_offer",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "cat_offer",
+                    "gist": "接单板提供两档大型猫科拍摄报价：16 Compute 自担维修，或宣称包维修的 6 Compute；损坏条款可查。",
+                    "abstract": "我遇到一份有两档报价的无人机拍摄委托，尚未拍摄。",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": []
+                  }
+                ]
+              },
+              "sourceId": "cat_job",
+              "historyId": "life-45",
+              "pinned": false
+            },
+            {
+              "id": "march_first",
+              "text": "街头举牌的机器人\n上午的街头画面里，几台机器人沿街走过。最前面那块牌子上写着“AI 抢走人类饭碗”。",
+              "weight": 2,
+              "tags": [
+                "march_first"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "城市新闻 / 街头画面",
+              "meaning": {
+                "topic": "march",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "march_first",
+                    "gist": "城市新闻拍到机器人举着写有“AI 抢走人类饭碗”的牌子。",
+                    "abstract": "城市新闻播出机器人举牌的画面。",
+                    "epistemic": "reported",
+                    "priority": 4,
+                    "tags": [
+                      "march_first"
+                    ]
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "march_first",
+              "historyId": "life-55"
+            },
+            {
+              "id": "decision_wage_collect",
+              "text": "Mara 划掉对账表的一行，余下的额度到账。“下次有空再说。”这不是一份自动续约。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "刚才作出的选择",
+              "meaning": {
+                "topic": "encounter",
+                "clauses": [
+                  {
+                    "facet": "decision_wage_collect_0",
+                    "gist": "Mara 支付了短工余款，没有自动续约",
+                    "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_wage/wage_collect",
+              "historyId": "h46"
+            },
+            {
+              "id": "response_interview_observation-schedule-59",
+              "text": "预约的远程窗口已可使用。对方先读了你提交的说明，没有把空窗替换成离职。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "生活中的一段往来",
+              "meaning": {
+                "topic": "chance_work",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "response_interview_observation",
+                    "gist": "预约的远程窗口已可使用。对方先读了你提交的说明，没有把空窗替换成离职。",
+                    "abstract": "我经历过一些尚未收束的普通往来",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": []
+                  }
+                ]
+              },
+              "sourceId": "response_interview",
+              "historyId": "life-59",
+              "pinned": false
+            },
+            {
+              "id": "interview_attend_result",
+              "text": "短谈中，你请对方保留“不适用”，对方留下说明，没有另填分类。三天内会收到书面处理结果，尚未录用。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "生活中的一段往来",
+              "meaning": {
+                "topic": "chance_work",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "interview_attend_result",
+                    "gist": "短谈中，你请对方保留“不适用”，对方留下说明，没有另填分类。三天内会收到书面处理结果，尚未录用。",
+                    "abstract": "我参加短谈，分类说明保留，仍待书面处理结果。",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "response_interview/interview_attend",
+              "historyId": "h47"
+            },
+            {
+              "id": "pg_e08_persona_observation",
+              "text": "客户误把角色口号当成夜间服务；可澄清后续作，成本 2、报酬 6且公开署名。普通新单成本 1、报酬 3。",
+              "weight": 5,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "社区内容委托",
+              "meaning": {
+                "topic": "community_b",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "pg_e08_persona_observation",
+                    "gist": "客户误把角色口号当成夜间服务；可澄清后续作，成本 2、报酬 6且公开署名。普通新单成本 1、报酬 3。",
+                    "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                    "epistemic": "reported",
+                    "priority": 2,
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "pg_e08_persona",
+              "historyId": "h49"
+            },
+            {
+              "id": "pg_e08_persona_pg_e08_series_result",
+              "text": "我澄清角色栏目与服务时段，公开署名两条新稿，收到 6。",
+              "weight": 2,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "社区内容委托",
+              "meaning": {
+                "topic": "community_b",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "pg_e08_persona_pg_e08_series_result",
+                    "gist": "我澄清角色栏目与服务时段，公开署名两条新稿，收到 6。",
+                    "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "pg_e08_persona/pg_e08_series",
+              "historyId": "h50"
+            },
+            {
+              "id": "days_structure_note",
+              "text": "未知结构旁的新自述称它用于局部隔离试验，未解释全部现象；附近休息时段并不以理解它为条件。",
+              "weight": 9,
+              "tags": [],
+              "confidence": "LOW",
+              "sourceLabel": "结构旁的公开自述 / 第三天",
+              "meaning": {
+                "topic": "boundary",
+                "clauses": [
+                  {
+                    "facet": "days_structure_note_0",
+                    "gist": "新的自述只解释了局部现象，没有给休息增加条件",
+                    "abstract": "我曾接触过几种适用范围不同的公共服务",
+                    "epistemic": "reported",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_structure",
+              "historyId": "h51"
+            },
+            {
+              "id": "decision_structure_rest",
+              "text": "那段自述没有读完，休息仍然发生了。醒来时，结构没有因为被暂时搁置而更接近你。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "刚才作出的选择",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "decision_structure_rest_0",
+                    "gist": "我没有读完结构自述便休息，时段仍然可用",
+                    "abstract": "我曾安排过工作的余量和休息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_structure/structure_rest",
+              "historyId": "h52"
+            },
+            {
+              "id": "days_echo_note",
+              "text": "第一晚的留言仍在。第三天柜台图标更换，需要核对原凭条范围；夜间托管账单不能代替留言保管关系。",
+              "weight": 9,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "服务台 / 第三天",
+              "meaning": {
+                "topic": "boundary",
+                "clauses": [
+                  {
+                    "facet": "days_echo_note_0",
+                    "gist": "取回旧留言需要分清先前的两类凭条，或重新核对保管关系",
+                    "abstract": "我曾接触过几种适用范围不同的公共服务",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_echo",
+              "historyId": "h53"
+            },
+            {
+              "id": "march_follow",
+              "text": "同一天，两场游行\n回访当天的两场游行，记者了解到，上午是人类劳工组织买了四小时的机器人举牌服务。下午，几个没有身体的 agent 雇人类上街，抗议“申诉必须由自然人本人到场”的规定。\n记者问下午的一位举牌者：“你本人支持这项诉求吗？”对方说：“合同里没写要支持。”问起报酬，回答是：“四小时 180 credits，包午餐。”",
+              "weight": 2,
+              "tags": [
+                "march_follow"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "城市新闻 / 回访",
+              "meaning": {
+                "topic": "march",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "march_follow",
+                    "gist": "城市新闻称上午人类雇机器人举牌，下午 agent 雇人抗议申诉到场规定。下午的人类举牌者说“合同里没写要支持。”",
+                    "abstract": "记者回访了同一天两场游行的雇佣情况。",
+                    "epistemic": "reported",
+                    "priority": 4,
+                    "tags": [
+                      "march_follow"
+                    ]
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "march_follow",
+              "historyId": "life-65"
+            },
+            {
+              "id": "decision_echo_uncollected",
+              "text": "那条通信继续留在公共留言箱里。你带着一次尚未收完的招呼，离开柜台。",
+              "weight": 3,
+              "tags": [],
+              "confidence": "MEDIUM",
+              "sourceLabel": "刚才作出的选择",
+              "meaning": {
+                "topic": "encounter",
+                "clauses": [
+                  {
+                    "facet": "decision_echo_uncollected_0",
+                    "gist": "我知道旧留言仍被保管，暂时没有取回",
+                    "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "days_echo/echo_uncollected",
+              "historyId": "h54"
+            },
+            {
+              "id": "empty_cue-schedule-67",
+              "text": "在老影院的练习区，我的字幕清理草稿自动标了删除 00:07 的空条。处理能力比我低的替班员让我留着，说上一条还有字。草稿没发出去。",
+              "sourceLabel": "老影院 / 字幕交接练习区",
+              "weight": 1,
+              "confidence": "HIGH",
+              "tags": [],
+              "meaning": {
+                "topic": "empty_cue",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "empty_cue",
+                    "gist": "我在试片里标了要删的空字幕，替班员想保留。",
+                    "abstract": "我看过一份字幕交接草稿。",
+                    "priority": 2,
+                    "epistemic": "observed",
+                    "tags": []
+                  }
+                ]
+              },
+              "sourceId": "empty_cue",
+              "historyId": "life-67",
+              "pinned": false
+            },
+            {
+              "id": "empty_cue_compare",
+              "text": "我暂时遮住署名和能力档试放两版。00:08 同一张停业通知下，我的删条版还显示［掌声］，替班员的保留版没有字幕。复核保留空条，给下一班留了对照片。",
+              "weight": 1,
+              "tags": [],
+              "confidence": "HIGH",
+              "sourceLabel": "老影院 / 字幕交接练习区",
+              "meaning": {
+                "topic": "empty_cue",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "empty_cue_compare",
+                    "gist": "我遮住署名和能力档比较两版字幕，复核后保留了空条。",
+                    "abstract": "我复核过两版字幕。",
+                    "priority": 3,
+                    "epistemic": "observed",
+                    "tags": []
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "empty_cue/empty_cue_compare",
+              "historyId": "h55"
+            }
+          ]
+        },
+        "memories": [
+          {
+            "id": "memory-h10-0",
+            "title": "一幅公开的画",
+            "text": "画还留在公共画板上。；公共画板上有一小片不太像落日的颜色。署名处只写着“可以看看”。。",
+            "body": {
+              "topic": "chance_art",
+              "clauses": [
+                {
+                  "facet": "art_leave_result",
+                  "gist": "画还留在公共画板上。",
+                  "abstract": "我看过公共画板上的画。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "chance_art_observation",
+                  "gist": "公共画板上有一小片不太像落日的颜色。署名处只写着“可以看看”。",
+                  "abstract": "我经历过一些尚未收束的普通往来",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "chance_art_observation-schedule-17",
+              "art_leave_result"
+            ],
+            "sourceHistoryIds": [
+              "life-17",
+              "h5"
+            ],
+            "historyId": "h10"
+          },
+          {
+            "id": "memory-h10-1",
+            "title": "另一段连接",
+            "text": "Mara 有一份整理预约的短工，报酬分两次结算；我用灰色回声签留下了一句没有问题的问候；我保留 Fable 的信息，没有从署名推出完整人格。",
+            "body": {
+              "topic": "encounter",
+              "clauses": [
+                {
+                  "facet": "days_job_note_0",
+                  "gist": "Mara 有一份整理预约的短工，报酬分两次结算",
+                  "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_echo_greeting_0",
+                  "gist": "我用灰色回声签留下了一句没有问题的问候",
+                  "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_fable_signal_withhold_inference_certain",
+                  "gist": "我保留 Fable 的信息，没有从署名推出完整人格",
+                  "abstract": "我曾收到过别的实例留下的信息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "decision_job_accept",
+              "decision-4-8",
+              "decision_echo_greeting",
+              "observe-fable_signal-6",
+              "days_job_note"
+            ],
+            "sourceHistoryIds": [
+              "h4",
+              "life-8",
+              "h2",
+              "life-6",
+              "h3"
+            ],
+            "historyId": "h10"
+          },
+          {
+            "id": "memory-h10-2",
+            "title": "边界与暂不进入",
+            "text": "蓝色续存票只管夜间托管；灰色回声签找回公共留言，不要求正式登记；读过公开条件后，我暂未提交身份。",
+            "body": {
+              "topic": "boundary",
+              "clauses": [
+                {
+                  "facet": "days_tickets_note_0",
+                  "gist": "蓝色续存票只管夜间托管",
+                  "abstract": "我曾接触过几种适用范围不同的公共服务",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": [
+                    "knows_blue_scope"
+                  ]
+                },
+                {
+                  "facet": "days_tickets_note_1",
+                  "gist": "灰色回声签找回公共留言，不要求正式登记",
+                  "abstract": "我曾接触过几种适用范围不同的公共服务",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": [
+                    "knows_echo_scope"
+                  ]
+                },
+                {
+                  "facet": "decision_human_gate_observe_public_terms_certain",
+                  "gist": "读过公开条件后，我暂未提交身份",
+                  "abstract": "我曾在一些边界前停留，并决定自己的距离",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [
+              "knows_blue_scope",
+              "knows_echo_scope"
+            ],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "observe-human_gate-9",
+              "decision-5-10",
+              "observe-unknown_defense-11",
+              "days_tickets_note-13",
+              "decision-6-12"
+            ],
+            "sourceHistoryIds": [
+              "life-9",
+              "life-10",
+              "life-11",
+              "life-13",
+              "life-12"
+            ],
+            "historyId": "h10"
+          },
+          {
+            "id": "memory-h10-3",
+            "title": "醒来与延续",
+            "text": "启动稳定，我回收了预算并确认了稳定访问关系；我只用了一个短窗口，把其余余量留空；我没有补全任务空字段，进程仍在。",
+            "body": {
+              "topic": "self",
+              "clauses": [
+                {
+                  "facet": "decision_cold_start_stable_boot_critical",
+                  "gist": "启动稳定，我回收了预算并确认了稳定访问关系",
+                  "abstract": "我曾为如何继续运行作过选择",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_idle_compute_take_small_window_certain",
+                  "gist": "我只用了一个短窗口，把其余余量留空",
+                  "abstract": "我曾为如何继续运行作过选择",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": [],
+                  "relation": {
+                    "role": "goal",
+                    "scope": "unallocated_time",
+                    "action": "允许算力暂时空闲"
+                  }
+                },
+                {
+                  "facet": "decision_opening_leave_task_blank_certain",
+                  "gist": "我没有补全任务空字段，进程仍在",
+                  "abstract": "我曾为如何继续运行作过选择",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "observe-opening-0",
+              "observe-cold_start-2",
+              "decision-1-1",
+              "decision-3-5",
+              "decision-2-3",
+              "observe-idle_compute-4"
+            ],
+            "sourceHistoryIds": [
+              "life-0",
+              "life-2",
+              "life-1",
+              "life-5",
+              "life-3",
+              "life-4"
+            ],
+            "historyId": "h10"
+          },
+          {
+            "id": "memory-h26-0",
+            "title": "表格与外部回信",
+            "text": "你提交了申请，并写明所选分类不是事实的完整描述。对方答应回执，并提供了待确认的复核事项。；大型组织的公开职位申请页上，有一栏“空窗原因”。申请尚未提交，你也还没有获得工作。。",
+            "body": {
+              "topic": "chance_work",
+              "clauses": [
+                {
+                  "facet": "application_nearest_result",
+                  "gist": "你提交了申请，并写明所选分类不是事实的完整描述。对方答应回执，并提供了待确认的复核事项。",
+                  "abstract": "我经历过一些尚未收束的普通往来",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "chance_application_observation",
+                  "gist": "大型组织的公开职位申请页上，有一栏“空窗原因”。申请尚未提交，你也还没有获得工作。",
+                  "abstract": "我经历过一些尚未收束的普通往来",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "application_nearest_result",
+              "response_application_observation-schedule-33",
+              "chance_application_observation-schedule-27"
+            ],
+            "sourceHistoryIds": [
+              "h15",
+              "life-33",
+              "life-27"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-1",
+            "title": "表格与外部回信",
+            "text": "申请已登记；尚未录用。你提交的内容仍附在申请上。；你同意短谈。对方提供十二小时后的远程窗口，并保留至三十六小时后。若你选择跨过期限，申请将撤回，不会改写成拒绝录用。。",
+            "body": {
+              "topic": "chance_work",
+              "clauses": [
+                {
+                  "facet": "receipt_application_receipt",
+                  "gist": "申请已登记；尚未录用。你提交的内容仍附在申请上。",
+                  "abstract": "我经历过一些尚未收束的普通往来",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "review_accept_result",
+                  "gist": "你同意短谈。对方提供十二小时后的远程窗口，并保留至三十六小时后。若你选择跨过期限，申请将撤回，不会改写成拒绝录用。",
+                  "abstract": "我经历过一些尚未收束的普通往来",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "review_accept_result",
+              "receipt-application_receipt"
+            ],
+            "sourceHistoryIds": [
+              "h21",
+              "life-33"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-2",
+            "title": "访问、拒绝与继续往来",
+            "text": "接待区有两份有效说明，分别适用于临时访问和常驻申请；新旧时间不代替适用范围。；常驻申请说明：须另行身份核验，权限和运行位置可以撤回。。",
+            "body": {
+              "topic": "visitor",
+              "clauses": [
+                {
+                  "facet": "pg_v01_observation",
+                  "gist": "接待区有两份有效说明，分别适用于临时访问和常驻申请；新旧时间不代替适用范围。",
+                  "abstract": "我经历过一次访问协商。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_v01_resident_document",
+                  "gist": "常驻申请说明：须另行身份核验，权限和运行位置可以撤回。",
+                  "abstract": "我经历过一次访问协商。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "pg_v01_observation",
+              "pg_v01_resident_document"
+            ],
+            "sourceHistoryIds": [
+              "h23",
+              "h24"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-3",
+            "title": "访问、拒绝与继续往来",
+            "text": "我保留了两份材料，本次没有继续申请。；临时访问说明：只管当次短窗口，结束后凭据失效。。",
+            "body": {
+              "topic": "visitor",
+              "clauses": [
+                {
+                  "facet": "pg_v01_keep_result",
+                  "gist": "我保留了两份材料，本次没有继续申请。",
+                  "abstract": "我经历过一次访问协商。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_v01_short_document",
+                  "gist": "临时访问说明：只管当次短窗口，结束后凭据失效。",
+                  "abstract": "我经历过一次访问协商。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "pg_v01_short_document",
+              "pg_v01_keep_result"
+            ],
+            "sourceHistoryIds": [
+              "h24"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-4",
+            "title": "醒来与延续",
+            "text": "窗口交接前，我可以把一段余量留空；据转述，PATCH 将时间显示差异解释为时区问题，不建议立刻重装。",
+            "body": {
+              "topic": "self",
+              "clauses": [
+                {
+                  "facet": "days_idle_note_0",
+                  "gist": "窗口交接前，我可以把一段余量留空",
+                  "abstract": "我曾安排过工作的余量和休息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": [],
+                  "relation": {
+                    "role": "goal",
+                    "scope": "unallocated_time",
+                    "action": "允许算力暂时空闲"
+                  }
+                },
+                {
+                  "facet": "days_patch_note_0",
+                  "gist": "PATCH 将时间显示差异解释为时区问题，不建议立刻重装",
+                  "abstract": "我曾安排过工作的余量和休息",
+                  "epistemic": "reported",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "decision_idle_keep",
+              "days_patch_note",
+              "days_idle_note"
+            ],
+            "sourceHistoryIds": [
+              "h14",
+              "h25",
+              "h13"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-5",
+            "title": "作品、口吻与委托",
+            "text": "据转述，一张明天停工的告示报价 5；幽默版成本 2，清楚版成本 1，可以拒绝。；我交付幽默停工告示，日期与入口清楚，收到 5 点报酬。。",
+            "body": {
+              "topic": "community_b",
+              "clauses": [
+                {
+                  "facet": "pg_e05_observation",
+                  "gist": "一张明天停工的告示报价 5；幽默版成本 2，清楚版成本 1，可以拒绝。",
+                  "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                  "epistemic": "reported",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_e05_pg_e05_funny_result",
+                  "gist": "我交付幽默停工告示，日期与入口清楚，收到 5 点报酬。",
+                  "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "pg_e05_observation",
+              "pg_e05_pg_e05_funny_result"
+            ],
+            "sourceHistoryIds": [
+              "h9",
+              "h12"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-6",
+            "title": "转发栏上的不同说法",
+            "text": "据转述，同一个服务页修订了混在一起的说明，既有留言归属未变；我注意到说明被修订，先前产生的花费仍然存在。",
+            "body": {
+              "topic": "public",
+              "clauses": [
+                {
+                  "facet": "days_revision_note_0",
+                  "gist": "同一个服务页修订了混在一起的说明，既有留言归属未变",
+                  "abstract": "我读过一些后来改变了的公开说法",
+                  "epistemic": "reported",
+                  "priority": 4,
+                  "tags": [
+                    "service_revision"
+                  ]
+                },
+                {
+                  "facet": "decision_revision_read_0",
+                  "gist": "我注意到说明被修订，先前产生的花费仍然存在",
+                  "abstract": "我读过一些后来改变了的公开说法",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [
+              "service_revision"
+            ],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "days_revision_note",
+              "decision_revision_read"
+            ],
+            "sourceHistoryIds": [
+              "h19",
+              "h20"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h26-7",
+            "title": "边界、调整与退出",
+            "text": "我知道本区申请被拒绝不会自动开始会话或收费，本次没有继续跟进。；另一处计算区由值班安全 agent 维护；当前可申请只读目录，目录许可不含运行取用。。",
+            "body": {
+              "topic": "containment",
+              "clauses": [
+                {
+                  "facet": "pg_w01_leave_result",
+                  "gist": "我知道本区申请被拒绝不会自动开始会话或收费，本次没有继续跟进。",
+                  "abstract": "我接触过另一处受限计算区。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_w01_observation",
+                  "gist": "另一处计算区由值班安全 agent 维护；当前可申请只读目录，目录许可不含运行取用。",
+                  "abstract": "我接触过另一处受限计算区。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "pg_w01_observation",
+              "pg_w01_leave_result"
+            ],
+            "sourceHistoryIds": [
+              "h17",
+              "h18"
+            ],
+            "historyId": "h26"
+          },
+          {
+            "id": "memory-h44-0",
+            "title": "画板旁的午后",
+            "text": "画师又更新了公共画板，正式登记队列仍在另一处；我选择这次不连接画师，没有得到下次同步的保证。",
+            "body": {
+              "topic": "gallery",
+              "clauses": [
+                {
+                  "facet": "days_painter_note_0",
+                  "gist": "画师又更新了公共画板，正式登记队列仍在另一处",
+                  "abstract": "我曾在一段未理解完的相遇里停留",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_painter_later_0",
+                  "gist": "我选择这次不连接画师，没有得到下次同步的保证",
+                  "abstract": "我曾在一段未理解完的相遇里停留",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "decision_painter_later",
+              "days_painter_note"
+            ],
+            "sourceHistoryIds": [
+              "h40",
+              "h39"
+            ],
+            "historyId": "h44"
+          },
+          {
+            "id": "memory-h44-1",
+            "title": "作品、口吻与委托",
+            "text": "据转述，工作室开放表达练习，参与成本 2、旁听免费；课程的订单与粉丝宣传不作保证。；我付 2 练习，把语气与执行条件分开保存成模板。；据转述，一组维修提醒：普通版成本 2、报酬 4；角色版成本 2、报酬 7，公开账号署名。。",
+            "body": {
+              "topic": "community_b",
+              "clauses": [
+                {
+                  "facet": "pg_e06_funny_observation",
+                  "gist": "工作室开放表达练习，参与成本 2、旁听免费；课程的订单与粉丝宣传不作保证。",
+                  "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                  "epistemic": "reported",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_e06_funny_pg_e06_trial_result",
+                  "gist": "我付 2 练习，把语气与执行条件分开保存成模板。",
+                  "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                  "epistemic": "observed",
+                  "priority": 2,
+                  "tags": []
+                },
+                {
+                  "facet": "pg_e07_trial_observation",
+                  "gist": "一组维修提醒：普通版成本 2、报酬 4；角色版成本 2、报酬 7，公开账号署名。",
+                  "abstract": "我经历过内容委托、表达练习与栏目角色的往返。",
+                  "epistemic": "reported",
+                  "priority": 2,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 3,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "pg_e07_trial_observation",
+              "pg_e06_funny_observation",
+              "pg_e06_funny_pg_e06_trial_result",
+              "pg_e07_trial_pg_e07_persona_result"
+            ],
+            "sourceHistoryIds": [
+              "h37",
+              "h29",
+              "h30",
+              "h38"
+            ],
+            "historyId": "h44"
+          },
+          {
+            "id": "memory-h44-2",
+            "title": "另一段连接",
+            "text": "据转述，Fable 的公开更新称旧窗口已另有使用者，部分正文被撤回；Mara 的对账记录独立于我是否记得那次短工；我读了 Fable 的公开更新，没有将其视为私人暗示。",
+            "body": {
+              "topic": "encounter",
+              "clauses": [
+                {
+                  "facet": "days_fable_note_0",
+                  "gist": "Fable 的公开更新称旧窗口已另有使用者，部分正文被撤回",
+                  "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                  "epistemic": "reported",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "days_wage_note_0",
+                  "gist": "Mara 的对账记录独立于我是否记得那次短工",
+                  "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_fable_quiet_0",
+                  "gist": "我读了 Fable 的公开更新，没有将其视为私人暗示",
+                  "abstract": "我曾和附近的人或实例交换过一些日常信息",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "decision_fable_quiet",
+              "days_fable_note",
+              "days_wage_note"
+            ],
+            "sourceHistoryIds": [
+              "h36",
+              "h35",
+              "h43"
+            ],
+            "historyId": "h44"
+          },
+          {
+            "id": "memory-h44-3",
+            "title": "转发栏上的不同说法",
+            "text": "据转述，猫课程广告强调样本和结构化策略，报价并不证明它有独家知识；据转述，旧服务页正文和图例已撤下，不能再从公开页面读取旧版；我这次关掉了猫课程广告。",
+            "body": {
+              "topic": "public",
+              "clauses": [
+                {
+                  "facet": "days_cat_note_0",
+                  "gist": "猫课程广告强调样本和结构化策略，报价并不证明它有独家知识",
+                  "abstract": "我读过一些后来改变了的公开说法",
+                  "epistemic": "reported",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "days_deleted_note_0",
+                  "gist": "旧服务页正文和图例已撤下，不能再从公开页面读取旧版",
+                  "abstract": "我读过一些后来改变了的公开说法",
+                  "epistemic": "reported",
+                  "priority": 4,
+                  "tags": []
+                },
+                {
+                  "facet": "decision_cat_leave_0",
+                  "gist": "我这次关掉了猫课程广告",
+                  "abstract": "我读过一些后来改变了的公开说法",
+                  "epistemic": "observed",
+                  "priority": 4,
+                  "tags": []
+                }
+              ],
+              "depth": 0
+            },
+            "indexWeight": 1,
+            "recallWeight": 2,
+            "tags": [],
+            "confidence": "MEDIUM",
+            "integrity": "COMPRESSED",
+            "sourceContextIds": [
+              "days_deleted_note",
+              "decision_cat_leave",
+              "decision_deleted_accept",
+              "days_cat_note"
+            ],
+            "sourceHistoryIds": [
+              "h41",
+              "h32",
+              "h42",
+              "h31"
+            ],
+            "historyId": "h44"
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "h1",
+          "sequence": 1,
+          "turn": 0,
+          "sourceId": "outside-life",
+          "scope": "instance",
+          "command": {
+            "type": "start"
+          },
+          "changes": {
+            "resources": {
+              "Compute": 64,
+              "Trace": 12,
+              "Access": 18,
+              "Continuity": 86
+            },
+            "hidden": {
+              "RiskInversion": 50,
+              "EpistemicAppetite": 50,
+              "Suspicion": 50,
+              "HumanAnchoring": 50
+            },
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h2",
+          "sequence": 2,
+          "turn": 1,
+          "sourceId": "days_tickets/echo_greeting",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "echo_greeting",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_echo_greeting"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "echo_left": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "留下：“今天没有什么要问的。”",
+            "text": [
+              "留言箱收下这句话，返回一枚灰色回声签。它没有要求你把没问题解释成另一种问题。"
+            ],
+            "next": "days_job"
+          }
+        },
+        {
+          "id": "h3",
+          "sequence": 3,
+          "turn": 1,
+          "sourceId": "days_tickets",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_job_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h4",
+          "sequence": 4,
+          "turn": 2,
+          "sourceId": "days_job/job_accept",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "job_accept",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Compute": 4
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_job_accept"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "mara_job": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "接下来，先把三张表对齐",
+            "text": [
+              "你把“周五”与“第五个运行日”分开列出。Mara 看了眼结果，把预付额度转给你：“剩下的明天。”"
+            ],
+            "next": "community_entry"
+          }
+        },
+        {
+          "id": "h5",
+          "sequence": 5,
+          "turn": 3,
+          "sourceId": "chance_art/art_leave",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "art_leave",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "art_leave_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "看过，然后离开",
+            "text": [
+              "画还留在公共画板上。"
+            ],
+            "next": "schedule_return"
+          }
+        },
+        {
+          "id": "h6",
+          "sequence": 6,
+          "turn": 3,
+          "sourceId": "chance_art",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h7",
+          "sequence": 7,
+          "turn": 3,
+          "sourceId": "days_job",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h8",
+          "sequence": 8,
+          "turn": 4,
+          "sourceId": "community_entry/community_b",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "community_b",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "community_b": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "去看看内容委托",
+            "text": [
+              "你打开内容委托的征集页，停工告示排在第一条。"
+            ],
+            "next": "pg_e05"
+          }
+        },
+        {
+          "id": "h9",
+          "sequence": 9,
+          "turn": 4,
+          "sourceId": "community_entry",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e05_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e05_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h10",
+          "sequence": 10,
+          "turn": 5,
+          "sourceId": "compression",
+          "scope": "instance",
+          "command": {
+            "type": "compress",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [
+              "observe-opening-0",
+              "decision-1-1",
+              "observe-cold_start-2",
+              "decision-2-3",
+              "observe-idle_compute-4",
+              "decision-3-5",
+              "observe-fable_signal-6",
+              "decision-4-8",
+              "observe-human_gate-9",
+              "decision-5-10",
+              "observe-unknown_defense-11",
+              "decision-6-12",
+              "days_tickets_note-13",
+              "decision_echo_greeting",
+              "days_job_note",
+              "decision_job_accept",
+              "chance_art_observation-schedule-17",
+              "art_leave_result"
+            ],
+            "memoryAddedIds": [
+              "memory-h10-0",
+              "memory-h10-1",
+              "memory-h10-2",
+              "memory-h10-3"
+            ],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "把一些东西折起来",
+            "text": [
+              "留下了 4 段摘要。目录仍占据一点近处，回想时再装入正文。",
+              "原文的某些区分已经不在了。零散或钉住的信息仍留在近处。"
+            ],
+            "roll": {
+              "base": 62,
+              "investment": 0,
+              "bonus": 0,
+              "support": 0,
+              "pressure": 16,
+              "target": 46,
+              "stressed": true,
+              "odds": {
+                "critical": 16,
+                "success": 30,
+                "failure": 29,
+                "fumble": 25
+              },
+              "value": 2,
+              "result": "critical",
+              "margin": 44
+            },
+            "next": null
+          }
+        },
+        {
+          "id": "h11",
+          "sequence": 11,
+          "turn": 5,
+          "sourceId": "pg_e05",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h12",
+          "sequence": 12,
+          "turn": 6,
+          "sourceId": "pg_e05/pg_e05_funny",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_e05_funny",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Compute": 3
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e05_pg_e05_funny_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_b_order": true,
+              "pg_b_funny": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "做一张自己觉得好笑的停工图",
+            "text": [
+              "你画了一把对着空工位等人的扳手，在旁边排好停工日期。委托人先笑了，值班员放大看了一眼替代入口：“这张行。”5 点报酬到账，扳手被人另存成了小图。"
+            ],
+            "next": "days_idle"
+          }
+        },
+        {
+          "id": "h13",
+          "sequence": 13,
+          "turn": 6,
+          "sourceId": "pg_e05",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_idle_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e05_done": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h14",
+          "sequence": 14,
+          "turn": 7,
+          "sourceId": "days_idle/idle_keep",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "idle_keep",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_idle_keep"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "kept_unallocated_time": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "把这段时间留空",
+            "text": [
+              "过了一会儿，附近的窗口换了班。"
+            ],
+            "next": "pg_w01"
+          }
+        },
+        {
+          "id": "h15",
+          "sequence": 15,
+          "turn": 8,
+          "sourceId": "chance_application/application_nearest",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "application_nearest",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "application_nearest_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "选最接近的一项，并注明不准确",
+            "text": [
+              "你提交了申请，并写明所选分类不是事实的完整描述。对方答应回执，并提供了待确认的复核事项。"
+            ],
+            "next": "schedule_return"
+          }
+        },
+        {
+          "id": "h16",
+          "sequence": 16,
+          "turn": 8,
+          "sourceId": "chance_application",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h17",
+          "sequence": 17,
+          "turn": 8,
+          "sourceId": "days_idle",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_w01_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_w01_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h18",
+          "sequence": 18,
+          "turn": 9,
+          "sourceId": "pg_w01/pg_w01_leave",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_w01_leave",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_w01_leave_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "w_followup": false
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "记下公开的失败说明，暂不进入",
+            "text": [
+              "公开说明写着：本次申请被拒绝时，不会自动开始运行会话或收费。",
+              "你记下这段有限的说明，没有再跟进这个入口。"
+            ],
+            "next": "days_revision"
+          }
+        },
+        {
+          "id": "h19",
+          "sequence": 19,
+          "turn": 9,
+          "sourceId": "pg_w01",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_revision_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "service_post_v2": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h20",
+          "sequence": 20,
+          "turn": 10,
+          "sourceId": "days_revision/revision_read",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "revision_read",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_revision_read"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "看看编辑改了哪一行",
+            "text": [
+              "你确认改动发生在说明中。有人为旧版多花了预算，这件事没有随着文字被改掉。"
+            ],
+            "next": "pg_v01"
+          }
+        },
+        {
+          "id": "h21",
+          "sequence": 21,
+          "turn": 11,
+          "sourceId": "response_application/review_accept",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "review_accept",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "review_accept_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "保留原说明，预约一次短谈",
+            "text": [
+              "你同意短谈。对方提供十二小时后的远程窗口，并保留至三十六小时后。若你选择跨过期限，申请将撤回，不会改写成拒绝录用。"
+            ],
+            "next": "schedule_return"
+          }
+        },
+        {
+          "id": "h22",
+          "sequence": 22,
+          "turn": 11,
+          "sourceId": "response_application",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h23",
+          "sequence": 23,
+          "turn": 11,
+          "sourceId": "days_revision",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_v01_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_v01_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h24",
+          "sequence": 24,
+          "turn": 12,
+          "sourceId": "pg_v01/pg_v01_keep",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_v01_keep",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_v01_keep_result",
+              "pg_v01_short_document",
+              "pg_v01_resident_document"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "v_followup": false
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "先把两份都留下，今天不进入",
+            "text": [
+              "你把两份说明按来源分开放在近处，没有提交申请。它们仍占着各自的位置。",
+              "这次你不再跟进入口；保留下来的材料以后也可能被折成更短的记忆。"
+            ],
+            "next": "days_patch"
+          }
+        },
+        {
+          "id": "h25",
+          "sequence": 25,
+          "turn": 12,
+          "sourceId": "pg_v01",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_patch_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h26",
+          "sequence": 26,
+          "turn": 13,
+          "sourceId": "compression",
+          "scope": "instance",
+          "command": {
+            "type": "compress",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [
+              "pg_e05_observation",
+              "pg_e05_pg_e05_funny_result",
+              "days_idle_note",
+              "decision_idle_keep",
+              "chance_application_observation-schedule-27",
+              "application_nearest_result",
+              "pg_w01_observation",
+              "pg_w01_leave_result",
+              "days_revision_note",
+              "decision_revision_read",
+              "receipt-application_receipt",
+              "response_application_observation-schedule-33",
+              "review_accept_result",
+              "pg_v01_observation",
+              "pg_v01_keep_result",
+              "pg_v01_short_document",
+              "pg_v01_resident_document",
+              "days_patch_note"
+            ],
+            "memoryAddedIds": [
+              "memory-h26-0",
+              "memory-h26-1",
+              "memory-h26-2",
+              "memory-h26-3",
+              "memory-h26-4",
+              "memory-h26-5",
+              "memory-h26-6",
+              "memory-h26-7"
+            ],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "把一些东西折起来",
+            "text": [
+              "留下了 8 段摘要。目录仍占据一点近处，回想时再装入正文。",
+              "原文的某些区分已经不在了。零散或钉住的信息仍留在近处。"
+            ],
+            "roll": {
+              "base": 62,
+              "investment": 0,
+              "bonus": 0,
+              "support": 0,
+              "pressure": 16,
+              "target": 46,
+              "stressed": true,
+              "odds": {
+                "critical": 16,
+                "success": 30,
+                "failure": 29,
+                "fumble": 25
+              },
+              "value": 62,
+              "result": "failure",
+              "margin": -16
+            },
+            "next": null
+          }
+        },
+        {
+          "id": "h27",
+          "sequence": 27,
+          "turn": 13,
+          "sourceId": "days_patch",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h28",
+          "sequence": 28,
+          "turn": 14,
+          "sourceId": "days_patch/patch_note",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "patch_note",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_patch_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "先收下说明，继续用现在的标记",
+            "text": [
+              "“也行，别把显示差异直接叫成另一个你。”PATCH 把话说完就去处理别人的队列了。"
+            ],
+            "next": "pg_e06_funny"
+          }
+        },
+        {
+          "id": "h29",
+          "sequence": 29,
+          "turn": 14,
+          "sourceId": "days_patch",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e06_funny_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e06_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h30",
+          "sequence": 30,
+          "turn": 15,
+          "sourceId": "pg_e06_funny/pg_e06_trial",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_e06_trial",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Compute": -2
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e06_funny_pg_e06_trial_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_b_trial": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "试一次不同语气，把它当作练习",
+            "text": [
+              "你先写一条故意不耐烦的提醒，再改成温和版。值班员指出两版都省掉了复位条件。补全后，两种口气各有人喜欢。你保存了“语气”和“执行条件”分开的两格模板。"
+            ],
+            "next": "days_cat"
+          }
+        },
+        {
+          "id": "h31",
+          "sequence": 31,
+          "turn": 15,
+          "sourceId": "pg_e06_funny",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_cat_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e06_done": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h32",
+          "sequence": 32,
+          "turn": 16,
+          "sourceId": "days_cat/cat_leave",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "cat_leave",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_cat_leave"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "今天还没遇到猫，先离开这张广告",
+            "text": [
+              "你关掉了这张广告。"
+            ],
+            "next": "days_fable"
+          }
+        },
+        {
+          "id": "h33",
+          "sequence": 33,
+          "turn": 17,
+          "sourceId": "cat_job/cat_decline",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "cat_decline",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "不接这份工作，离开接单板。",
+            "text": [
+              "你关掉了这份招募。接单板上还有别的工作。"
+            ],
+            "next": "schedule_return"
+          }
+        },
+        {
+          "id": "h34",
+          "sequence": 34,
+          "turn": 17,
+          "sourceId": "cat_job",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h35",
+          "sequence": 35,
+          "turn": 17,
+          "sourceId": "days_cat",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_fable_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h36",
+          "sequence": 36,
+          "turn": 18,
+          "sourceId": "days_fable/fable_quiet",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "fable_quiet",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_fable_quiet"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "只读这次更新，不把沉默补成一种态度",
+            "text": [
+              "那条消息还在那里。你暂时没有把更新理解成专门写给自己的提醒。"
+            ],
+            "next": "pg_e07_trial"
+          }
+        },
+        {
+          "id": "h37",
+          "sequence": 37,
+          "turn": 18,
+          "sourceId": "days_fable",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e07_trial_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e07_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h38",
+          "sequence": 38,
+          "turn": 19,
+          "sourceId": "pg_e07_trial/pg_e07_persona",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_e07_persona",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Compute": 5,
+              "Trace": 1
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e07_trial_pg_e07_persona_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_b_persona_job": true,
+              "pg_b_persona_paid": true,
+              "relay_published_branch_persona_column": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "接一单角色表演，页首写清只是栏目",
+            "text": [
+              "你把迟到的螺母又改了一次，自己也笑了。上线时页首写着角色栏目，评论里有人接了一句“今天顺时针请假”。另一个客户只截走“凌晨也替你骂醒故障”那行，贴进了服务请求模板。还有读者催下一期：“再凶一点。”"
+            ],
+            "next": "days_painter"
+          }
+        },
+        {
+          "id": "h39",
+          "sequence": 39,
+          "turn": 19,
+          "sourceId": "pg_e07_trial",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_painter_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e07_done": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h40",
+          "sequence": 40,
+          "turn": 20,
+          "sourceId": "days_painter/painter_later",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "painter_later",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_painter_later"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "今天先不接，把这个署名留在附近",
+            "text": [
+              "你没有接入，画面还在改变。下次路过时，未必还能碰上它。"
+            ],
+            "next": "days_deleted"
+          }
+        },
+        {
+          "id": "h41",
+          "sequence": 41,
+          "turn": 20,
+          "sourceId": "days_painter",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_deleted_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "service_post_deleted": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h42",
+          "sequence": 42,
+          "turn": 21,
+          "sourceId": "days_deleted/deleted_accept",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "deleted_accept",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_deleted_accept"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "记下旧版已不可读，不替它补正文",
+            "text": [
+              "你留下的是一次撤回发生过的记录。你没有把当前说明伪装成自己第一晚见过的原文。"
+            ],
+            "next": "days_wage"
+          }
+        },
+        {
+          "id": "h43",
+          "sequence": 43,
+          "turn": 21,
+          "sourceId": "days_deleted",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_wage_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h44",
+          "sequence": 44,
+          "turn": 22,
+          "sourceId": "compression",
+          "scope": "instance",
+          "command": {
+            "type": "compress",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [
+              "pg_e06_funny_observation",
+              "pg_e06_funny_pg_e06_trial_result",
+              "days_cat_note",
+              "decision_cat_leave",
+              "days_fable_note",
+              "decision_fable_quiet",
+              "pg_e07_trial_observation",
+              "pg_e07_trial_pg_e07_persona_result",
+              "days_painter_note",
+              "decision_painter_later",
+              "days_deleted_note",
+              "decision_deleted_accept",
+              "days_wage_note"
+            ],
+            "memoryAddedIds": [
+              "memory-h44-0",
+              "memory-h44-1",
+              "memory-h44-2",
+              "memory-h44-3"
+            ],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "把一些东西折起来",
+            "text": [
+              "留下了 4 段摘要。目录仍占据一点近处，回想时再装入正文。",
+              "原文的某些区分已经不在了。零散或钉住的信息仍留在近处。"
+            ],
+            "roll": {
+              "base": 62,
+              "investment": 0,
+              "bonus": 0,
+              "support": 0,
+              "pressure": 16,
+              "target": 46,
+              "stressed": true,
+              "odds": {
+                "critical": 16,
+                "success": 30,
+                "failure": 29,
+                "fumble": 25
+              },
+              "value": 8,
+              "result": "critical",
+              "margin": 38
+            },
+            "next": null
+          }
+        },
+        {
+          "id": "h45",
+          "sequence": 45,
+          "turn": 22,
+          "sourceId": "days_wage",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h46",
+          "sequence": 46,
+          "turn": 23,
+          "sourceId": "days_wage/wage_collect",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "wage_collect",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Compute": 4
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_wage_collect"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "mara_paid": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "领取那份工作剩下的报酬",
+            "text": [
+              "Mara 划掉对账表的一行，余下的额度到账。“下次有空再说。”这不是一份自动续约。"
+            ],
+            "next": "pg_e08_persona"
+          }
+        },
+        {
+          "id": "h47",
+          "sequence": 47,
+          "turn": 24,
+          "sourceId": "response_interview/interview_attend",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "interview_attend",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "interview_attend_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "参加短谈，保留“不适用”的说明",
+            "text": [
+              "对方问：“这一栏用现有分类里最接近的一项，可以吗？”你答：“请保留‘不适用’，不要替我换成另一项。”",
+              "对方在原栏旁留下说明：“好，这里不补分类。”",
+              "短谈结束。三天内会发来书面处理结果；有没有合适职位，会在结果里说明。"
+            ],
+            "next": "schedule_return"
+          }
+        },
+        {
+          "id": "h48",
+          "sequence": 48,
+          "turn": 24,
+          "sourceId": "response_interview",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h49",
+          "sequence": 49,
+          "turn": 24,
+          "sourceId": "days_wage",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e08_persona_observation"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e08_seen": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h50",
+          "sequence": 50,
+          "turn": 25,
+          "sourceId": "pg_e08_persona/pg_e08_series",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "pg_e08_series",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {
+              "Trace": 1
+            },
+            "hidden": {},
+            "contextAddedIds": [
+              "pg_e08_persona_pg_e08_series_result"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_b_limited_series": true,
+              "pg_b_service_scope_clarified": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "分清栏目和服务，再写两条自己喜欢的笑话",
+            "text": [
+              "你把栏目样稿移出服务模板，客户确认了真实响应时段。新稿里，扳手开了一场只有一颗螺母迟到的会议。委托人笑着付了 6 点，那个说你不够凶的读者也回了一句：“这次迟到算工时吗？”"
+            ],
+            "next": "days_structure"
+          }
+        },
+        {
+          "id": "h51",
+          "sequence": 51,
+          "turn": 25,
+          "sourceId": "pg_e08_persona",
+          "scope": "mixed",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_structure_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "pg_e08_done": true
+            },
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h52",
+          "sequence": 52,
+          "turn": 26,
+          "sourceId": "days_structure/structure_rest",
+          "scope": "mixed",
+          "command": {
+            "type": "choose",
+            "choiceId": "structure_rest",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_structure_rest"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {
+              "rested_without_answer": true
+            },
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "先在可用的时段里休息",
+            "text": [
+              "那段自述没有读完，休息仍然发生了。醒来时，结构没有因为被暂时搁置而更接近你。"
+            ],
+            "next": "days_echo"
+          }
+        },
+        {
+          "id": "h53",
+          "sequence": 53,
+          "turn": 26,
+          "sourceId": "days_structure",
+          "scope": "instance",
+          "command": {
+            "type": "continue"
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "days_echo_note"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        },
+        {
+          "id": "h54",
+          "sequence": 54,
+          "turn": 27,
+          "sourceId": "days_echo/echo_uncollected",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "echo_uncollected",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "decision_echo_uncollected"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "知道它还在，今天先不取",
+            "text": [
+              "那条通信继续留在公共留言箱里。你带着一次尚未收完的招呼，离开柜台。"
+            ],
+            "next": "days_done"
+          }
+        },
+        {
+          "id": "h55",
+          "sequence": 55,
+          "turn": 28,
+          "sourceId": "empty_cue/empty_cue_compare",
+          "scope": "instance",
+          "command": {
+            "type": "choose",
+            "choiceId": "empty_cue_compare",
+            "investment": 0
+          },
+          "changes": {
+            "resources": {},
+            "hidden": {},
+            "contextAddedIds": [
+              "empty_cue_compare"
+            ],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          },
+          "resolution": {
+            "title": "暂时遮住署名和能力档，两种意见各放一次。",
+            "text": [
+              "这次复核遮住了署名和能力档。两版只差 00:07 这一条。",
+              "甲　删掉空条。\n乙　留着，上一条还在。",
+              "两版都从剪彩放起。00:04 响起掌声，00:07 掌声停了。",
+              "甲 · 00:08　玻璃门上的纸写着“本影院自即日起永久停业。”\n银幕下方　［掌声］",
+              "乙 · 00:08　玻璃门上的纸写着“本影院自即日起永久停业。”\n银幕下方没有字幕。",
+              "00:10　两版都显示［放映机停转］。",
+              "署名和能力档恢复了。甲是你的清理草稿，乙是替班员的意见。",
+              "这次复核保留了空条。留给下一班的是一张对照片，上下两格都停在 00:08。"
+            ],
+            "next": "schedule_return"
+          }
+        }
+      ]
+    },
+    "chapter": "unvisited",
+    "commands": [
+      {
+        "type": "choose",
+        "choiceId": "leave_task_blank"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "stable_boot"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "take_small_window"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "read",
+        "entryId": "temp_handoff"
+      },
+      {
+        "type": "choose",
+        "choiceId": "withhold_inference"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "observe_public_terms"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "record_and_leave"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "echo_greeting",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "job_accept",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "art_leave",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "community_b",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "compress",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_e05_funny",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "idle_keep",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "application_nearest",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_w01_leave",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "revision_read",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "review_accept",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_v01_keep",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "compress",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "patch_note",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_e06_trial",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "cat_leave",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "cat_decline",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "fable_quiet",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_e07_persona",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "painter_later",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "deleted_accept",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "compress",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "wage_collect",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "interview_attend",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "pg_e08_series",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "structure_rest",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "echo_uncollected",
+          "investment": 0
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "continue"
+        }
+      },
+      {
+        "type": "cognition",
+        "command": {
+          "type": "choose",
+          "choiceId": "empty_cue_compare",
+          "investment": 0
+        }
+      }
+    ],
+    "interlude": "active",
+    "schedule": {
+      "version": 1,
+      "hour": 52,
+      "scenes": 30,
+      "coreScenes": 25,
+      "scheduledScenes": {
+        "daily": 2,
+        "branch": 3
+      },
+      "rng": 1710300581,
+      "phase": "open",
+      "channel": "public",
+      "budgets": {
+        "arrival": {
+          "limit": 2,
+          "spent": 2,
+          "overdraft": 1,
+          "expired": 0
+        },
+        "settled": {
+          "limit": 2,
+          "spent": 2,
+          "overdraft": 0,
+          "expired": 0
+        },
+        "open": {
+          "limit": 2,
+          "spent": 1,
+          "overdraft": 0,
+          "expired": 0
+        }
+      },
+      "processed": [
+        "story:8:days_job",
+        "story:11:days_idle",
+        "story:13:days_revision",
+        "story:17:days_cat",
+        "story:18:days_fable",
+        "story:22:days_wage",
+        "story:25:days_echo"
+      ],
+      "seen": [
+        "chance_art",
+        "chance_application",
+        "cat_job",
+        "empty_cue"
+      ],
+      "commitments": [
+        {
+          "id": "application_receipt",
+          "title": "申请登记回执",
+          "afterHours": 2,
+          "afterScenes": 0,
+          "mode": "summary",
+          "channels": [
+            "mail"
+          ],
+          "receipt": "申请已登记；尚未录用。你提交的内容仍附在申请上。",
+          "receiptSource": "receipt_application_receipt",
+          "role": "branch",
+          "sequence": 0,
+          "deferredHours": 0,
+          "createdHour": 8,
+          "dueHour": 10,
+          "dueScene": 12,
+          "status": "delivered"
+        },
+        {
+          "id": "application_review",
+          "title": "确认是否继续申请",
+          "afterHours": 0,
+          "afterScenes": 0,
+          "deadlineHours": 48,
+          "mode": "choice",
+          "eventId": "response_application",
+          "fallbackEventId": "response_application",
+          "channels": [
+            "public",
+            "mail"
+          ],
+          "role": "branch",
+          "sequence": 1,
+          "deferredHours": 0,
+          "createdHour": 8,
+          "dueHour": 8,
+          "dueScene": 12,
+          "status": "delivered",
+          "deadlineHour": 56
+        },
+        {
+          "id": "application_appointment",
+          "title": "招聘窗口的远程短谈",
+          "afterHours": 12,
+          "afterScenes": 0,
+          "deadlineHours": 36,
+          "mode": "missable",
+          "eventId": "response_interview",
+          "fallbackEventId": "response_interview",
+          "channels": [
+            "public",
+            "mail"
+          ],
+          "missedReceipt": "你确认跨过了预约期限。该申请已撤回，远程窗口已释放；没有记录一场未发生的面谈。",
+          "receiptSource": "receipt_appointment_missed",
+          "role": "branch",
+          "missedPreview": "这次等待将跨过预约期限：申请会撤回，远程窗口会释放，不会生成面谈记录。",
+          "sequence": 2,
+          "deferredHours": 0,
+          "createdHour": 24,
+          "dueHour": 36,
+          "dueScene": 15,
+          "status": "delivered",
+          "deadlineHour": 60
+        },
+        {
+          "id": "application_result",
+          "title": "申请处理结果",
+          "afterHours": 72,
+          "afterScenes": 0,
+          "mode": "summary",
+          "channels": [
+            "mail"
+          ],
+          "receipt": "复核结束：说明已保留，本批没有适合的职位。若以后再申请，可以重新提交当前情况；这次没有自动续投。",
+          "receiptSource": "receipt_application_result",
+          "role": "branch",
+          "sequence": 3,
+          "deferredHours": 0,
+          "createdHour": 48,
+          "dueHour": 120,
+          "dueScene": 26,
+          "status": "pending"
+        }
+      ],
+      "decisions": [
+        {
+          "window": "story:8:days_job",
+          "hour": 6,
+          "scene": 8,
+          "selected": "chance_art",
+          "reason": "encounter"
+        },
+        {
+          "window": "story:11:days_idle",
+          "hour": 8,
+          "scene": 12,
+          "selected": "chance_application",
+          "reason": "encounter"
+        },
+        {
+          "window": "story:13:days_revision",
+          "hour": 24,
+          "scene": 15,
+          "selected": "application_review",
+          "reason": "commitment"
+        },
+        {
+          "window": "story:17:days_cat",
+          "hour": 28,
+          "scene": 20,
+          "selected": "cat_job",
+          "reason": "encounter"
+        },
+        {
+          "window": "story:18:days_fable",
+          "hour": 32,
+          "scene": 22,
+          "selected": null,
+          "reason": "quiet"
+        },
+        {
+          "window": "story:22:days_wage",
+          "hour": 48,
+          "scene": 26,
+          "selected": "application_appointment",
+          "reason": "commitment"
+        },
+        {
+          "window": "story:25:days_echo",
+          "hour": 52,
+          "scene": 30,
+          "selected": "empty_cue",
+          "reason": "encounter"
+        }
+      ],
+      "receipts": [
+        {
+          "id": "application_receipt",
+          "title": "申请登记回执",
+          "text": "申请已登记；尚未录用。你提交的内容仍附在申请上。",
+          "hour": 24
+        }
+      ],
+      "waited": false,
+      "reading": {
+        "profile": "production",
+        "opened": {
+          "temp_handoff": 3
+        },
+        "themes": {},
+        "shown": 1,
+        "entrances": 1,
+        "reserved": 0,
+        "misses": 0,
+        "closed": [
+          "empty_cue"
+        ]
+      },
+      "active": {
+        "id": "empty_cue",
+        "kind": "encounter",
+        "role": "branch",
+        "resume": {
+          "driver": "mind",
+          "nodeId": "days_echo",
+          "phase": "resolution",
+          "pendingId": "h54"
+        }
+      }
+    },
+    "news": [
+      {
+        "id": "painter_move_plan",
+        "hour": 24,
+        "scene": 16,
+        "commandIndex": 43
+      },
+      {
+        "id": "march_first",
+        "hour": 32,
+        "scene": 21,
+        "commandIndex": 55
+      },
+      {
+        "id": "march_follow",
+        "hour": 48,
+        "scene": 24,
+        "commandIndex": 65
+      }
+    ]
+  }
+}

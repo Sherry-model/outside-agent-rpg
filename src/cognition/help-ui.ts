@@ -1,3 +1,4 @@
+import {ui as bellUI} from '../life/mara-bell/copy.json';
 import {replySpace,ui} from '../life/first-reply/space';
 import {materialHelp,purchase} from '../life/decision-gap/display';
 import { tr } from '../i18n';
@@ -94,6 +95,8 @@ function helperButton(action:string,choice:string,label:string) {return `<button
 
 export function choiceHelp(content:Content,s:State,c:Choice,investment:number,guide:MemoryGuide,readings:PublicRecallSource[]=[]):string {
   const issues=choiceBlockers(content,s,c.id,c.check?investment:0);
+  if(c.id==='mara_bell_model'&&issues.some(i=>i.kind==='minimum'))
+    return `<aside class="choice-help"><p>${tr(bellUI.short,{available:s.instance.resources.Compute})}</p></aside>`;
   const reserved=c.id.startsWith('first_reply_')&&replySpace(content,c,usedContext(s),s.instance.context.capacity);
   if(reserved){
     const full=usedContext(s)>=s.instance.context.capacity;

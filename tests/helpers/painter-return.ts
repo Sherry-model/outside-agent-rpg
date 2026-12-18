@@ -1,3 +1,4 @@
+import {due} from '../../src/life/scheduler/engine';
 import {createLife,step} from '../../src/life/engine';
 import {baseStory,nextCommand,nodeId} from './scheduler';
 import {painterOffer} from '../../src/life/painter-life/integration';
@@ -13,7 +14,7 @@ export function drivePainter(life:Life,stop:(life:Life)=>boolean){
   if(!command)throw Error('Route ended before target');life=step(baseStory,life,command);
  }throw Error('Painter route exceeded bound');
 }
-export function offer(seed=17){return drivePainter(createLife(baseStory,seed),l=>painterOffer(l)&&safeToRespond(l));}
+export function offer(seed=17){return drivePainter(createLife(baseStory,seed),l=>painterOffer(l)&&safeToRespond(l)&&!due(l.schedule!).some(p=>p.mode!=='summary'));}
 export function sync(seed=17){let life=step(baseStory,offer(seed),{type:'invitation',response:'accept'});return step(baseStory,life,{type:'respond',promiseId:'painter_sync'});}
 export function revisit(start:Life){
  let life=start,before=start;

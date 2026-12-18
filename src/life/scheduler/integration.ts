@@ -136,7 +136,7 @@ export function intercept(life:Life,command:LifeCommand):boolean {
   advanceClock(s,spec.hours);const from=s.receipts.length;settleSummaries(s);receipts(life,from);
   const action=node==='days_idle' && life.mind.history.find(h=>h.id===life.mind.instance.pendingId)?.command;
   const deferIdle=life.contentVersion==='0.18.0' && !!action && action.type==='choose' && action.choiceId==='idle_keep';
-  const selected=windowDecision(s,manifest,`story:${s.coreScenes}:${node}`,spec,life.mind.world.flags,true,readingWindow(life),deferIdle);
+  const selected=windowDecision(s,manifest,`story:${s.coreScenes}:${node}`,spec,life.mind.world.flags,true,readingWindow(life),deferIdle,node);
   if(!selected)return false;
   start(life,selected,driver);return true;
 }

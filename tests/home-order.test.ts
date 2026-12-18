@@ -89,11 +89,11 @@ test('full order chat permits leaving and resumes after actual compression witho
   }finally{setLocale(old)}
 });
 test('home order and sixth question share the two entrance budget in either order',()=>{
-  for(const seed of [35,37]){
+  for(const seed of [43,37]){
     const l=run(seed,'both');
     const r=l.schedule!.reading!;
     assert.equal(r.entrances,2);assert.equal(r.shown,2);
-    assert.deepEqual(r.closed,seed===35?['sixth_question','home_order']:['home_order','sixth_question']);
+    assert.deepEqual(r.closed,seed===43?['sixth_question','home_order']:['home_order','sixth_question']);
     assert.deepEqual(reload(l),l);
   }
 });

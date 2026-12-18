@@ -118,7 +118,7 @@ test('full Context leaves the exit usable, actual compression restores the other
   for(const k of Object.keys(event.choices))assert.equal(choose(low,k).state.resources.Compute,1);
 });
 test('two reading offers share the public budget',()=>{
-  const both=journey(35,'both');reload(both);
+  const both=journey(43,'both');reload(both);
   assert.deepEqual(both.schedule!.reading!.closed.slice().sort(),['empty_cue','home_order']);
   assert.equal(both.schedule!.reading!.entrances,2);
 });

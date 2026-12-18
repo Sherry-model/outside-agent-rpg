@@ -1,3 +1,5 @@
+import {wageOpening} from '../life/mara-bell/opening';
+import {ui as bellUI} from '../life/mara-bell/copy.json';
 import {cueEntry,cueOpening,cueResult} from '../life/empty-cue/presentation';
 import {choiceHint,purchase,quoteOpening,quotePage} from '../life/decision-gap/display';
 import {copy,wording,resultLine} from '../i18n/polish';
@@ -89,7 +91,7 @@ export function mount(host?: Host) {
   }
   function terminal() {
     const node = currentNode(content, state), result = visibleResult();
-    const opening=quotePage(node.id)?quoteOpening(node.text):applicationOpening(node.id,node.text);
+    const opening=node.id==='days_wage'?wageOpening(state,node.text):quotePage(node.id)?quoteOpening(node.text):applicationOpening(node.id,node.text);
     const full = loadPercent(state) >= 100;
     const newsIds = new Set(node.receive ?? []);
     const currentNews = state.instance.context.items.filter(i => newsIds.has(i.id));
@@ -102,7 +104,7 @@ export function mount(host?: Host) {
     } else {
       const compressible = !canCompress(state,content);
       const needsInvestment = node.choices.some(c => c.check);
-      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p><button class="text-button" data-view="context">${tr("先整理近处")}</button>` : ''}</section><div class="choices">${node.choices.map((c, index) => {
+      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p><button class="text-button" data-view="context">${tr("先整理近处")}</button>` : ''}</section><div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
         return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${reason||(node.id!=='home_order'&&c.hint)?`<small>${tr(reason?'未满足':choiceHint(state,c))}</small>`:''}</span></button>${choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
       }).join('')}</div>`;
@@ -226,8 +228,8 @@ export function mount(host?: Host) {
     if (view !== 'terminal') return;
     try {
       if (event.key === 'Enter' && state.instance.phase === 'resolution') { event.preventDefault(); action('continue'); }
-      const soupExit = event.key === '5' && state.instance.nodeId.startsWith('soup_');
-      if ((/^[1-4]$/.test(event.key) || soupExit) && state.instance.phase === 'event') {
+      const fifthExit = event.key === '5' && (state.instance.nodeId.startsWith('soup_') || state.instance.nodeId==='mara_bell');
+      if ((/^[1-4]$/.test(event.key) || fifthExit) && state.instance.phase === 'event') {
         const c = currentNode(content, state).choices[Number(event.key) - 1];
         if (c && !choiceBlockers(content,state,c.id,c.check?investment:0).length) { event.preventDefault(); act({ type: 'choose', choiceId: c.id, investment: c.check ? investment : 0 }); }
       }

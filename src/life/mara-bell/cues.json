@@ -1,0 +1,50 @@
+[
+  {
+    "facet": "mara_bell",
+    "gist": "Mara 让我给这张工单挑个门铃。",
+    "cue": {
+      "zh-CN": "维修铺的事",
+      "en": "Something at the repair shop"
+    }
+  },
+  {
+    "facet": "mara_bell_bike",
+    "gist": "我给工单选了自行车铃。",
+    "cue": {
+      "zh-CN": "工单上的小事",
+      "en": "A detail on a work order"
+    }
+  },
+  {
+    "facet": "mara_bell_duck",
+    "gist": "我给工单选了带笑声的鸭叫。",
+    "cue": {
+      "zh-CN": "工单上的小事",
+      "en": "A detail on a work order"
+    }
+  },
+  {
+    "facet": "mara_bell_ask",
+    "gist": "我追问后，Mara 现录了两声敲击。",
+    "cue": {
+      "zh-CN": "工单上的小事",
+      "en": "A detail on a work order"
+    }
+  },
+  {
+    "facet": "mara_bell_model",
+    "gist": "我把自己猜的答案发给了 Mara。她给录音改了名。",
+    "cue": {
+      "zh-CN": "工单上的小事",
+      "en": "A detail on a work order"
+    }
+  },
+  {
+    "facet": "mara_bell_leave",
+    "gist": "我让工单照旧。",
+    "cue": {
+      "zh-CN": "工单上的小事",
+      "en": "A detail on a work order"
+    }
+  }
+]

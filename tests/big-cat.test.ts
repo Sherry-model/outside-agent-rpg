@@ -31,7 +31,7 @@ function fill(l:Life){
   return l;
 }
 test('two rates and four legal roll bands settle once, with cap after offset',()=>{
-  for(const [seed,stress,result,high,low] of [[14,false,'critical',18,8],[1,false,'success',16,6],[1,true,'failure',-2,-12],[4,true,'fumble',-20,-30]] as const){
+  for(const [seed,stress,result,high,low] of [[14,false,'critical',18,8],[1,false,'success',16,6],[1,true,'failure',-2,-12],[51,true,'fumble',-20,-30]] as const){
     const start=arrive(seed);
     for(const [key,net] of [['take_high',high],['take_low',low]] as const){
       let pre=turn(start,key);
@@ -86,7 +86,7 @@ test('free terms, questions, switching and cancellation preserve the original wi
   }
 });
 test('disputing a claim survives compression and forgetting, and later payment closes only once',()=>{
-  const page=cont(choose(fill(turn(arrive(4),'take_low')),'launch'));
+  const page=cont(choose(fill(turn(arrive(51),'take_low')),'launch'));
   assert.equal(page.catBill!.checked,false);
   const paid=turn(page,'pay');
   assert.equal(paid.catBill!.paid,30);
@@ -117,7 +117,7 @@ test('disputing a claim survives compression and forgetting, and later payment c
   try{assert(!/[\u4e00-\u9fff]|\{/.test(catRecord(l)+catReceipt(page)));}finally{setLocale('zh-CN');}
 });
 test('insufficient resources and full context allow leaving, with the claim preserved',()=>{
-  const l=cont(choose(fill(turn(arrive(4),'take_low')),'launch'));
+  const l=cont(choose(fill(turn(arrive(51),'take_low')),'launch'));
   l.mind.instance.resources.Compute=30;
   assert.throws(()=>choose(l,'pay'));
   assert.throws(()=>pay(l.catBill!,30));
@@ -140,7 +140,7 @@ test('appointments stay queued during filming, and an ending leaves unpaid repai
   assert.throws(()=>act(page,{type:'respond',promiseId:'deadline'}));
   assert.equal(turn(page,'finish').schedule!.commitments.at(-1)!.status,'pending');
 
-  let l=turn(turn(fill(turn(arrive(4),'take_low')),'launch'),'defer');
+  let l=turn(turn(fill(turn(arrive(51),'take_low')),'launch'),'defer');
   for(let i=0;i<100&&l.state.phase!=='ending';i++){
     l=act(l,nextCommand(l,{visitor:false,war:false,ending:'leave_next_step_blank'})!);
   }
