@@ -1,3 +1,4 @@
+import {mara} from './polish-1219.json';
 import {getLocale,t} from './index';
 import copy from './four-polish.json';
 import original from '../life/decision-gap/copy.json';
@@ -27,7 +28,7 @@ export function resultLine(line:string,entry?:HistoryEntry){
     return match?retainedText(line):line;
   // This choice has no costs or other grants. A zero change is omitted by record().
   const received=entry.changes.resources.Compute??0;
-  return wording(match.display,{settlement:wording(copy.mara.actual,{received,excluded:8-received})});
+  return wording(match.display,{settlement:received===8?wording(mara.actualFull):wording(copy.mara.actual,{received,excluded:8-received})});
 }
 export function pendingTitle(p:{id:string;title:string}){
   return p.id==='gap_return'?wording(copy.gap.pending):p.title;

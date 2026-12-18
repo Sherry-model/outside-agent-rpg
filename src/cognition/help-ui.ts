@@ -99,12 +99,13 @@ export function choiceHelp(content:Content,s:State,c:Choice,investment:number,gu
     return `<aside class="choice-help"><p>${tr(bellUI.short,{available:s.instance.resources.Compute})}</p></aside>`;
   const reserved=c.id.startsWith('first_reply_')&&replySpace(content,c,usedContext(s),s.instance.context.capacity);
   if(reserved){
-    const full=usedContext(s)>=s.instance.context.capacity;
+    // Suspension is the first option and needs more room than either online choice.
+    const organize=c.id==='first_reply_suspend'||c.id==='first_reply_accept';
     const short=c.minCompute&&s.instance.resources.Compute<c.minCompute;
     if(!short&&!reserved.missing)return '';
     const shortHint=short&&choiceBlockers(content,s,'first_reply_suspend').length
       ?ui.shortOnly:ui.short;
-    return '<aside class="choice-help">'+(reserved.missing?`<p data-reply-space>${full?tr(ui.full)+' ':''}${tr(ui.load,reserved)}</p><button class="text-button" data-auto-compression="organize">${tr(ui.organize)}</button>`:'')+
+    return '<aside class="choice-help">'+(reserved.missing?`<p data-reply-space>${tr(ui.load,reserved)}</p>${organize?`<button class="text-button" data-auto-compression="organize">${tr(ui.organize)}</button>`:''}`:'')+
       (short?`<p>${tr(shortHint,{available:s.instance.resources.Compute})}</p>`:'')+'</aside>';
   }
   // A purchase card already displays the exact funding shortfall.

@@ -1,10 +1,14 @@
+import {choiceBlockers} from '../src/cognition/availability';
+import {first_reply as notices} from '../src/i18n/polish-1219.json';
+import {wording} from '../src/i18n/polish';
+import {replyAdvance} from '../src/life/first-reply/presentation';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {baseStory,nextCommand} from './helpers/scheduler';
 import {createLife,step} from '../src/life/engine';
 import {reportAvailable,soupAvailable,hasTableNote,tableNoteBlock} from '../src/life/scheduler/integration';
-import {soupTable} from '../src/life/scheduler/ui';
+import {afterSolution,tableFootnote,soupTable} from '../src/life/scheduler/ui';
 import {parseSave,createSave,SaveError} from '../src/life/saves';
 import {choiceHelp,MemoryGuide} from '../src/cognition/help-ui';
 import {contentFor} from '../src/life/content';
@@ -15,7 +19,7 @@ import type {SoupCard} from '../src/life/frame-soup/content';
 import copy from '../src/life/first-reply/copy.json';
 import {contextText,memoryText} from '../src/i18n/memory';
 import english from '../src/life/first-reply/en.json';
-import {t,setLocale} from '../src/i18n';
+import {t,tr,setLocale} from '../src/i18n';
 const act=(l:Life,c:LifeCommand)=>step(baseStory,l,c);
 const pick=(l:Life,choiceId:string)=>act(l,{type:'cognition',command:{type:'choose',choiceId,investment:0}});
 const next=(l:Life)=>act(l,{type:'cognition',command:{type:'continue'}});
@@ -189,4 +193,59 @@ test('low Compute suggests waking on the forward only when it fits',()=>{
       }
     }
   }finally{setLocale('zh-CN');}
+});
+
+test('the post and the after-solution aside point to the table only when relevant',()=>{
+  const early=createLife(baseStory,43);
+  assert.match(tableFootnote(early),/data-table-guide/);
+  assert.doesNotMatch(tableFootnote(first),/data-table-guide/);
+  for(const key of ['boot','orders','zero','full'] as const){
+    const start=card(first,key),heard=pick(start,'soup_'+key+'_heard');
+    assert.equal(afterSolution(start),'');
+    assert.equal(afterSolution(heard),'');
+    assert.equal(afterSolution(play(start,'soup_'+key+'_leave')),'');
+    const chat=next(heard),saved=structuredClone(chat);
+    assert.match(afterSolution(chat),/data-note-guide/);
+    assert.deepEqual(chat,saved);
+    assert.equal(afterSolution(pick(chat,'soup_'+key+'_chat_finish')),'');
+    chat.state.phase='ending';assert.equal(afterSolution(chat),'');
+  }
+  const declined=play(invite,'first_reply_decline');
+  assert.equal(afterSolution(play(card(declined,'full'),'soup_full_heard')),'');
+});
+
+test('invitation previews the two next actions without reserving them or changing eligibility',()=>{
+  const s=structuredClone(invite.mind),content=contentFor(invite.contentVersion);
+  const accept=content.nodes.find(n=>n.id==='first_reply')!.choices[0];
+  try{
+    for(const locale of ['zh-CN','en'] as const)for(const compute of [1,2])for(const free of [5,4,3,2,1,0,-1]){
+      setLocale(locale);s.instance.context.capacity=weight(s)+free;s.instance.resources.Compute=compute;
+      const before=structuredClone(s),info=replyAdvance(content,s,accept);
+      assert.deepEqual(s,before);
+      assert.equal(choiceBlockers(content,s,accept.id).length>0,free<2);
+      if(free<2||free>=5)assert.equal(info,undefined);
+      else{
+        const pair=compute<2?notices.low:free===4?notices.suspendOnly:notices.both;
+        assert.equal(info?.hint,wording(pair,{onlineMissing:4-free,suspendMissing:5-free}));
+        assert.match(info!.action,/data-auto-compression="organize"/);
+      }
+      if(free<2){
+        const help=choiceHelp(content,s,accept,0,new MemoryGuide());
+        assert(help.includes(tr(copy.groups.ui.load,{weight:2,missing:2-free})));
+      }
+    }
+  }finally{setLocale('zh-CN');}
+});
+
+test('waiting shares one organizer and keeps each actual shortfall',()=>{
+  const s=structuredClone(waiting.mind),content=contentFor(waiting.contentVersion);
+  const choices=content.nodes.find(n=>n.id===s.instance.nodeId)!.choices;
+  for(const free of [3,2,1,0,-1]){
+    s.instance.context.capacity=weight(s)+free;
+    const html=choices.map(c=>choiceHelp(content,s,c,0,new MemoryGuide()));
+    assert.equal(html.join('').split('data-auto-compression="organize"').length-1,Number(free<3));
+    for(const [i,n] of [3,2,2].entries())
+      assert.equal(html[i].includes(tr(copy.groups.ui.load,{weight:n,missing:n-free})),free<n);
+    assert.equal(html[3],'');
+  }
 });

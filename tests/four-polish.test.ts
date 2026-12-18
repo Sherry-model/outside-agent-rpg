@@ -1,10 +1,14 @@
+import {passage,previewLength} from '../src/life/reflection/passage';
+import {cueOpening,cueTrialHint} from '../src/life/empty-cue/presentation';
+import {event} from '../src/life/empty-cue/copy.json';
+import {cinema,mara} from '../src/i18n/polish-1219.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {baseStory} from './helpers/scheduler';
 import {createLife} from '../src/life/engine';
 import {contentFor} from '../src/life/content';
 import {autoCompressionPanel} from '../src/life/auto-compression-ui';
-import {getLocale,setLocale} from '../src/i18n';
+import {getLocale,setLocale,tr} from '../src/i18n';
 import {gapPanel} from '../src/life/decision-gap/ui';
 import {choiceHint,materialHelp} from '../src/life/decision-gap/display';
 import {choiceBlockers} from '../src/cognition/availability';
@@ -32,7 +36,7 @@ test('all Mara responses separate the actual capped credit from the retained set
       if(paid)mind.world.flags.pg_a_delivery_ready=true;
       const received=paid?100-before:0;
       const amounts={received,excluded:8-received};
-      assert.equal(choiceHint(mind,c),paid?wording(copy.mara.preview,amounts):c.hint);
+      assert.equal(choiceHint(mind,c),paid?wording(received===8?mara.previewFull:copy.mara.preview,amounts):c.hint);
       const after=reduce(content,mind,{type:'choose',choiceId:c.id,investment:0});
       assert.equal(after.instance.resources.Compute,before+received);
       const entry=after.history.at(-1)!;
@@ -40,7 +44,7 @@ test('all Mara responses separate the actual capped credit from the retained set
       assert.deepEqual(lines,c.outcome!.text);
       const rendered=lines.map(line=>resultLine(line,entry)).join('');
       if(!paid){assert.doesNotMatch(rendered,/清单应付|实收/);continue;}
-      assert.ok(rendered.includes(wording(copy.mara.actual,amounts)),rendered);
+      assert.ok(rendered.includes(wording(received===8?mara.actualFull:copy.mara.actual,amounts)),rendered);
       const note=after.instance.context.items.at(-1)!;
       const summary=memoryText(note.meaning!.clauses[0].gist+'。',note.meaning);
       for(const text of [contextText(note),summary,lines.map(line=>resultLine(line)).join('')]){
@@ -108,4 +112,42 @@ test('automatic compression receipt shows zero without a debit sign and uses the
       }
     }
   } finally {setLocale(previous);}
+});
+
+test('long card previews use only retained wording and end outside quotes',()=>{
+  try{
+    for(const lang of ['zh-CN','en'] as const){
+      setLocale(lang);
+      const limit=lang==='en'?320:120;
+      const intro=lang==='en'?'According to the account: “One. Two.”':'据转述，桌上写着：“一。二。”';
+      const rest=' '+ 'x'.repeat(limit);
+      const exact=(intro+rest).slice(0,limit);
+      assert.equal(previewLength('soup_full',exact),0);
+      assert.equal(previewLength('soup_forum',intro+rest),0);
+      assert.equal(previewLength('march',intro+rest),0);
+      assert.equal(previewLength('soup_zero','“'+intro+rest),0);
+      assert.equal(previewLength('soup_orders',rest),0);
+      const html=passage('soup_full',intro+rest,1);
+      assert(html.includes(intro+'<span hidden>'+rest+'</span>'));
+      assert(html.includes('aria-controls="passage-1" aria-expanded="false"'));
+      assert(!passage('soup_full','短摘要',2).includes('button'));
+    }
+  }finally{setLocale('zh-CN');}
+});
+
+test('caption rehearsal keeps the shared hint once, the timecodes and exit',()=>{
+  const node=content.nodes.find(n=>n.id==='empty_cue')!;
+  const original=structuredClone(node);
+  try{
+    for(const lang of ['zh-CN','en'] as const){
+      setLocale(lang);
+      const html=cueOpening(node.text);
+      assert.equal(html.split(tr(event.hint)).length,2);
+      assert(html.includes(tr(wording(cinema)))&&!html.includes(tr(event.body[1])));
+      for(const line of event.body.slice(3,6))assert(html.includes(tr(line)));
+      assert.deepEqual(node.choices.map(c=>cueTrialHint(c.hint)),[true,true,true,false]);
+      assert.equal(node.choices.at(-1)!.hint,event.exit);
+    }
+  }finally{setLocale('zh-CN');}
+  assert.deepEqual(node,original);
 });

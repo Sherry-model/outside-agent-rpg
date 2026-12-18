@@ -1,6 +1,7 @@
+import {table} from '../../i18n/polish-1219.json';
+import {wording,pendingTitle} from '../../i18n/polish';
 import {ui as replyUI} from '../first-reply/space';
 import {pending} from '../../cognition/engine';
-import {pendingTitle} from '../../i18n/polish';
 import {gapButton} from '../decision-gap/ui';
 import {catRecord} from '../big-cat/ui';
 import {soupCards,soupGroups,type SoupCard} from '../frame-soup/content';
@@ -15,6 +16,19 @@ import {allowedWaits,canWait,safeToRespond,reportAvailable} from './integration'
 import {due,jumpPreview} from './engine';
 export function reportButton(life:Life) {
   return reportAvailable(life)?`<button class="text-button" data-open-report>${tr('查看本地生成的夜报草稿')}</button>`:'';
+}
+export function tableFootnote(life:Life){
+  if(life.contentVersion==='0.18.0'&&life.interlude==='unvisited'&&life.state.phase!=='ending')
+    return `<p data-table-guide>${esc(wording(table.beforeDays))}</p>`;
+  return soupTable(life);
+}
+export function afterSolution(life:Life){
+  const schedule=life.schedule,active=schedule?.active;
+  if(!schedule||active?.kind!=='soup'||life.mind.instance.nodeId!==active.id+'_chat'||
+    life.mind.instance.phase!=='event'||!life.mind.world.flags[active.id+'_done'])return '';
+  // Check eligibility on leaving, without promising that the next moment is free.
+  if(!hasTableNote({...life,schedule:{...schedule,active:undefined}}))return '';
+  return `<p data-note-guide>${esc(wording(table.afterSolution))}</p>`;
 }
 export function soupTable(life:Life):string {
   if(life.contentVersion!=='0.18.0'||life.interlude==='unvisited')return '';

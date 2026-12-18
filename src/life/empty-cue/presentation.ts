@@ -1,3 +1,5 @@
+import {cinema} from '../../i18n/polish-1219.json';
+import {wording} from '../../i18n/polish';
 import {tr} from '../../i18n';
 import {readingHtml} from '../../i18n/reading';
 import floors from './floors.json';
@@ -22,10 +24,11 @@ export function handoffBody(body:string[],floor:number){
   }
   return html;
 }
+export const cueTrialHint=(hint?:string)=>hint===event.free;
 export const cueEntry=()=>tr(event.entry);
 const paragraph=(line:string)=>'<p>'+tr(line)+'</p>';
 export function cueOpening(lines:string[]){
-  return '<p class="order-hint">'+tr(event.hint)+'</p>'+lines.slice(0,3).map(paragraph).join('')+
+  return '<p class="order-hint">'+tr(event.hint)+'</p>'+paragraph(lines[0])+paragraph(wording(cinema))+paragraph(lines[2])+
     '<div class="cue-strip">'+lines.slice(3,6).map(paragraph).join('')+'</div>'+lines.slice(6).map(paragraph).join('');
 }
 export function cueResult(lines:string[]){

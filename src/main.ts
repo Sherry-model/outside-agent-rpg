@@ -13,7 +13,8 @@ import { storyForLife } from './life/endings';
 import {reflectionView,reflectionSnapshot} from './life/reflection';
 import {gapPanel} from './life/decision-gap/ui';
 import {catReceipt} from './life/big-cat/ui';
-import {SchedulePanel,SCHEDULE_SELECTOR} from './life/scheduler/ui';
+import {togglePassage} from './life/reflection/passage';
+import {afterSolution,SchedulePanel,SCHEDULE_SELECTOR} from './life/scheduler/ui';
 import {focusReadingStart} from './ui/reading-position';
 import {scheduled} from './life/scheduler/integration';
 import { getAvailability, getCheckTarget, availabilityIssues } from './engine/game';
@@ -218,6 +219,8 @@ function handleAction(action:string) {
 }
 app.addEventListener('click',event=>{
   if(episodeActive(life)&&!saveStore.blocked) return;
+  const toggle=(event.target as HTMLElement).closest<HTMLButtonElement>('[data-passage-toggle]');
+  if(toggle){togglePassage(toggle);return;}
   const target=(event.target as HTMLElement).closest<HTMLElement>('[data-locale], [data-action], [data-view], [data-choice], [data-mind-pin], [data-mind-recall], [data-mind-invest], [data-reading], [data-reading-section], [data-bookmark],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
   if(!target || !app.contains(target) || target instanceof HTMLButtonElement && target.disabled) return;
   event.preventDefault();
@@ -366,7 +369,7 @@ function showCurrent() {
     disposeChapter=mount({
       automation:{introduction:()=>autoCompressionIntroduction(life),panel:()=>autoCompressionPanel(life),notice:()=>autoCompressionNotice(life),snapshot:()=>autoCompressionSnapshot(life),onAction(target,root){const command=autoCompressionAction(life,target,root);if(command){life=step(story,life,command);state=life.state;}return life.mind;}},
       get content(){const base=contentFor(life.contentVersion);return life.contentVersion==='0.18.0'?sixthView(marchRoutes(painterRoutes(base,life.mind),life.mind),life):base;}, state:life.mind, turnOffset:state.turn,
-      ...(life.schedule?{scheduler:{receipt:()=>catReceipt(life)+gapPanel(life),continueLabel:()=>schedulePanel.continueLabel(life),render:()=>schedulePanel.render(life),notice:()=>schedulePanel.notice(life),onAction(target:HTMLElement){const command=schedulePanel.action(target,app);if(command){life=step(story,life,command);state=life.state;persist();}return life.mind;},snapshot:()=>({hour:life.schedule!.hour,pending:life.schedule!.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))})}}:{}),
+      ...(life.schedule?{scheduler:{receipt:()=>afterSolution(life)+catReceipt(life)+gapPanel(life),continueLabel:()=>schedulePanel.continueLabel(life),render:()=>schedulePanel.render(life),notice:()=>schedulePanel.notice(life),onAction(target:HTMLElement){const command=schedulePanel.action(target,app);if(command){life=step(story,life,command);state=life.state;persist();}return life.mind;},snapshot:()=>({hour:life.schedule!.hour,pending:life.schedule!.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))})}}:{}),
       episodeTitle:scheduled(life)?'生活的空档':life.interlude==='active'?'余下的三天':'画板旁的午后', returnLabel:life.interlude==='active'?'继续这段生活':'回到正式入口',
       ...(daysReading(life)?{reader:{
         sources:()=>recallSources(life),

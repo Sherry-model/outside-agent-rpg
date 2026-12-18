@@ -1,3 +1,4 @@
+import {mara} from '../../i18n/polish-1219.json';
 import type {Choice,State} from '../../cognition/types';
 import type {ChoiceBlocker} from '../../cognition/availability';
 import {usedContext} from '../../cognition/guidance';
@@ -21,7 +22,7 @@ export function choiceHint(s:State,choice:Choice){
   }
   if(/^pg_e04_(live|prepared|unprepared)$/.test(s.instance.nodeId)&&choice.outcome?.effects?.resources?.Compute===8){
     const received=Math.min(8,100-before);
-    return wording(copy.mara.preview,{received,excluded:8-received});
+    return received===8?wording(mara.previewFull):wording(copy.mara.preview,{received,excluded:8-received});
   }
   return choice.hint;
 }

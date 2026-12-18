@@ -1,0 +1,54 @@
+{
+  "first_reply": {
+    "suspendOnly": {
+      "zh": "现在可以答应。下一步若想免费挂起，还得腾出 {suspendMissing} 格。",
+      "en": "You can say yes now. To suspend for free on the next step, free up {suspendMissing} Context in Nearby."
+    },
+    "both": {
+      "zh": "现在可以答应。继续陪等前要先整理近处。保持在线还差 {onlineMissing} 格，免费挂起还差 {suspendMissing} 格。",
+      "en": "You can say yes now. Before you wait, make room in Nearby. You’re short by {onlineMissing} Context to stay online or {suspendMissing} to suspend for free."
+    },
+    "low": {
+      "zh": "现在可以答应。算力不够一直在线，下一步免费挂起还得在近处腾出 {suspendMissing} 格。",
+      "en": "You can say yes now. You don’t have enough Compute to stay online. Free up {suspendMissing} Context in Nearby to suspend for free on the next step."
+    },
+    "prepare": {
+      "zh": "先整理近处，再回这张留条",
+      "en": "Make room in Nearby and return to this note"
+    }
+  },
+  "table": {
+    "beforeDays": {
+      "zh": "进入「余下的三天」后，趁空档到「生活安排」里开一桌框架汤。",
+      "en": "Once you reach The Three Days Ahead, look for the Frame soup table in Life plans when you have a moment."
+    },
+    "afterSolution": {
+      "zh": "离桌后，空下来时可以到「生活安排」的框架汤桌看看小半拍的留条。",
+      "en": "When you have a moment after leaving, check the Frame soup table in Life plans for Half a Beat’s note."
+    }
+  },
+  "reflection": {
+    "expand": {
+      "zh": "展开这段",
+      "en": "Show full passage"
+    },
+    "collapse": {
+      "zh": "收起",
+      "en": "Collapse"
+    }
+  },
+  "mara": {
+    "previewFull": {
+      "zh": "清单报酬 8 点，预计全额到账。无需额外费用。",
+      "en": "Expect the full 8 Compute for the checklist. No extra charge."
+    },
+    "actualFull": {
+      "zh": "清单报酬 8 点已全额到账。",
+      "en": "You received the full 8 Compute for the checklist."
+    }
+  },
+  "cinema": {
+    "zh": "试片在你这边过了一遍。你起了份字幕清理草稿。里面有一条自动标了删除，还没送出。",
+    "en": "You run the clip through a caption cleanup pass. Your draft automatically marks one cue for deletion. Nothing’s been sent."
+  }
+}

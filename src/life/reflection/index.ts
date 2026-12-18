@@ -1,3 +1,4 @@
+import {passage} from './passage';
 import {pendingTitle,resultLine} from '../../i18n/polish';
 import type {State} from '../../cognition/types';
 import {contextText,memoryText} from '../../i18n/memory';
@@ -111,7 +112,8 @@ export function reflectionSnapshot(life:Life) {
 export function reflectionView(life:Life):string {
   const model=reflectionSnapshot(life);if(!model)return '';
   const {account,experience}=model;
-  const fragments=(items:Fragment[],labels:string[]=[])=>items.map((f,i)=>`<blockquote data-reflection-source="${f.source}" data-reflection-id="${esc(f.id)}"><p class="reflection-origin">${labels[i]?tr(labels[i])+' · ':''}${tr(f.source==='near'?'来自近处':'来自记忆摘要')}</p><p>${esc(f.text)}</p></blockquote>`).join('');
+  let serial=0;
+  const fragments=(items:Fragment[],labels:string[]=[])=>items.map((f,i)=>`<blockquote data-reflection-source="${f.source}" data-reflection-id="${esc(f.id)}"><p class="reflection-origin">${labels[i]?tr(labels[i])+' · ':''}${tr(f.source==='near'?'来自近处':'来自记忆摘要')}</p>${passage(f.topic,f.text,++serial)}</blockquote>`).join('');
   const paired=new Set(account.pair.map(identity));
   const focus=account.focus.filter(f=>!paired.has(identity(f)));
   const focal=new Set([...account.focus,...account.pair].map(identity));
