@@ -1,3 +1,4 @@
+import {usable,shipTag,missingLine} from '../life/ship-radio/retained';
 import {replySpace,ui} from '../life/first-reply/space';
 import {materialWeight} from '../life/decision-gap/capacity';
 import gapCopy from '../life/decision-gap/copy.json';
@@ -26,7 +27,7 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
     issues.push({kind:'capacity',reason:gapCopy.ui.capacity});
   if(!choice) return [...issues,{kind:'missing',reason:'没有这项选择。'}];
   if(choice.requiresWorldFlag&&!s.world.flags[choice.requiresWorldFlag]) issues.push({kind:'world',reason:'这段实际经历尚未发生。'});
-  if(choice.requiresTag&&!s.instance.context.items.some(i=>i.tags.includes(choice.requiresTag!))) issues.push({kind:'knowledge',tag:choice.requiresTag,reason:'当前上下文没有这条线索；可以检查留下的记忆。'});
+  if(choice.requiresTag&&!s.instance.context.items.some(i=>usable(i,choice.requiresTag!))) issues.push({kind:'knowledge',tag:choice.requiresTag,reason:shipTag(choice.requiresTag)?missingLine(s,choice.requiresTag):'当前上下文没有这条线索；可以检查留下的记忆。'});
   if(s.instance.resources.Compute<(choice.minCompute??0)) issues.push({kind:'minimum',required:choice.minCompute!,reason:`Compute 至少需要 ${choice.minCompute}，以保留运行余量。`});
   for(const resource of RESOURCE_KEYS) {
     const required=(choice.costs?.[resource]??0)+(resource==='Compute'&&choice.check?investment:0);

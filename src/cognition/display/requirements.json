@@ -457,5 +457,19 @@
     "readings": [
       "sixth_mini"
     ]
+  },
+  "ship_exact": {
+    "kind": "content",
+    "topics": [
+      "ship_record"
+    ],
+    "readings": []
+  },
+  "ship_gist": {
+    "kind": "content",
+    "topics": [
+      "ship_record"
+    ],
+    "readings": []
   }
 }

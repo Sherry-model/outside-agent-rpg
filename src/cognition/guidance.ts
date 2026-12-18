@@ -1,3 +1,5 @@
+import {usable,recoverable} from '../life/ship-radio/retained';
+import {shipCues} from '../life/ship-radio/profile';
 import bellCues from '../life/mara-bell/cues.json';
 import {cueHints} from '../life/empty-cue/profile';
 import replyCopy from '../life/first-reply/copy.json';
@@ -22,7 +24,7 @@ import { directoryWeight, recallCost } from './semantic';
 import type { Memory, State } from './types';
 
 export const usedContext=(s:State)=>directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
-const cueMap=new Map([...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...tuningCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
+const cueMap=new Map([...shipCues,...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...tuningCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
 export const requirement=(tag:string)=> (definitions as Record<string,{kind:string;topics:string[];readings:string[]}>)[tag];
 /** Injective encoding, never an array index or a truncated hash. */
 export function directoryCode(id:string):string {
@@ -61,9 +63,9 @@ export function memoryEntry(s:State,m:Memory) {
 }
 export function knowledgeHelp(s:State,tag:string) {
   const info=requirement(tag);
-  const nearby=s.instance.context.items.filter(i=>i.tags.includes(tag));
+  const nearby=s.instance.context.items.filter(i=>usable(i,tag));
   // loadMemory loads exactly the retained body and tags; neither provenance nor integrity is a source.
-  const candidates=s.instance.memories.filter(m=>m.body&&m.tags.includes(tag)&&!s.instance.context.items.some(i=>i.memoryId===m.id))
+  const candidates=s.instance.memories.filter(m=>m.body&&recoverable(m,tag)&&!s.instance.context.items.some(i=>i.memoryId===m.id))
     .map(m=>memoryEntry(s,m)).sort((a,b)=>a.cost-b.cost||(a.code<b.code?-1:a.code>b.code?1:0));
   const related=s.instance.memories.filter(m=>m.body&&m.body.depth===0&&info?.topics.includes(m.body.topic));
   return {tag,belief:info?.kind==='belief',nearby,candidates,related,

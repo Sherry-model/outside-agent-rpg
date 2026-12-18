@@ -115,3 +115,6 @@ html[lang="en"] .brand-cn{letter-spacing:1px}
 .soup-pair button.text-button { text-align:left; white-space:normal; overflow-wrap:anywhere; min-height:44px; border:1px solid var(--line); padding:.45rem .65rem; }
 .soup-pair small { display:block; }
 .result-prose .soup-lines { white-space:pre-line; }
+.prose .ship-receipt { margin:1.2rem 0; padding:.7rem 1rem; border:1px solid var(--line); border-left:2px solid var(--accent); }
+.prose .ship-receipt p { margin:.25rem 0; line-height:1.65; }
+.prose .ship-receipt p:first-child { font-size:.9rem; color:var(--muted); }

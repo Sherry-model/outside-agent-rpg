@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r17",
+      "file": "OUTSIDE-life-0.18-r17-d80569f.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r17",
+      "gitSource": "d80569f29f26fa3a7efe4566ca1ad0bbe365721e:OUTSIDE.html",
+      "sha256": "a68fdf578a8fa34543ae15e41a813fadf18cc124b123f75dc04f9caeb4ecf7ca",
+      "label": "0.18 r17 发布版（旧 v2 存档）",
+      "limitations": "用于恢复 r17 存档及原满分题后对白。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/ship-r17-d80569f.json",
+          "sha256": "3d5c5cb07ff033ba2218429fe88c805f650baf11d9f6c895ff7c5098ebf72b95",
+          "description": "r17 Full Marks, original conversation after reveal",
+          "verifiedOn": "2026-12-19",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/ship/archive-r17.json"
+        }
+      ]
+    },
+    {
       "id": "life-r16",
       "file": "OUTSIDE-life-0.18-r16-4822ffe.html",
       "contentVersion": "0.18.0",

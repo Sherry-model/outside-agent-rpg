@@ -1,4 +1,5 @@
 import { directoryWeight, compressionReason, compressNear, loadMemory, dropContext, forgetMemory, mergeReason, mergeMemories } from './semantic';
+import {originalLine} from '../life/ship-radio/retained';
 import { choiceBlockers } from './availability';
 import { PERSONALITY_KEYS, RESOURCE_KEYS } from '../engine/types';
 import type { CheckResult } from '../engine/types';
@@ -132,9 +133,11 @@ export function reduce(content: Content, state: State, command: Exclude<Command,
       const roll = choice.check ? draw(s, choice.check, command.investment) : undefined;
       for (const k of RESOURCE_KEYS) instance.resources[k] -= choice.costs?.[k] ?? 0;
       const outcome = roll ? choice.outcomes![roll.result] : choice.outcome!;
+      const text=choice.id==='ship_check_exact'
+        ?outcome.text.map(line=>line==='{line}'?originalLine(s):line):[...outcome.text];
       effects(s, outcome.effects);
       for (const note of outcome.inject ?? []) inject(s,note,sourceId,id);
-      resolution = { title: choice.text, text: [...outcome.text], next: outcome.next, ...(roll ? { roll } : {}) };
+      resolution = { title: choice.text, text, next: outcome.next, ...(roll ? { roll } : {}) };
       if(countChoice)instance.turn++;
     } else if (command.type === 'pin') {
       const item = instance.context.items.find(i => i.id === command.itemId);
