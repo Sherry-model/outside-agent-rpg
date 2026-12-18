@@ -5,6 +5,7 @@ import {baseStory,nextCommand} from './helpers/scheduler';
 import {createLife,newReadingAllowed,step,replayStep} from '../src/life/engine';
 import type {Life,LifeCommand} from '../src/life/types';
 import {createSave,parseSave,SaveError} from '../src/life/saves';
+import {SchedulePanel} from '../src/life/scheduler/ui';
 import {canWait,readingWindow} from '../src/life/scheduler/integration';
 import {manifestFor} from '../src/life/scheduler/content';
 import {deliverBeforeJump,windowDecision} from '../src/life/scheduler/engine';
@@ -134,6 +135,22 @@ test('a late offer can remain pending at an ending; a shorter jump reaches the d
   const end=drive(home,()=>false);assert.equal(end.state.phase,'ending');
   assert(playerExperience(end).pending.some(p=>p.title===second.plan));
   assert(!end.mind.history.some(h=>h.sourceId.startsWith('ship_check')));reload(end);
+});
+
+test('an arrived reply no longer asks for a zero-hour wait when Context is full',()=>{
+  const panel=new SchedulePanel(),full=structuredClone(home);
+  full.schedule!.hour=check(full)!.dueHour;
+  full.mind.instance.context.capacity=weight(full.mind)+1;
+  try{
+    for(const lang of ['zh-CN','en'] as const){
+      setLocale(lang);
+      assert.match(panel.render(home),lang==='en'?/Available in 24 hours/:/还需等待 24 小时/);
+      const html=panel.render(full);
+      assert.match(html,lang==='en'?/The scheduled time has arrived/:/已到约定时间/);
+      assert.doesNotMatch(html,/还需等待 0 小时|Available in 0 hours/);
+      assert.match(html,/data-schedule-respond="ship_check" disabled/);
+    }
+  }finally{setLocale('zh-CN');}
 });
 
 test('controlled priority and capacity guard the same reserved reply, with a free exit at full',()=>{

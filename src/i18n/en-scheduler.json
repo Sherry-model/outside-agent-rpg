@@ -72,6 +72,7 @@
   "到期后会收到回执，无需选择。": "A receipt will arrive when ready. No decision is needed.",
   "可以错过；跨过期限前会请你确认后果。": "You may miss this. Crossing its deadline requires your confirmation of the consequence.",
   "这项需要你本人决定，不能被休眠跳过。": "This needs your decision and cannot be skipped by sleeping.",
+  "已到约定时间。": "The scheduled time has arrived.",
   "还需等待 {hours} 小时。": "Available in {hours} hours.",
   "距离回应期限 {hours} 小时。": "{hours} hours until the response deadline.",
   "连续场景使回应延后了 {hours} 小时；窗口仍为你保留。": "Continuous scenes delayed this reply by {hours} hours. The response window is still held for you.",
