@@ -105,6 +105,7 @@ test('full Context leaves the exit usable, actual compression restores the other
   let full=start;
   for(const e of readingEntries(full)){
     if(weight(full.mind)>=100)break;
+    if(weight(full.mind)+e.weight>100)continue;
     if(!full.mind.instance.context.items.some(i=>i.sourceId===e.id))full=read(full,e.id);
   }
   assert.equal(weight(full.mind),100);
@@ -118,7 +119,7 @@ test('full Context leaves the exit usable, actual compression restores the other
   for(const k of Object.keys(event.choices))assert.equal(choose(low,k).state.resources.Compute,1);
 });
 test('two reading offers share the public budget',()=>{
-  const both=journey(43,'both');reload(both);
+  const both=journey(8,'both');reload(both);
   assert.deepEqual(both.schedule!.reading!.closed.slice().sort(),['empty_cue','home_order']);
   assert.equal(both.schedule!.reading!.entrances,2);
 });

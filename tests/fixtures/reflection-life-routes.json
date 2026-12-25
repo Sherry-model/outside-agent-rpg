@@ -49,7 +49,7 @@
       {"type": "cognition", "command": {"type": "continue"}},
       {"type": "cognition", "command": {"type": "choose", "choiceId": "fable_ack", "investment": 0}},
       {"type": "cognition", "command": {"type": "continue"}},
-      {"type": "cognition", "command": {"type": "choose", "choiceId": "delivery_leave", "investment": 0}},
+      {"type": "cognition", "command": {"type": "choose", "choiceId": "cat_decline", "investment": 0}},
       {"type": "cognition", "command": {"type": "continue"}},
       {"type": "cognition", "command": {"type": "choose", "choiceId": "pg_e03_prepared", "investment": 0}},
       {"type": "cognition", "command": {"type": "continue"}},

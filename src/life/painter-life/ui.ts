@@ -1,3 +1,4 @@
+import {news as shell} from '../following/copy.json';
 import {tr} from '../../i18n';
 import {contextText} from '../../i18n/memory';
 import {escapeHtml as esc} from '../../cognition/help-ui';
@@ -12,7 +13,10 @@ export function painterInvitation(l:Life):string {
 export function newsNotice(l:Life):string {
  const last=l.news?.at(-1);if(!last||last.commandIndex!==l.commands.length)return '';
  const item=l.mind.instance.context.items.find(i=>i.sourceId===last.id&&!i.memoryId);if(!item)return '';
- return `<aside class="news-arrival" role="status" data-life-arrival><p>${tr('公共目录 · 第 {published} 小时发布，第 {delivered} 小时送达 · Context {weight}',{published:newsPublishedHour(last.id)!,delivered:last.hour,weight:item.weight})}</p><p>${esc(contextText(item))}</p></aside>`;
+ const body=last.id==='shell_copy'
+   ? `<h2>${tr(shell.title)}</h2>${shell.body.map(line=>`<p>${tr(line)}</p>`).join('')}`
+   : `<p>${esc(contextText(item))}</p>`;
+ return `<aside class="news-arrival" role="status" data-life-arrival><p>${tr('公共目录 · 第 {published} 小时发布，第 {delivered} 小时送达 · Context {weight}',{published:newsPublishedHour(last.id)!,delivered:last.hour,weight:item.weight})}</p>${body}</aside>`;
 }
 
 export function painterDisplay(l:Life):string {

@@ -15,7 +15,7 @@ const interview=(seed:number)=>schedulerJourney(seed,'march_interview',route);
 const pick=(life:Life,id:string)=>step(baseStory,life,{type:'cognition',command:{type:'choose',choiceId:'march_'+id,investment:0}});
 const proceed=(life:Life)=>step(baseStory,life,{type:'cognition',command:{type:'continue'}});
 test('march quotes require a current source and are hidden before contact',()=>{
-  const early=interview(2);
+  const early=interview(12);
   const choices=marchRoutes(contentFor(early.contentVersion),early.mind).nodes.find(n=>n.id==='march_interview')!.choices;
   for(const key of ['contract','photo'] as const){
     assert.equal(choices.find(c=>c.id==='march_send_'+key)?.text,copy.gate[key]);
@@ -23,7 +23,7 @@ test('march quotes require a current source and are hidden before contact',()=>{
   }
   assert(!proceed(pick(early,'leave')).schedule!.commitments.some(p=>p.id==='march_channel'));
   for(const [key,life,tag] of [
-    ['sign',early,'march_first'],['contract',interview(37),'march_follow'],
+    ['sign',early,'march_first'],['contract',interview(1),'march_follow'],
     ['photo',step(baseStory,early,{type:'read',entryId:'civic_cat'}),'reading_civic_cat']
   ] as const){
     const compressed=proceed(step(baseStory,life,{type:'cognition',command:{type:'compress',investment:0}}));
@@ -35,7 +35,7 @@ test('march quotes require a current source and are hidden before contact',()=>{
   }
 });
 test('march reply keeps its question, only paid posts earn Compute, and replay cannot collect twice',()=>{
-  let life=proceed(pick(interview(2),'send_work'));
+  let life=proceed(pick(interview(77),'send_work'));
   for(let i=0;i<80&&life.mind.instance.nodeId!=='march_reply_work';i++){
     const command=nextCommand(life,route);
     assert(command);

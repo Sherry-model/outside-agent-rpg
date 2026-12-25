@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r18",
+      "file": "OUTSIDE-life-0.18-r18-3f42d5b.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r18",
+      "gitSource": "3f42d5bb1398b85eac7cfeb3b997b1235e78718d:OUTSIDE.html",
+      "sha256": "d08057dece129baabc985e74775d74658d16546ab297dc9d8d9190fd339b3722",
+      "label": "0.18 r18 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r18 候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/follow-r18-3f42d5b.json",
+          "sha256": "b2a09974eaabc5951f7ad4dc82e86bc295117c37bf94f8c228895763f032069e",
+          "description": "r18 ship appointment",
+          "verifiedOn": "2026-12-26",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/following/archive-r18.json"
+        }
+      ]
+    },
+    {
       "id": "life-r17",
       "file": "OUTSIDE-life-0.18-r17-d80569f.html",
       "contentVersion": "0.18.0",

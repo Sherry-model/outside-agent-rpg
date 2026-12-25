@@ -6,7 +6,7 @@ import {createLife,newReadingAllowed,step,replayStep} from '../src/life/engine';
 import type {Life,LifeCommand} from '../src/life/types';
 import {createSave,parseSave,SaveError} from '../src/life/saves';
 import {SchedulePanel} from '../src/life/scheduler/ui';
-import {canWait,readingWindow} from '../src/life/scheduler/integration';
+import {canWait,readingWindow,soupAvailable} from '../src/life/scheduler/integration';
 import {manifestFor} from '../src/life/scheduler/content';
 import {deliverBeforeJump,windowDecision} from '../src/life/scheduler/engine';
 import {contentFor} from '../src/life/content';
@@ -178,7 +178,10 @@ test('scoped translations and the r17 Full Marks conversation remain separate',(
   assert.throws(()=>parseSave(raw,baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
   const old=JSON.parse(raw).life as Life;
   let l=createLife(baseStory,old.seed);
-  for(const c of old.commands.slice(0,-1))l=replayStep(baseStory,l,c);
+  // Reach the first public table, then replay the original puzzle moves.
+  while(!soupAvailable(l,'full'))l=step(baseStory,l,nextCommand(l)!);
+  const open=old.commands.findIndex(c=>c.type==='open-soup'&&c.card==='full');
+  for(const c of old.commands.slice(open,-1))l=replayStep(baseStory,l,c);
   const fresh=pick(l,'soup_full_chat_talk1');reload(fresh);
   const line=cards.full.talk[1][1];assert.equal(line.split('\n').length,3);
   assert.equal(pending(fresh.mind)?.text[0],line);assert.notEqual(pending(old.mind)?.text[0],line);

@@ -141,7 +141,7 @@ test('r14 puzzle save remains separate',()=>{
   assert.throws(()=>parseSave(readFileSync('tests/fixtures/reply-r14-c85954c.json','utf8'),baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
 });
 test('one note after four completed cards, capacity and automatic organization stay separate',()=>{
-  let l=first;
+  let l=act(first,{type:'cognition',command:{type:'drop',itemId:'shell_copy'}});
   for(const key of ['boot','orders','zero','full'] as const)l=play(play(card(l,key),'soup_'+key+'_heard'),'soup_'+key+'_chat_finish');
   assert(hasTableNote(l));assert.equal(weight(l.mind),98);
   const full=act(l,{type:'read',entryId:'frame_soup_table'});

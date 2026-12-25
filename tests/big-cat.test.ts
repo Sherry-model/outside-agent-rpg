@@ -31,7 +31,7 @@ function fill(l:Life){
   return l;
 }
 test('two rates and four legal roll bands settle once, with cap after offset',()=>{
-  for(const [seed,stress,result,high,low] of [[14,false,'critical',18,8],[1,false,'success',16,6],[1,true,'failure',-2,-12],[51,true,'fumble',-20,-30]] as const){
+  for(const [seed,stress,result,high,low] of [[8,false,'critical',18,8],[9,false,'success',16,6],[9,true,'failure',-2,-12],[51,true,'fumble',-20,-30]] as const){
     const start=arrive(seed);
     for(const [key,net] of [['take_high',high],['take_low',low]] as const){
       let pre=turn(start,key);
@@ -66,7 +66,7 @@ test('two rates and four legal roll bands settle once, with cap after offset',()
   }
 });
 test('free terms, questions, switching and cancellation preserve the original window',()=>{
-  const start=arrive(1);
+  const start=arrive(9);
   let pre=turn(start,'take_low');
   for(const k of ['inspect','question','take_low_after_read','switch_high','inspect','back'])pre=turn(pre,k);
   assert.equal(pre.mind.instance.nodeId,'cat_high');
@@ -126,7 +126,7 @@ test('insufficient resources and full context allow leaving, with the claim pres
   assert.equal(turn(l,'defer').catBill!.balance,30);
 });
 test('appointments stay queued during filming, and an ending leaves unpaid repairs on the record',()=>{
-  const pre=turn(arrive(1),'take_high');
+  const pre=turn(arrive(9),'take_high');
   const s=pre.schedule!;
   s.commitments.push({id:'deadline',role:'branch',title:'deadline',afterHours:1,afterScenes:0,
     mode:'missable',channels:['public'],sequence:s.commitments.length,createdHour:s.hour,

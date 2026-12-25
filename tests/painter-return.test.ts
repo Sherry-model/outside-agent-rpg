@@ -69,7 +69,7 @@ test('forgetting details does not forfeit a real return; an actual sunset drift 
   l=advance(l);l=cog(l,{type:'recall',memoryId:m.id});const item=l.mind.instance.context.items.find(i=>i.memoryId===m.id)!;l=cog(l,{type:'pin',itemId:item.id});
   drift=revisit(advance(choose(l,'painter_sync_help'))).life;
  }
- assert(drift);assert.equal(canChoose(contentFor('0.18.0'),drift.mind,'painter_revisit_sunset'),'');round(drift,'drift-return');
+ assert(drift);drift=room(drift);assert.equal(canChoose(contentFor('0.18.0'),drift.mind,'painter_revisit_sunset'),'');round(drift,'drift-return');
  const correction=round(choose(drift,'painter_revisit_sunset'),'drift-correction');assert.match(pending(correction.mind)!.text.join(''),/旧缩略图才是日落/);assert.equal(nodeId(round(advance(correction))),'painter_portrait');
 });
 
