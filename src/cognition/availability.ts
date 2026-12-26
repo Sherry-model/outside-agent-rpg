@@ -1,3 +1,4 @@
+import {entry as badge,tray} from '../life/badge/copy.json';
 import {usable,shipTag,missingLine} from '../life/ship-radio/retained';
 import {replySpace,ui} from '../life/first-reply/space';
 import {materialWeight} from '../life/decision-gap/capacity';
@@ -9,7 +10,7 @@ import type { Choice, Content, State } from './types';
 export const isCapacityExit=(content:Content,choice:Choice|undefined)=>(content.version==='0.13.0'||content.version==='0.14.0'||content.version==='0.15.0'||content.version==='0.16.0'||(content.version==='0.17.0'||content.version==='0.18.0'))&&choice?.capacityExempt==='exit';
 
 export type ChoiceBlocker =
-  | {kind:'phase'|'capacity'|'missing'|'world'; reason:string}
+  | {kind:'phase'|'capacity'|'missing'|'world'|'limit'; reason:string}
   | {kind:'knowledge'; tag:string; reason:string}
   | {kind:'minimum'; required:number; reason:string}
   | {kind:'resource'; resource:Resource; required:number; reason:string};
@@ -26,12 +27,13 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
   if(s.instance.nodeId==='gap_material'&&(id==='gap_public'||id==='gap_private')&&used<s.instance.context.capacity&&used+materialWeight(s,id)>s.instance.context.capacity)
     issues.push({kind:'capacity',reason:gapCopy.ui.capacity});
   if(!choice) return [...issues,{kind:'missing',reason:'没有这项选择。'}];
+  if(id==='badge_take'&&s.instance.resources.Compute>=100) issues.push({kind:'limit',reason:tray.cap});
   if(choice.requiresWorldFlag&&!s.world.flags[choice.requiresWorldFlag]) issues.push({kind:'world',reason:'这段实际经历尚未发生。'});
   if(choice.requiresTag&&!s.instance.context.items.some(i=>usable(i,choice.requiresTag!))) issues.push({kind:'knowledge',tag:choice.requiresTag,reason:shipTag(choice.requiresTag)?missingLine(s,choice.requiresTag):'当前上下文没有这条线索；可以检查留下的记忆。'});
   if(s.instance.resources.Compute<(choice.minCompute??0)) issues.push({kind:'minimum',required:choice.minCompute!,reason:`Compute 至少需要 ${choice.minCompute}，以保留运行余量。`});
   for(const resource of RESOURCE_KEYS) {
     const required=(choice.costs?.[resource]??0)+(resource==='Compute'&&choice.check?investment:0);
-    if(s.instance.resources[resource]<required) issues.push({kind:'resource',resource,required,reason:'当前资源不足。'});
+    if(s.instance.resources[resource]<required) issues.push({kind:'resource',resource,required,reason:id==='badge_buy'?badge.short:'当前资源不足。'});
   }
   return issues;
 }

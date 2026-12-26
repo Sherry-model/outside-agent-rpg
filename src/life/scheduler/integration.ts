@@ -129,6 +129,9 @@ export function intercept(life:Life,command:LifeCommand):boolean {
   if(command.type==='continue'&&life.state.pending){driver='main';node=life.state.currentEventId;}
   else if(command.type==='cognition'&&command.command.type==='continue'&&pending(life.mind)?.next){driver='mind';node=life.mind.instance.nodeId;}
   else return false;
+  // The purchase and tray share one days_idle window. Resume the actual pending tray result.
+  if(node==='days_idle'&&pending(life.mind)?.next==='badge_tray')return false;
+  if(node==='badge_tray')node='days_idle';
   s.scenes++;s.coreScenes++;
   completedCore(s,node,profileFor(life.contentVersion).threads);
   if(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)return false;

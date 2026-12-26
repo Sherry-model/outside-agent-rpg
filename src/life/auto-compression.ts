@@ -12,8 +12,9 @@ export function configureCompression(life: Life, command: Extract<LifeCommand, {
 
 /** Reading, recall, waiting, rendering and housekeeping confirmation are deliberately absent. */
 export function compressionBoundary(before: Life, command: LifeCommand): boolean {
+  const next = command.type === 'cognition' && command.command.type === 'continue' && pending(before.mind)?.next;
   return command.type === 'continue' && before.state.phase === 'resolution'
-    || command.type === 'cognition' && command.command.type === 'continue' && !!pending(before.mind)?.next
+    || !!next && next !== 'badge_tray'
     || command.type === 'leave-afternoon' || command.type === 'leave-days';
 }
 

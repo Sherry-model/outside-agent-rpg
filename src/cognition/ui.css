@@ -59,3 +59,5 @@
 .result-prose .cue-frame p+p{color:var(--accent);margin-top:.35em}
 .handoff-question{margin-top:.65em;border-left:2px solid var(--accent);padding-left:.85em}
 .handoff-question blockquote,.handoff-question p{display:inline;margin:0;padding:0;border:0}
+
+.result-prose.badge-order p { white-space: pre-line; text-wrap: balance; }

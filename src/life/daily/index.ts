@@ -66,6 +66,8 @@ export function dailyRoutes(content: Content, state: State): Content {
       const route = (outcome: Outcome): Outcome => {
         let next = outcome.next;
         // These individual optional choices must not inherit a blanket community/ending redirect.
+        if (choice.id==='badge_buy') next='badge_tray';
+        if (node.id==='badge_tray') next=after('days_idle');
         const entrance = entrances[node.id];
         if (entrance?.id===choice.id) next = node.id==='days_echo'?painting:entrance.outcome!.next;
         if ((node.id==='daily_feeder' || node.id==='daily_feeder_check') && next!=='daily_feeder_check') next=after('days_idle');

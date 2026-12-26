@@ -1,3 +1,4 @@
+import {tray,order as badgeOrder} from '../life/badge/copy.json';
 import {event as wedding} from '../life/lakeside/copy.json';
 import {event as trial} from '../life/following/copy.json';
 import {shipOpening} from '../life/ship-radio/display';
@@ -96,7 +97,8 @@ export function mount(host?: Host) {
   }
   function terminal() {
     const node = currentNode(content, state), result = visibleResult();
-    const opening=node.id==='lake_wedding'?(result?[]:node.text)
+    const receipt=result?.next==='badge_tray';
+    const opening=receipt?[]:node.id==='badge_tray'||node.id==='lake_wedding'?(result?[]:node.text)
       :node.id==='follow_trial'?(result?[]:[...node.text,trial.hint])
       :node.id==='days_wage'?wageOpening(state,node.text):quotePage(node.id)?quoteOpening(node.text):applicationOpening(node.id,node.text);
     const full = loadPercent(state) >= 100;
@@ -104,14 +106,14 @@ export function mount(host?: Host) {
     const currentNews = state.instance.context.items.filter(i => newsIds.has(i.id));
     let controls = '';
     if (result) {
-      const heading=node.id==='first_reply_wake'||node.id==='first_reply_online'?'':`<h2 class="resolution-title" tabindex="-1">${tr(result.title)}</h2>`;
-      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose">${node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button></section>`;
+      const heading=node.id==='first_reply_wake'||node.id==='first_reply_online'?'':`<h2 class="resolution-title" tabindex="-1">${tr(receipt?badgeOrder.title:result.title)}</h2>`;
+      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose${receipt?' badge-order':''}">${node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button></section>`;
     } else if (state.instance.phase === 'ending') {
       controls = `<section class="ending-block"><p class="eyebrow">${tr("这一段经历暂时结束")}</p><p class="ending-summary">${tr(node.title)}</p><div class="fragment-actions">${fragmentMemoryLink(state)} ${host ? `<button class="primary" data-act="return-main">${tr(host.returnLabel ?? '回到正式入口')} →</button>` : `<button class="text-button" data-act="restart">${tr("另一个午后 ↻")}</button>`}</div></section>`;
     } else {
       const compressible = !canCompress(state,content);
       const needsInvestment = node.choices.some(c => c.check);
-      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section><div class="choices">${node.choices.map((c, index) => {
+      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section><div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
         const advance=!reason&&c.id==='first_reply_accept'?replyAdvance(content,state,c):undefined;
         const depletes=node.id==='lake_wedding'&&!reason&&c.costs?.Compute===state.instance.resources.Compute;
@@ -240,8 +242,8 @@ export function mount(host?: Host) {
     if (view !== 'terminal') return;
     try {
       if (event.key === 'Enter' && state.instance.phase === 'resolution') { event.preventDefault(); action('continue'); }
-      const fifthExit = event.key === '5' && (state.instance.nodeId.startsWith('soup_') || state.instance.nodeId==='lake_wedding' || state.instance.nodeId==='follow_trial' || state.instance.nodeId==='mara_bell');
-      if ((/^[1-4]$/.test(event.key) || fifthExit) && state.instance.phase === 'event') {
+      const fifthChoice = event.key === '5' && (state.instance.nodeId==='days_idle' || state.instance.nodeId.startsWith('soup_') || state.instance.nodeId==='lake_wedding' || state.instance.nodeId==='follow_trial' || state.instance.nodeId==='mara_bell');
+      if ((/^[1-4]$/.test(event.key) || fifthChoice) && state.instance.phase === 'event') {
         const c = currentNode(content, state).choices[Number(event.key) - 1];
         if (c && !choiceBlockers(content,state,c.id,c.check?investment:0).length) { event.preventDefault(); act({ type: 'choose', choiceId: c.id, investment: c.check ? investment : 0 }); }
       }

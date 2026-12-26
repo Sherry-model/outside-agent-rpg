@@ -98,6 +98,10 @@ function helperButton(action:string,choice:string,label:string) {return `<button
 
 export function choiceHelp(content:Content,s:State,c:Choice,investment:number,guide:MemoryGuide,readings:PublicRecallSource[]=[]):string {
   const issues=choiceBlockers(content,s,c.id,c.check?investment:0);
+  if(c.id==='badge_take'||c.id==='badge_buy'){
+    const issue=issues.find(i=>i.kind==='limit'||i.kind==='resource');
+    return issue?`<aside class="choice-help"><p>${tr(issue.reason)}</p></aside>`:'';
+  }
   if(s.instance.nodeId==='lake_wedding'){
     const available=s.instance.resources.Compute,cost=c.costs?.Compute??0;
     return available<cost&&!issues.some(i=>i.kind==='capacity')
