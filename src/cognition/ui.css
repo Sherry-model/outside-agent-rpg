@@ -61,3 +61,15 @@
 .handoff-question blockquote,.handoff-question p{display:inline;margin:0;padding:0;border:0}
 
 .result-prose.badge-order p { white-space: pre-line; text-wrap: balance; }
+.badge-order { container-type: inline-size; }
+.result-prose.badge-order .badge-refunds {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  white-space: normal;
+}
+.badge-refunds .refund-divider { white-space: pre; }
+@container (max-width: 40em) {
+  .result-prose.badge-order .badge-refunds { grid-template-columns: 1fr; }
+  .badge-refunds .refund-divider { display: none; }
+  .badge-refunds .refund-status + span { margin-top: .6em; }
+}
