@@ -1,3 +1,4 @@
+import weddingPost from '../life/lakeside/reader-en.json';
 import shellPost from '../life/following/reader-en.json';
 import shipPost from '../life/ship-radio/reader-en.json';
 import floors from '../life/empty-cue/floors.json';
@@ -10,6 +11,7 @@ import {getLocale, t} from './index';
 // Two real ambiguities in the reader. Match both the entry and the complete
 // source; a revised sentence must fall back, never inherit a stale override.
 const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
+  lake_wedding_post:weddingPost,
   imitation_shell:shellPost,
   yesterday_debt:shipPost,
   home_review:reviewPost,

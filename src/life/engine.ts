@@ -10,7 +10,7 @@ import {deliverNews} from './news';
 import {invitation,painterReturn} from './painter-life/integration';
 import {createReadingState,opened} from './reading-threads/engine';
 import {profileFor} from './reading-threads/profiles';
-import {publications} from './publications/profile';
+import {publicationsFor} from './publications/current';
 import {publishChoice} from './publications/rules';
 import {hasScheduler,hasReadingThreads} from './types';
 import {afterScheduledChoice,createSchedule,finishedScheduled,finishScheduled,intercept,scheduleCommand,scheduled} from './scheduler/integration';
@@ -121,7 +121,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying=fa
       recordChoice(before,life,id);
       afterCatChoice(before,life,id);
       if(id==='cat_inspect'&&!life.mind.instance.context.items.some(i=>i.sourceId==='cat_contract'))add(life,termsNote,'cat_contract');
-      publishChoice(life,publications,before.mind.instance.nodeId,id);
+      publishChoice(life,publicationsFor(life.contentVersion),before.mind.instance.nodeId,id);
     }
     if(scheduled(before)&&!['cat_job','gap_experiment','gap_return','gap_material'].includes(before.schedule?.active?.id??'')&&!atSoupTable(before)&&command.command.type==='continue'&&pending(before.mind)?.next){
       life.schedule!.scenes++;life.schedule!.scheduledScenes[life.schedule!.active!.role]++;

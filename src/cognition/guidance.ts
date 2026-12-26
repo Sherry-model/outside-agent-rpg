@@ -1,3 +1,4 @@
+import {weddingCues} from '../life/lakeside/content';
 import {followingCues} from '../life/following/content';
 import {usable,recoverable} from '../life/ship-radio/retained';
 import {shipCues} from '../life/ship-radio/profile';
@@ -25,7 +26,7 @@ import { directoryWeight, recallCost } from './semantic';
 import type { Memory, State } from './types';
 
 export const usedContext=(s:State)=>directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
-const cueMap=new Map([...followingCues,...shipCues,...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...tuningCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
+const cueMap=new Map([...weddingCues,...followingCues,...shipCues,...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...tuningCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...revisedDailyCues,...painterCues,...cues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
 export const requirement=(tag:string)=> (definitions as Record<string,{kind:string;topics:string[];readings:string[]}>)[tag];
 /** Injective encoding, never an array index or a truncated hash. */
 export function directoryCode(id:string):string {

@@ -19,8 +19,8 @@ export function visiblePublication(p:PublicationProfile,entry:ReadingEntry,flags
 export function validatePublications(p:PublicationProfile,content:Content,reading:ReadingProfile,entries:ReadingEntry[],schedule?:SchedulerManifest):void {
   const fail=(reason:string):never=>{throw new Error('支线发帖定义无效：'+reason);};
   const ids=new Set(entries.map(e=>e.id)),postIds=new Set(p.posts.map(e=>e.id));
-  const limit=schedule?3:2;
-  if(ids.size!==entries.length||postIds.size!==p.posts.length||p.posts.length>limit)fail('帖子重复或超过两篇');
+  const limit=schedule?4:2;
+  if(ids.size!==entries.length||postIds.size!==p.posts.length||p.posts.length>limit)fail('帖子重复或超过发布上限');
   if(p.posts.some(e=>!ids.has(e.id))||p.hiddenPosts.some(id=>!ids.has(id)||postIds.has(id)))fail('帖子不在目标版本完整库或与隐藏表冲突');
   // No authored node, compression outcome or other content field can bypass the sole writer.
   const walk=(value:unknown):void=>{
@@ -56,7 +56,7 @@ export function validatePublications(p:PublicationProfile,content:Content,readin
     if(byBranch.has(owner!)&&byBranch.get(owner!)!==link.post)fail('一条支线最多一帖');
     publisher.set(link.post,owner!);byBranch.set(owner!,link.post);
   }
-  if(publisher.size!==postIds.size||byBranch.size>limit)fail('帖子无来源或超过两条发布支线');
+  if(publisher.size!==postIds.size||byBranch.size>limit)fail('帖子无来源或超过发布支线上限');
   const edges=new Map<string,string[]>();let successors=0;
   for(const t of reading.threads){
     if(p.hiddenPosts.includes(t.rootPost))fail('根帖被静态隐藏');

@@ -66,6 +66,10 @@ painterManifest.encounters.push({
   id:'follow_trial',nodeId:'follow_trial',sourceIds:['WORLD_EVENT_044'],role:'daily',
   weight:1,entryWeight:1,phases:['settled','open'],channels:['public'],requiresFlags:['shell_news_delivered'],
 });
+painterManifest.encounters.push({
+  id:'lake_wedding',nodeId:'lake_wedding',sourceIds:['ADD-024','WORLD_EVENT_009'],role:'daily',
+  weight:1,entryWeight:1,phases:['settled','open'],channels:['public'],
+});
 export const manifestFor=(version:Life['contentVersion'])=>version==='0.18.0'?painterManifest:version==='0.14.0'?readingManifest:version==='0.15.0'?readingStoriesManifest:version==='0.16.0'?selfInquiryManifest:version==='0.17.0'?revisedInquiryManifest:manifest;
 export function withScheduler(base:Content):Content {
   const c=structuredClone(base);c.version='0.12.0';

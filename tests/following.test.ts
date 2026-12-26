@@ -14,7 +14,7 @@ import reader from '../src/life/following/reader-en.json';
 import type {Life} from '../src/life/types';
 
 const route={visitor:false,war:false,ending:'leave_next_step_blank'};
-const start=schedulerJourney(2,'follow_trial',route);
+const start=schedulerJourney(48,'follow_trial',route);
 const pick=(l:Life,key:string)=>step(baseStory,l,{type:'cognition',command:{type:'choose',choiceId:'follow_trial_'+key,investment:0}});
 const reload=(l:Life)=>assert.deepEqual(parseSave(JSON.stringify(createSave(l)),baseStory).life,l);
 
@@ -22,7 +22,7 @@ test('a delivered bulletin qualifies a later public trial even after putting the
   assert.equal(start.schedule!.hour,32);
   assert.equal(start.schedule!.channel,'public');
   assert(!start.commands.some(c=>c.type==='read'));
-  let l=createLife(baseStory,2);
+  let l=createLife(baseStory,48);
   for(const c of start.commands.slice(0,20))l=step(baseStory,l,c);
   assert.equal(l.news?.at(-1)?.hour,6);
   assert.equal(l.news?.at(-1)?.id,'shell_copy');

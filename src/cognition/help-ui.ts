@@ -1,3 +1,4 @@
+import {event as wedding} from '../life/lakeside/copy.json';
 import {shipTag,missingLine} from '../life/ship-radio/retained';
 import {second as shipCheck} from '../life/ship-radio/copy.json';
 import {ui as bellUI} from '../life/mara-bell/copy.json';
@@ -97,6 +98,11 @@ function helperButton(action:string,choice:string,label:string) {return `<button
 
 export function choiceHelp(content:Content,s:State,c:Choice,investment:number,guide:MemoryGuide,readings:PublicRecallSource[]=[]):string {
   const issues=choiceBlockers(content,s,c.id,c.check?investment:0);
+  if(s.instance.nodeId==='lake_wedding'){
+    const available=s.instance.resources.Compute,cost=c.costs?.Compute??0;
+    return available<cost&&!issues.some(i=>i.kind==='capacity')
+      ? `<aside class="choice-help"><p>${tr(wedding.short,{cost,available})}</p></aside>` : '';
+  }
   if(c.id==='mara_bell_model'&&issues.some(i=>i.kind==='minimum'))
     return `<aside class="choice-help"><p>${tr(bellUI.short,{available:s.instance.resources.Compute})}</p></aside>`;
   const reserved=c.id.startsWith('first_reply_')&&replySpace(content,c,usedContext(s),s.instance.context.capacity);

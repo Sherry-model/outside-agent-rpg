@@ -89,7 +89,10 @@ test('opening the returned sheet at capacity is atomic navigation and never auto
     if(canWait(life)&&!first){const hours=allowedWaits(life)[0],preview=jumpPreview(life.schedule!,hours);if(!preview.required.length){life=step(baseStory,life,{type:'wait',hours,missed:preview.missable.map(p=>p.id)});continue;}}
     const cmd=nextCommand(life,{line:'c',visitor:false,war:false,ending:'leave_next_step_blank'});assert(cmd);life=step(baseStory,life,cmd);
   }
-  assert.equal(life.mind.instance.nodeId,'gap_mail');answer('gap_open');next();
+  assert.equal(life.mind.instance.nodeId,'gap_mail');
+  assert.equal(readingEntries(life).filter(e=>e.id==='gap_public_summary').length,1);
+  assert(!life.mind.world.flags.relay_published_gap_public_summary);
+  answer('gap_open');next();
   // Real compression must retain only the surviving stage clauses, never refill them from the sheet.
   const compressed=step(baseStory,step(baseStory,life,{type:'cognition',command:{type:'compress',investment:0}}),{type:'cognition',command:{type:'continue'}});
   const memory=compressed.mind.instance.memories.find(m=>m.body?.topic==='gap_experiment');
