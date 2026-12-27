@@ -96,6 +96,21 @@ test('empty slot and a full pending receipt with a recalled pin use only visible
   const changed=swap(full);assert.deepEqual(pins(changed),['ship_line']);reload(full);reload(changed);
 });
 
+test('pin preview stops at a sentence or a whole English word from the visible recall',()=>{
+  const memory=start.mind.instance.memories.find(m=>m.text.includes('同一个服务页修订'))!;
+  const recalled=keep(toggle(recall(toggle(start,'badge_owner'),memory.id),'recall-'+memory.id));
+  const preview=(l:Life)=>receiptActions(l.mind).match(/class="old-pin".*?<p>(.*?)<\/p>/s)![1];
+  try{
+    assert.match(preview(promised),/。$/);
+    setLocale('en');
+    assert.match(preview(promised),/\.$/);
+    const item=recalled.mind.instance.context.items.find(i=>i.pinned)!;
+    const excerpt=preview(recalled);
+    assert.ok(excerpt.endsWith('…'));
+    assert.ok(contextText(item).startsWith(excerpt.slice(0,-1)+' '));
+  }finally{setLocale('zh-CN')}
+});
+
 test('production D and Fable notes match their own clauses, directory cues and English',()=>{
   const notes=content.nodes.flatMap(n=>[...n.inject??[],...n.choices.flatMap(c=>c.outcome?.inject??[])]);
   assert.equal(letterGists.size,42);

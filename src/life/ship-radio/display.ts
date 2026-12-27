@@ -22,11 +22,15 @@ export function receiptActions(state:State){
   if(pinned){
     const source=t(pinned.sourceLabel)+(pinned.memoryId?' / '+t('回想'):'');
     const text=Array.from(contextText(pinned).trim());
-    const limit=getLocale()==='en'?110:48;
+    const english=getLocale()==='en',limit=english?110:48;
     let excerpt=text.slice(0,limit).join('');
     if(text.length>limit){
-      const complete=excerpt.match(/^.*[。！？.!?][”’]?/u)?.[0];
-      excerpt=(complete||excerpt.trimEnd())+'…';
+      const complete=excerpt.match(english?/^.*[.!?][”’"]?(?=\s|$)/u:/^.*[。！？][”’]?/u)?.[0];
+      if(complete)excerpt=complete;
+      else{
+        if(english&&!/\s/u.test(text[limit]))excerpt=excerpt.replace(/\s+\S*$/u,'');
+        excerpt=excerpt.trimEnd().replace(/[，、；,;…]+$/u,'')+'…';
+      }
     }
     preview=`<div class="old-pin"><strong>${tr(pin.current,{source})}</strong>
       ${excerpt?`<p>${tr(pin.excerpt,{excerpt})}</p>`:''}</div>
