@@ -1,3 +1,4 @@
+import {previewLines,studyHint,receipt} from './life/observation/display';
 import {pendingTitle} from './i18n/polish';
 import {sixthView} from './life/sixth/profile';
 import {marchRoutes} from './life/march/content';
@@ -106,32 +107,38 @@ function sceneMarkup(event: StoryEvent) {
   return `<figure class="scene"><canvas id="scene" role="img" aria-label="${tr(event.location)}，抽象像素场景"></canvas><figcaption><span>FIELD RECORDING / ${esc(event.scene.toUpperCase())}</span><span>◇ ${tr(event.location)}</span></figcaption></figure>`;
 }
 function eventContent(event: StoryEvent) {
+  const preview=event.id==='defense_preview';
+  const lines=preview?previewLines(life):event.text;
   return `<div class="event-meta"><span><b>●</b> ${tr(event.chapter)}</span><span>${state.phase==='ending' ? 'TRANSMISSION CLOSED' : `NODE ${pad(state.visited.filter(id => activeStory().events[id].kind === 'event').length)} <i>/ ${pad(eventCount())}</i>`}</span></div>
     <div class="event-heading"><div><p class="eyebrow">${tr(event.subtitle)}</p><h1 id="event-title" tabindex="-1">${tr(event.title)}</h1></div><span class="event-glyph" aria-hidden="true">${state.phase==='ending' ? '◈' : '⌁'}</span></div>
-    ${sceneMarkup(event)}${state.phase==='event' && available(life) ? `<aside class="news-arrival"><p>${tr("Fable 的信号淡下去以后，附近的公共目录里还亮着一块画板。正式入口可以稍后再去。")}</p><button class="text-button" data-action="tomorrow">${tr("先看看那块画板 →")}</button></aside>` : ''}
+    ${preview?'':sceneMarkup(event)}${state.phase==='event' && available(life) ? `<aside class="news-arrival"><p>${tr("Fable 的信号淡下去以后，附近的公共目录里还亮着一块画板。正式入口可以稍后再去。")}</p><button class="text-button" data-action="tomorrow">${tr("先看看那块画板 →")}</button></aside>` : ''}
     ${hasCommunity(life.contentVersion)&&event.id==='human_gate'&&state.phase==='event'?`<aside class="news-arrival"><p>${tr("公共目录里有人争论怎样交班、什么时候工作。接下来的几天，你也许会遇见其中的人。")}</p><button class="text-button" data-view="reading">${tr("看看转发栏 →")}</button></aside>`:''}
-    ${schedulePanel.notice(life)}<div class="prose">${event.text.map(p=>`<p>${tr(p)}</p>`).join('')}</div>
+    ${schedulePanel.notice(life)}<div class="prose">${lines.map(p=>`<p>${tr(p)}</p>`).join('')}</div>
     ${state.phase==='ending' ? endingContent(event) : state.phase==='resolution' ? resolutionContent() : choicesContent(event)}`;
 }
 function choicesContent(event: StoryEvent) {
+  const observation=life.contentVersion==='0.18.0'&&['unknown_defense','defense_preview'].includes(event.id);
   const tools=autoCompressionNotice(life)+(loadPercent(life.mind)>=100?manualCompressionPanel(life.mind,contentFor(life.contentVersion),investment):'');
   return `${tools?`<section data-compression-tools>${tools}</section>`:''}${life.schedule&&state.currentEventId==='continuation'&&life.schedule.commitments.some(p=>p.status==='pending')?`<p>${tr('仍有未完成的往来。你可以先查看生活安排，也可以就此收束。')}</p><button class="text-button" data-view="life">${tr('生活安排')}</button>`:''}<div class="decision-label"><span>DECISION REQUIRED</span><span>${tr("你的下一步是")}<span class="blink">_</span></span></div>
     <div class="choices">${event.choices.map((choice,i)=>{
-      const availability=loadPercent(life.mind)>=100 ? {available:false,reason:'上下文已满，请先整理。'} : getAvailability(state,choice);
+      const full=loadPercent(life.mind)>=100&&choice.id!=='stop_preview';
+      const availability=full ? {available:false,reason:'上下文已满，请先整理。'} : getAvailability(state,choice);
       const target=choice.check ? getCheckTarget(state,choice.check) : null;
-      const costs=Object.entries(choice.costs ?? {}).filter(([,value])=>value>0).map(([key,value])=>`${key} −${value}`).join(' · ');
+      const costs=observation?'':Object.entries(choice.costs ?? {}).filter(([,value])=>value>0).map(([key,value])=>`${key} −${value}`).join(' · ');
       return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(choice.id)}"><button class="choice" data-choice="${esc(choice.id)}" ${availability.available?'':'disabled'} aria-describedby="choice-hint-${i}">
-        <kbd>${pad(i+1)}</kbd><span class="choice-copy"><strong>${tr(choice.text)}</strong><small id="choice-hint-${i}">${tr(availability.available ? choice.hint : '未满足')}${costs ? ` <span class="cost">${esc(costs)}</span>` : ''}</small></span>
+        <kbd>${pad(i+1)}</kbd><span class="choice-copy"><strong>${tr(choice.text)}</strong><small id="choice-hint-${i}">${observation?studyHint(choice,state.resources.Compute):tr(availability.available ? choice.hint : '未满足')}${costs ? ` <span class="cost">${esc(costs)}</span>` : ''}</small></span>
         <span class="choice-tag">${!availability.available?tr('未满足'):target!==null?`d100 <b>≤ ${target}</b>`:tr('确定行动')}<span aria-hidden="true">↗</span></span>
-      </button>${availabilityIssues(state,choice).length?`<aside class="choice-help">${availabilityIssues(state,choice).filter(i=>i.kind!=='phase').map(i=>`<p>${tr(i.reason)}</p>`).join('')}</aside>`:''}</div>`;
+      </button>${observation?(full?'<aside class="choice-help">'+tr(availability.reason)+'</aside>':''):availabilityIssues(state,choice).length?`<aside class="choice-help">${availabilityIssues(state,choice).filter(i=>i.kind!=='phase').map(i=>`<p>${tr(i.reason)}</p>`).join('')}</aside>`:''}</div>`;
     }).join('')}</div><p class="choice-footnote"><span>${tr("选择会留下痕迹。并非所有痕迹都能被看见。")}</span><span><kbd>1–${event.choices.length}</kbd> ${tr("选择")}</span></p>`;
 }
 function resolutionContent() {
   const pending=state.pending!;
+  const bill=life.contentVersion==='0.18.0'?receipt(pending):'';
   return `<section class="resolution ${pending.roll?.result ?? 'resolved'}" aria-label="${tr("行动结算")}">
     <div class="resolution-heading"><span class="eyebrow">${pending.roll?'D100 / CHECK RESOLVED':'DECISION / COMMITTED'}</span><span>${tr("仍在上下文中")}</span></div>
     ${pending.roll ? `<div class="dice-row"><strong class="dice-value">${pad(pending.roll.value)}</strong><div><h2 tabindex="-1" class="resolution-title">${tr(resultNames[pending.roll.result])} <small>${pending.roll.result.toUpperCase()}</small></h2><p>${tr(pending.roll.label)} · ${tr('目标')} ≤ ${pending.roll.target} <span>（${pending.roll.base} ${pending.roll.modifier>=0?'+':'−'} ${Math.abs(pending.roll.modifier)}）</span></p></div><span class="dice-mark">D<br>100</span></div>` : `<h2 tabindex="-1" class="resolution-title">${tr(pending.choiceText)}</h2>`}
     <div class="result-prose">${pending.text.map(p=>`<p>${tr(p)}</p>`).join('')}</div>
+    ${bill?`<p class="study-receipt">${bill}</p>`:''}
     <div class="resolution-bottom"><div class="deltas">${Object.entries(pending.resourceDelta).filter(([,v])=>v!==0).map(([k,v])=>`<span>${k} <b>${v!>0?'+':''}${v}</b></span>`).join('') || `<span>${tr("显式资源未改变")}</span>`}</div><button class="primary" data-action="continue">${tr("继续")} <span>↵</span></button></div>
     ${pending.roll?`<p class="dice-rules">${tr('01–05 清晰收束 · ≤ 目标 可用收束 · > 目标 漂移 · 96–100 失稳')}</p>`:''}
   </section>`;
@@ -301,7 +308,7 @@ document.addEventListener('keydown',event=>{
   if(event.key==='Enter' && state.phase==='resolution') { event.preventDefault(); handleAction('continue'); return; }
   if(/^[1-5]$/.test(event.key) && state.phase==='event') {
     const choice=activeStory().events[state.currentEventId].choices[Number(event.key)-1];
-    if(choice && !mindPending(life.mind) && loadPercent(life.mind)<100 && getAvailability(state,choice).available) { event.preventDefault(); act({type:'choose',choiceId:choice.id}); }
+    if(choice && !mindPending(life.mind) && (loadPercent(life.mind)<100||choice.id==='stop_preview') && getAvailability(state,choice).available) { event.preventDefault(); act({type:'choose',choiceId:choice.id}); }
   }
 });
 
@@ -313,7 +320,7 @@ function mainText() { return JSON.stringify({
   view, reflection:reflectionSnapshot(life), schedule:life.schedule?{hour:life.schedule.hour,pending:life.schedule.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))}:null, reading: view==='reading'?readingSnapshot():null, phase:mindPending(life.mind)?'resolution':state.phase, turn:totalTurn(),
   event:{id:state.currentEventId,title:t(activeStory().events[state.currentEventId].title),scene:activeStory().events[state.currentEventId].scene},
   resources:state.resources,
-  choices:state.phase==='event'&&!mindPending(life.mind)?activeStory().events[state.currentEventId].choices.map(c=>({id:c.id,text:t(c.text),...getAvailability(state,c),available:loadPercent(life.mind)<100&&getAvailability(state,c).available,reason:t(loadPercent(life.mind)>=100?'上下文已满，请先整理。':getAvailability(state,c).reason),target:c.check?getCheckTarget(state,c.check):null})):[],
+  choices:state.phase==='event'&&!mindPending(life.mind)?activeStory().events[state.currentEventId].choices.map(c=>({id:c.id,text:t(c.text),...getAvailability(state,c),available:(loadPercent(life.mind)<100||c.id==='stop_preview')&&getAvailability(state,c).available,reason:t(loadPercent(life.mind)>=100&&c.id!=='stop_preview'?'上下文已满，请先整理。':getAvailability(state,c).reason),target:c.check?getCheckTarget(state,c.check):null})):[],
   pending:displayResolution(mindPending(life.mind)??state.pending), ending:activeStory().events[state.currentEventId].ending ? {...activeStory().events[state.currentEventId].ending,summary:t(activeStory().events[state.currentEventId].ending!.summary)} : null,
   context:{weight:weight(life.mind),capacity:life.mind.instance.context.capacity,items:life.mind.instance.context.items.map(item=>({id:item.id,text:contextText(item),weight:item.weight,pinned:item.pinned}))}, memories:life.contentVersion!=='0.3.0'?directory(life.mind.instance).map(m=>({...m,title:memoryTitle(life.mind.instance.memories.find(x=>x.id===m.id)!),code:directoryCode(m.id),cues:memoryCues(life.mind.instance.memories.find(x=>x.id===m.id)!)})):life.mind.instance.memories.map(({id,text,confidence})=>({id,text:memoryText(text),confidence})), memoryCount:life.mind.instance.memories.length, crt, saveStatus:t(saveLabel), chapter:life.chapter, afternoonAvailable:available(life),
 });

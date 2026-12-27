@@ -1,5 +1,6 @@
 import {entry as badge,tray} from '../life/badge/copy.json';
-import {usable,shipTag,missingLine} from '../life/ship-radio/retained';
+import {usable} from './retained';
+import {shipTag,missingLine} from '../life/ship-radio/retained';
 import {replySpace,ui} from '../life/first-reply/space';
 import {materialWeight} from '../life/decision-gap/capacity';
 import gapCopy from '../life/decision-gap/copy.json';

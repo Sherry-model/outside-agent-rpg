@@ -1,3 +1,5 @@
+import {onlyTopic} from '../life/observation/retained';
+import {days_structure as film,preview as clip} from '../life/observation/copy.json';
 import {event as wedding} from '../life/lakeside/copy.json';
 import {shipTag,missingLine} from '../life/ship-radio/retained';
 import {second as shipCheck} from '../life/ship-radio/copy.json';
@@ -127,6 +129,12 @@ export function choiceHelp(content:Content,s:State,c:Choice,investment:number,gu
   const tags=[...new Set([c.requiresTag,c.check?.supportTag].filter((tag):tag is string=>!!tag))];
   for(const tag of content.semantic?tags:[]) {
     const h=knowledgeHelp(s,tag),support=tag!==c.requiresTag;
+    if(tag==='film_jump'){
+      if(h.status==='nearby')continue;
+      const m=h.candidates[0];
+      if(!m){blocks.push('<p>'+tr(onlyTopic(s)?film.blocked.thin:film.blocked.absent)+'</p>');continue}
+      blocks.push('<p>'+tr(m.shortfall?film.blocked.space:film.blocked.recall,{cue:tr(clip.cue),space:m.shortfall})+'</p>');
+    }
     if(shipTag(tag)){
       if(h.status==='nearby')continue;
       if(h.status!=='recallable'){blocks.push('<p>'+tr(missingLine(s,tag))+'</p>');continue;}
@@ -134,11 +142,11 @@ export function choiceHelp(content:Content,s:State,c:Choice,investment:number,gu
     if(support)blocks.push(`<p>${tr('可回想以增加判定支持；没有支持仍可行动，不保证判定成功。')}</p>`);
     if(h.status==='nearby') blocks.push(`<p>${tr(h.belief?'这种判断已在近处。':'所需内容已在近处。')}</p>`+helperButton('data-help-context',c.id,'查看近处'));
     else if(h.status==='recallable') {
-      blocks.push(`<p>${shipTag(tag)?tr(shipCheck.recall):tr('尚未回想 · 有 {count} 个可用入口',{count:h.candidates.length})}</p>`);
+      if(tag!=='film_jump')blocks.push(`<p>${shipTag(tag)?tr(shipCheck.recall):tr('尚未回想 · 有 {count} 个可用入口',{count:h.candidates.length})}</p>`);
       const candidate=(m:typeof h.candidates[number])=>`<div class="recall-candidate"><strong>${escapeHtml(m.title)} · ${tr('目录')} ${escapeHtml(m.code)}</strong>${!shipTag(tag)&&m.cues.length?`<p class="memory-cues">${m.cues.map(escapeHtml).join(' · ')}</p>`:''}
         <p>${tr('另占 {cost} Context：{used} → {next} / {capacity}；Compute 不变',{cost:m.cost,used:m.used,next:m.used+m.cost,capacity:m.capacity})}</p>
         ${shipTag(tag)?'':`<p>${tr(h.belief?'回想后可表达这种判断。':support?'回想后可提供这次判定的支持。':'回想后可满足这项引用的认知条件。')}</p>`}
-        ${m.shortfall?`<p>${tr('近处放不下，需先腾出 {count} Context。',{count:m.shortfall})}</p>`:m.fullAfter?`<p>${tr('回想后将满载，继续行动还需腾出至少 1 Context。')}</p>`:''}
+        ${m.shortfall?(tag==='film_jump'?'':`<p>${tr('近处放不下，需先腾出 {count} Context。',{count:m.shortfall})}</p>`):m.fullAfter?`<p>${tr('回想后将满载，继续行动还需腾出至少 1 Context。')}</p>`:''}
         <button class="text-button" data-help-recall="${escapeHtml(m.id)}" data-help-tag="${escapeHtml(tag)}" data-help-choice="${escapeHtml(c.id)}" ${m.allowed?'':'disabled'}>${tr(m.fullAfter&&!m.shortfall?'仅回想摘要':'回想这条')}</button>
         ${m.fullAfter?helperButton('data-help-context',c.id,'先整理近处'):''}</div>`;
       blocks.push(candidate(h.candidates[0]));

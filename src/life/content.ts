@@ -1,3 +1,5 @@
+import {withObservation,observationRoutes} from './observation/content';
+import {previewNote} from './observation/story';
 import {walkTest} from './walk-test/profile';
 import {withBadge} from './badge/content';
 import {withFollowing} from './following/content';
@@ -91,7 +93,7 @@ export function parseLifeContent(data: unknown, story: Story): LifeContent {
   }
   return structuredClone(data);
 }
-export const config = raw as LifeContent;
+export const config:LifeContent = {...raw as LifeContent,observations:{...(raw as LifeContent).observations,defense_preview:previewNote}};
 // The empty mainline node is owned by the outer router; ordinary choices remain in the main story JSON.
 const legacyContent: Content = {
   ...afternoon, id: 'outside-life', version: old.version, start: 'mainline',
@@ -136,10 +138,10 @@ const sixthContent=withReadingThreads(withMarch(withReadingThreads(withGap(gapBa
 const reviewContent=withReadingThreads(sixthContent,homeReview,'0.18.0');
 const bellContent=withBell(withFirstReply(withReadingThreads(reviewContent,emptyCue,'0.18.0')));
 const followingContent=withFollowing(withReadingThreads(bellContent,shipProfile,'0.18.0'));
-const painterContent=withReadingThreads(withBadge(withWedding(followingContent)),walkTest,'0.18.0');
+const painterContent=withObservation(withReadingThreads(withBadge(withWedding(followingContent)),walkTest,'0.18.0'));
 validatePublications(publicationsFor('0.18.0'),painterContent,profileFor('0.18.0'),gapLibrary('0.18.0').entries,gapManifest('0.18.0'));
 export function contentFor(version: LifeContent['version']): Content { return version==='0.3.0' ? legacyContent : version==='0.4.0' ? previousContent : version==='0.5.0' ? cognitionContent : version==='0.6.0' ? communityContent : version==='0.6.1' ? revisedCommunityContent : version==='0.7.0' ? communityBContent : version==='0.7.1' ? revisedCommunityBContent : version==='0.8.0' ? communityCContent : version==='0.9.0' ? communityDContent : version==='0.10.0' ? endingsContent : version==='0.11.0'?dailyContent:version==='0.12.0'?scheduledContent:version==='0.13.0'?continuationContent:version==='0.14.0'?readingThreadsContent:version==='0.15.0'?readingStoriesContent:version==='0.16.0'?selfInquiryContent:version==='0.17.0'?revisedInquiryContent:painterContent; }
 export function routedContent(version:LifeContent['version'],state:State):Content {
-  const content=version==='0.18.0'?marchRoutes(painterRoutes(contentFor(version),state),state):contentFor(version);
+  const content=version==='0.18.0'?observationRoutes(marchRoutes(painterRoutes(contentFor(version),state),state),state):contentFor(version);
   return (version==='0.11.0'||hasScheduler(version))?dailyRoutes(endingsRoutes(communityDRoutes(content,state),state),state):hasEndings(version)?endingsRoutes(communityDRoutes(content,state),state):version==='0.9.0'?communityDRoutes(content,state):version==='0.8.0'?communityCRoutes(content,state):(version==='0.7.0'||version==='0.7.1')?communityBRoutes(content,state):hasCommunity(version)?communityRoutes(content,state):content;
 }

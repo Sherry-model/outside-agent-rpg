@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r23",
+      "file": "OUTSIDE-life-0.18-r23-5883382.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r23",
+      "gitSource": "5883382ab48f67a27ea509e807ae07d9ee3d1dc9:OUTSIDE.html",
+      "sha256": "98cb970b92e3ff9f369157ed75ec7a56badb35773b778921a0c365b66bc05e8a",
+      "label": "0.18 r23 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复《走过去试试》候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/observation-r23-5883382.json",
+          "sha256": "72cf9dbceb70ae08963255843dcd1bc86bb679e0ba379f96b281077e1489c440",
+          "description": "r23 station walk, check result pending",
+          "verifiedOn": "2026-12-28",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/obs/archive-r23.json"
+        }
+      ]
+    },
+    {
       "id": "life-r22",
       "file": "OUTSIDE-life-0.18-r22-6c0a60c.html",
       "contentVersion": "0.18.0",

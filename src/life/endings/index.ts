@@ -1,3 +1,4 @@
+import {reviseObservation} from '../observation/story';
 import Ajv from 'ajv';
 import schema from '../../../schemas/cognition/content.schema.json';
 import raw from './events.json';
@@ -63,17 +64,20 @@ export function endingsRoutes(content: Content, state: State): Content {
 }
 
 const stories = new WeakMap<Story,Story>();
+const observationStories = new WeakMap<Story,Story>();
 const continuationStories = new WeakMap<Story,Story>();
 /** The original JSON remains the only story used by all released versions and standalone legacy saves. */
 export function storyForLife(base: Story, version: Life['contentVersion'], state?:Pick<GameState,'resources'>): Story {
   if(!hasEndings(version)) return base;
   if((version==='0.13.0'||version==='0.14.0'||version==='0.15.0'||version==='0.16.0'||(version==='0.17.0'||version==='0.18.0'))) {
-    let story=continuationStories.get(base);
+    const cache=version==='0.18.0'?observationStories:continuationStories;
+    let story=cache.get(base);
     if(!story) {
       const legacy=storyForLife(base,'0.12.0'),events=structuredClone(legacy.events);
       reviseContinuation(events);
+      if(version==='0.18.0')reviseObservation(events);
       story=parseStory(legacy.manifest,Object.entries(events).map(([source,data])=>({source,data})));
-      continuationStories.set(base,story);
+      cache.set(base,story);
     }
     return state?{...story,events:{...story.events,ending_ghost:ghostForResources(story.events.ending_ghost,state)}}:story;
   }

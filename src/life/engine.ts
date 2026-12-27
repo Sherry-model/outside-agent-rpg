@@ -1,3 +1,4 @@
+import {previewNote,researchNote} from './observation/story';
 import {pendingShipLine} from './ship-radio/retained';
 import {showForward} from './first-reply/content';
 import {gapNavigation} from './decision-gap/navigation';
@@ -158,11 +159,20 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if (episodeActive(life)) throw new Error('请先结束当前这段经历。');
     if (pending(life.mind)) throw new Error('请先确认整理结果。');
     if (command.type === 'choose') {
-      if (loadPercent(life.mind) >= 100) throw new Error('上下文已满，请先整理。');
+      if (loadPercent(life.mind) >= 100 && command.choiceId!=='stop_preview') throw new Error('上下文已满，请先整理。');
       const previous = {...life.state.personality};
       life.state = choose(story,life.state,command.choiceId);
       const result = life.state.pending!;
-      add(life,{id:`decision-${life.state.turn}`,text:[result.choiceText,...result.text].join(' '),weight:configFor(life.contentVersion).outcomeWeight,tags:[`decision_${result.choiceId}`],confidence:'HIGH',sourceLabel:story.events[result.eventId].title},result.eventId,`decision:${result.eventId}:${result.choiceId}:${result.roll?.result ?? 'certain'}`);
+      const note=life.contentVersion==='0.18.0'?researchNote(result):undefined;
+      if(result.choiceId==='study_more'){
+        // A completed study supersedes its loose preview. Preserve explicitly pinned originals.
+        const context=life.mind.instance.context;
+        context.items=context.items.filter(i=>i.pinned||i.sourceId!=='defense_preview'||i.text!==previewNote.text);
+      }
+      add(life,note??{id:`decision-${life.state.turn}`,text:[result.choiceText,...result.text].join(' '),weight:configFor(life.contentVersion).outcomeWeight,tags:[`decision_${result.choiceId}`],confidence:'HIGH',sourceLabel:story.events[result.eventId].title},result.choiceId==='preview'?'defense_preview':result.eventId,`decision:${result.eventId}:${result.choiceId}:${result.roll?.result ?? 'certain'}`);
+      // The paid observation and its prompt share a single action. No scheduler or
+      // automatic compression boundary here. A terminal payment still gets its receipt.
+      if(result.choiceId==='preview'&&result.nextEventId==='defense_preview')life.state=advance(story,life.state);
       fromMain(life,previous);
     } else {
       life.state = advance(story,life.state); fromMain(life);
@@ -216,7 +226,7 @@ function enterDaysNode(life:Life,id:string) {
 /** The days begin after the defense encounter, before the inherited task returns. */
 function beginDays(life:Life):boolean {
   if(!(life.contentVersion==='0.5.0'||hasCommunity(life.contentVersion))||life.interlude!=='unvisited'||life.state.phase!=='event')return false;
-  if(life.state.journal.at(-1)?.eventId!=='unknown_defense'||!['old_memory','continuation'].includes(life.state.currentEventId))return false;
+  if(!['unknown_defense','defense_preview'].includes(life.state.journal.at(-1)?.eventId??'')||!['old_memory','continuation'].includes(life.state.currentEventId))return false;
   life.interlude='active';life.mind.instance.nodeId='days_tickets';life.mind.instance.phase='event';life.mind.instance.pendingId=null;
   const node=contentFor(life.contentVersion).nodes.find(n=>n.id==='days_tickets')!;
   if(node.facts) life.mind.world.flags={...life.mind.world.flags,...node.facts};
