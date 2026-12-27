@@ -1,3 +1,4 @@
+import {pendingShipLine} from './ship-radio/retained';
 import {showForward} from './first-reply/content';
 import {gapNavigation} from './decision-gap/navigation';
 import {recordChoice} from './decision-gap/sheet';
@@ -76,12 +77,18 @@ export function createLife(story: Story, seed: number, baseline: JourneySave | n
   if (state.phase !== 'ending' && !beginDays(life)) observe(life);
   return life;
 }
-function coreStep(story: Story, before: Life, command: LifeCommand, replaying=false): Life {
+function coreStep(story: Story, before: Life, command: LifeCommand, replaying:boolean, recorded: LifeCommand): Life {
   story = storyForLife(story,before.contentVersion);
   if (before.commands.length >= (before.schedule?4096:500)) throw new Error('本原型记录已达上限，请导出本局。');
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
-  life.commands.push(structuredClone(command));
+  life.commands.push(structuredClone(recorded));
+  if(recorded.type==='pin-ship-receipt'){
+    const line=pendingShipLine(life.mind);
+    if(life.contentVersion!=='0.18.0'||life.schedule?.active?.id!=='ship_radio'||!line)
+      throw new Error('当前不能执行此行动。');
+    for(const item of life.mind.instance.context.items)item.pinned=item===line;
+  }
   if(command.type==='gap-material'){openGapMaterial(life);return life;}
   if(command.type==='cat-record'){
     const bill=life.catBill;
@@ -176,8 +183,10 @@ function settleExhaustion(life:Life) {
   }
 }
 
-function applyStep(story:Story,before:Life,command:LifeCommand,replaying=false):Life {
-  const life=coreStep(story,before,command,replaying);
+function applyStep(story:Story,before:Life,recorded:LifeCommand,replaying=false):Life {
+  // Journal one explicit action, then use the normal return and compression boundary.
+  const command:LifeCommand=recorded.type==='pin-ship-receipt'?{type:'cognition',command:{type:'continue'}}:recorded;
+  const life=coreStep(story,before,command,replaying,recorded);
   if(painterReturn(before,life,contentFor(life.contentVersion)))toMain(life);
   // Read the new return receipt / invitation before any automatic compression of it.
   const painterArrival=life.contentVersion==='0.18.0'&&before.mind.instance.nodeId!==life.mind.instance.nodeId

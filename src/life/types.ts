@@ -12,6 +12,7 @@ export interface AutoCompression {
 }
 
 export type LifeCommand =
+  | {type:'pin-ship-receipt'}
   | {type:'gap-material'}
   | {type:'cat-record'; action:'pay'|'terms'}
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }

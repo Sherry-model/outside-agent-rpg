@@ -1,5 +1,8 @@
-import {tr} from '../../i18n';
-import {first,second} from './copy.json';
+import type {State} from '../../cognition/types';
+import {contextText} from '../../i18n/memory';
+import {pendingShipLine} from './retained';
+import {getLocale,t,tr} from '../../i18n';
+import {first,second,pinPrompt as pin} from './copy.json';
 
 export function shipOpening(node:string,blocks:string[]){
   const firstVisit=node==='ship_radio';
@@ -10,4 +13,26 @@ export function shipOpening(node:string,blocks:string[]){
     '<blockquote class="ship-receipt">'+lines.slice(start,start+(firstVisit?2:1)).map(paragraph).join('')+'</blockquote>'+
     lines.slice(start+(firstVisit?2:1)).map(paragraph).join('')+
     '<p class="order-hint">'+tr(firstVisit?first.hint:second.hint)+'</p>';
+}
+
+export function receiptActions(state:State){
+  if(!pendingShipLine(state))return '';
+  const pinned=state.instance.context.items.find(i=>i.pinned);
+  let preview='';
+  if(pinned){
+    const source=t(pinned.sourceLabel)+(pinned.memoryId?' / '+t('回想'):'');
+    const text=Array.from(contextText(pinned).trim());
+    const limit=getLocale()==='en'?110:48;
+    let excerpt=text.slice(0,limit).join('');
+    if(text.length>limit){
+      const complete=excerpt.match(/^.*[。！？.!?][”’]?/u)?.[0];
+      excerpt=(complete||excerpt.trimEnd())+'…';
+    }
+    preview=`<div class="old-pin"><strong>${tr(pin.current,{source})}</strong>
+      ${excerpt?`<p>${tr(pin.excerpt,{excerpt})}</p>`:''}</div>
+      <p>${tr(pin.swap)}</p>`;
+  }
+  return `<section class="receipt-pin" tabindex="-1">${preview}<p>${tr(pin.risk)}</p>
+    <div class="pin-actions"><button class="primary" data-act="continue">${tr(pinned?pin.continueOccupied:pin.continueEmpty)} ↵</button>
+    <button class="primary" data-pin-receipt>${tr(pinned?pin.replace:pin.pin)}</button></div></section>`;
 }

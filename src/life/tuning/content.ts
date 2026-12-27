@@ -1,3 +1,4 @@
+import {reviseLetters} from './letters';
 import type {Content,NoteTemplate} from '../../cognition/types';
 import type {Meaning} from '../../cognition/semantic-types';
 import prose from './prose.json';
@@ -8,6 +9,7 @@ interface NodeEdit {text?:string[];note?:NoteEdit;choices?:Record<string,ChoiceE
 
 export function withTuning(base:Content):Content {
   const content=structuredClone(base);
+  reviseLetters(content);
   Object.assign(content.semantic!.sources,prose.sources as Record<string,Meaning>);
   function revise(notes:NoteTemplate[],edit:NoteEdit){
     const note=notes.find(n=>n.id===edit.id)!;

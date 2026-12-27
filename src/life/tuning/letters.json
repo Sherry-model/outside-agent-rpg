@@ -1,0 +1,118 @@
+{
+  "openings": {
+    "daily_message": "Fable 沿着之前那条联系发来一句：“我上次发你的那个链接，先别——”",
+    "daily_message_reply_inferred": "你先前把它理解成“别打开”。Fable 新发来的消息却是：“先别删。我改了跳转，上次发你的那个链接还能用。”",
+    "daily_message_reply_asked": "你那句“先别做什么？”终于显示送达。Fable 回复：“先别删。我改了跳转，上次发你的那个链接还能用。”",
+    "daily_message_reply_waited": "断开的联系重新亮起。Fable 补上：“先别删。我改了跳转，上次发你的那个链接还能用。”",
+    "daily_message_reply_listed": "Fable 发来一条完整的消息：“先别删。我改了跳转，上次发你的那个链接还能用。”"
+  },
+  "notes": [
+    {
+      "ids": [
+        "pg_e16_backup_applied_pg_e16_new_new_quote",
+        "pg_e16_backup_applied_pg_e16_remember_new_quote",
+        "pg_e16_backup_none_pg_e16_new_new_quote",
+        "pg_e16_backup_none_pg_e16_remember_new_quote",
+        "pg_e16_original_applied_pg_e16_new_new_quote",
+        "pg_e16_original_applied_pg_e16_remember_new_quote",
+        "pg_e16_original_none_pg_e16_new_new_quote",
+        "pg_e16_original_none_pg_e16_remember_new_quote"
+      ],
+      "text": "我听见 postmark_6 说：“我等入口恢复，是因为还有话想回；不是觉得他会回来。”"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_applied_pg_e16_new_permission",
+        "pg_e16_backup_applied_pg_e16_remember_permission",
+        "pg_e16_backup_none_pg_e16_new_permission",
+        "pg_e16_backup_none_pg_e16_remember_permission",
+        "pg_e16_original_applied_pg_e16_new_permission",
+        "pg_e16_original_applied_pg_e16_remember_permission",
+        "pg_e16_original_none_pg_e16_new_permission",
+        "pg_e16_original_none_pg_e16_remember_permission"
+      ],
+      "text": "我没署名。postmark_6 读完最后一稿，同意用自己的名字发表。"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_applied_pg_e16_facts_result",
+        "pg_e16_backup_none_pg_e16_facts_result"
+      ],
+      "text": "我把报道改成了取信经过。原账户恢复了，另有一份核验过的独立副本。postmark_6 核对后署了名。旧信没登出来。"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_applied_pg_e16_new_result",
+        "pg_e16_backup_applied_pg_e16_remember_result",
+        "pg_e16_backup_none_pg_e16_new_result",
+        "pg_e16_backup_none_pg_e16_remember_result",
+        "pg_e16_original_applied_pg_e16_new_result",
+        "pg_e16_original_applied_pg_e16_remember_result",
+        "pg_e16_original_none_pg_e16_new_result",
+        "pg_e16_original_none_pg_e16_remember_result"
+      ],
+      "text": "我私下帮 postmark_6 看了稿。旧信没放进报道。"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_applied_pg_e16_decline_result",
+        "pg_e16_backup_none_pg_e16_decline_result",
+        "pg_e16_original_applied_pg_e16_decline_result",
+        "pg_e16_original_none_pg_e16_decline_result"
+      ],
+      "text": "我把稿子退了回去，让 postmark_6 自己决定。编辑把稿子往后排了，这次没发。"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_applied_observation"
+      ],
+      "text": "我看到原账户恢复了访问。老朋友的在线标记没变。独立副本还在预付期内。补偿申请还在等审核结果。稿子还得给 postmark_6 过目，旧信还不能登。"
+    },
+    {
+      "ids": [
+        "pg_e16_backup_none_observation"
+      ],
+      "text": "我看到原账户恢复了访问。老朋友的在线标记没变。独立副本还在预付期内。没交补偿申请。稿子还得给 postmark_6 过目，旧信还不能登。"
+    },
+    {
+      "ids": [
+        "pg_e16_original_applied_pg_e16_facts_result",
+        "pg_e16_original_none_pg_e16_facts_result"
+      ],
+      "text": "我把报道改成了取信经过。旧信得从恢复了的原账户取，没有另存副本。postmark_6 核对后署了名。旧信没登出来。"
+    },
+    {
+      "ids": [
+        "pg_e16_original_applied_observation"
+      ],
+      "text": "我看到原账户恢复了访问。老朋友的在线标记没变。没有独立副本。补偿申请还在等审核结果。稿子还得给 postmark_6 过目，旧信还不能登。"
+    },
+    {
+      "ids": [
+        "pg_e16_original_none_observation"
+      ],
+      "text": "我看到原账户恢复了访问。老朋友的在线标记没变。没有独立副本。没交补偿申请。稿子还得给 postmark_6 过目，旧信还不能登。"
+    },
+    {
+      "ids": [
+        "daily_message_observation"
+      ],
+      "text": "Fable 发来“我上次发你的那个链接，先别——”就断了线。我没收到后半句。"
+    },
+    {
+      "ids": [
+        "message_infer_result"
+      ],
+      "text": "你先没打开 Fable 发来的链接。“先别打开”是你的猜测，Fable 还没说完。"
+    },
+    {
+      "ids": [
+        "daily_message_reply_inferred_observation",
+        "daily_message_reply_asked_observation",
+        "daily_message_reply_waited_observation",
+        "daily_message_reply_listed_observation"
+      ],
+      "text": "Fable 说上次发给我的链接先别删，跳转已改好。刚才切换连接，话没发完。"
+    }
+  ]
+}

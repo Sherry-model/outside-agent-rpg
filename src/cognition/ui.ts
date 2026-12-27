@@ -1,7 +1,7 @@
 import {tray,order as badgeOrder} from '../life/badge/copy.json';
 import {event as wedding} from '../life/lakeside/copy.json';
 import {event as trial} from '../life/following/copy.json';
-import {shipOpening} from '../life/ship-radio/display';
+import {shipOpening,receiptActions} from '../life/ship-radio/display';
 import {first as shipFirst} from '../life/ship-radio/copy.json';
 import {wageOpening} from '../life/mara-bell/opening';
 import {ui as bellUI} from '../life/mara-bell/copy.json';
@@ -107,9 +107,9 @@ export function mount(host?: Host) {
   }
   function terminal() {
     const node = currentNode(content, state), result = visibleResult();
+    const period=t(node.period??'一个普通的午后'),episode=t(host?.episodeTitle??'历史独立片段');
     const receipt=result?.next==='badge_tray';
-    const opening=receipt?[]:node.id==='badge_tray'||node.id==='lake_wedding'?(result?[]:node.text)
-      :node.id==='follow_trial'?(result?[]:[...node.text,trial.hint])
+    const opening=receipt?[]:node.id==='badge_tray'||node.id==='lake_wedding'||node.id==='follow_trial'?(result?[]:node.text)
       :node.id==='days_wage'?wageOpening(state,node.text):quotePage(node.id)?quoteOpening(node.text):applicationOpening(node.id,node.text);
     const full = loadPercent(state) >= 100;
     const newsIds = new Set(node.receive ?? []);
@@ -117,13 +117,13 @@ export function mount(host?: Host) {
     let controls = '';
     if (result) {
       const heading=node.id==='first_reply_wake'||node.id==='first_reply_online'?'':`<h2 class="resolution-title" tabindex="-1">${tr(receipt?badgeOrder.title:result.title)}</h2>`;
-      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose${receipt?' badge-order':''}">${receipt?result.text.map(badgeParagraph).join(''):node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button></section>`;
+      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose${receipt?' badge-order':''}">${receipt?result.text.map(badgeParagraph).join(''):node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${host?.automation?.introduction()??''}${receiptActions(state)||`<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button>`}</section>`;
     } else if (state.instance.phase === 'ending') {
       controls = `<section class="ending-block"><p class="eyebrow">${tr("这一段经历暂时结束")}</p><p class="ending-summary">${tr(node.title)}</p><div class="fragment-actions">${fragmentMemoryLink(state)} ${host ? `<button class="primary" data-act="return-main">${tr(host.returnLabel ?? '回到正式入口')} →</button>` : `<button class="text-button" data-act="restart">${tr("另一个午后 ↻")}</button>`}</div></section>`;
     } else {
       const compressible = !canCompress(state,content);
       const needsInvestment = node.choices.some(c => c.check);
-      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section><div class="choices">${node.choices.map((c, index) => {
+      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section>${node.id==='follow_trial'?`<p class="order-hint">${tr(trial.hint)}</p>`:''}<div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
         const advance=!reason&&c.id==='first_reply_accept'?replyAdvance(content,state,c):undefined;
         const depletes=node.id==='lake_wedding'&&!reason&&c.costs?.Compute===state.instance.resources.Compute;
@@ -132,7 +132,7 @@ export function mount(host?: Host) {
         return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${hint?`<small>${tr(hint)}${depletes?' '+tr(wedding.depletion):''}</small>`:''}</span></button>${advance?.action??''}${choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
       }).join('')}</div>`;
     }
-    return `<div class="event-meta"><span>${tr(node.period ?? '一个普通的午后')}</span><span>${tr(host?.episodeTitle ?? '历史独立片段')}</span></div><div class="event-heading"><div><p class="eyebrow">${node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
+    return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
   }
   function memories() {
     if(content.semantic) return directoryPanel(state,guide.options(state.instance.phase==='event'?currentNode(content,state).choices:[]));
@@ -169,6 +169,12 @@ export function mount(host?: Host) {
   }
   function action(name: string) {
     if(host?.storage&&(['save-manual','load-manual'].includes(name))){const message=host.storage.action(name);if(message)saves(message);return;}
+    if (name === 'back-to-receipt') {
+      view='terminal';render();
+      const prompt=app.querySelector<HTMLElement>('.receipt-pin');
+      prompt?.focus({preventScroll:true});prompt?.scrollIntoView({block:'center'});
+      return;
+    }
     if (name === 'continue') act({ type: 'continue' });
     if (name === 'compress') act({ type: 'compress', investment });
     if (name === 'legacy') { if(host) { message('读完这段经历后继续本局。'); } else { location.hash = ''; location.reload(); } }

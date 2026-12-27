@@ -9,10 +9,10 @@
   },
   {
     "facet": "idle_learn_result",
-    "gist": "你读了一段不在任务范围里的材料。",
+    "gist": "旧站台公告把“末班”划掉，改成了“下一班”",
     "cue": {
-      "zh-CN": "空闲时段",
-      "en": "Idle time"
+      "zh-CN": "旧站台公告",
+      "en": "Old platform notice"
     }
   },
   {

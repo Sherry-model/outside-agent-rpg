@@ -73,3 +73,11 @@
   .badge-refunds .refund-divider { display: none; }
   .badge-refunds .refund-status + span { margin-top: .6em; }
 }
+
+.receipt-pin { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.receipt-pin p { font: 14px/1.65 var(--body); margin: .6rem 0; }
+.old-pin { padding: .85rem 1rem; background: #171b16; border-left: 2px solid var(--green); }
+.old-pin strong { color: var(--green); font: 13px/1.5 var(--body); }
+.old-pin p { margin-bottom: 0; }
+.pin-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.pin-actions .primary { flex: 1 1 15rem; margin: 0; white-space: normal; line-height: 1.5; }

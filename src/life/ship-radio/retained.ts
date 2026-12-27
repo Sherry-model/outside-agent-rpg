@@ -27,3 +27,13 @@ export function missingLine(s:State,tag:string){
   if(context.items.some(i=>coarse(i.meaning))||memories.some(m=>coarse(m.body)))return second.topicOnly;
   return second.noGist;
 }
+
+// The receipt may be protected only while its own promise is awaiting confirmation.
+export function pendingShipLine(s:State){
+  const i=s.instance;
+  if(i.nodeId!=='ship_radio'||i.phase!=='resolution')return;
+  const entry=s.history.find(h=>h.id===i.pendingId);
+  if(entry?.command.type!=='choose'||entry.command.choiceId!=='ship_radio_keep'||
+    entry.resolution?.next!=='schedule_return')return;
+  return i.context.items.find(item=>item.historyId===i.pendingId&&usable(item,'ship_exact'));
+}

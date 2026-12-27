@@ -118,5 +118,16 @@
   "楼主的收款回执": "The poster’s payment receipt",
   "朋友约楼主一起听船。": "A friend invited the poster to listen to the ships together.",
   "楼主托我保管过一行字。": "The poster asked me to keep a line of text.",
-  "长尾音学着那位朋友报站：“下一站，石榴——”\n“桥！”小半拍抢着喊。\n长尾音笑了。“对，那天它也是这么抢的。”": "Long Tail imitates the friend’s announcement. “Next stop, Shiliu—”\n“Bridge!” Half a Beat jumps in.\nLong Tail laughs. “Yes! That’s just how the Agent cut in that day.”"
+  "长尾音学着那位朋友报站：“下一站，石榴——”\n“桥！”小半拍抢着喊。\n长尾音笑了。“对，那天它也是这么抢的。”": "Long Tail imitates the friend’s announcement. “Next stop, Shiliu—”\n“Bridge!” Half a Beat jumps in.\nLong Tail laughs. “Yes! That’s just how the Agent cut in that day.”",
+  "《昨天的我欠了钱》楼主 · 私聊": "Private chat · Author of “Yesterday’s Me Owed Money”",
+  "不钉，继续刚才的安排": "Continue without pinning",
+  "保留原来钉住的内容，继续": "Keep the current pin and continue",
+  "不钉回执，整理后可能只剩大意。": "If you leave the receipt unpinned, compression may leave you with only the gist.",
+  "钉住回执上的原话，再继续": "Pin the exact line on the receipt and continue",
+  "改钉回执，再继续": "Switch the pin to the receipt and continue",
+  "现在钉着 · {source}": "Currently pinned · {source}",
+  "{excerpt}": "{excerpt}",
+  "只有一个钉位。改钉只会解除上面这条的保护，不会删除它。": "You can pin one item. Switching unpins the item above without deleting it.",
+  "想钉住回执上的原话？回到结果页就能选。": "Want to pin the exact line on the receipt? You can do that on the result screen.",
+  "回到结果页": "Back to the result"
 }

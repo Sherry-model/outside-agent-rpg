@@ -98,6 +98,7 @@ export class SchedulePanel {
     return (life.mind.instance.nodeId==='days_wage'?reportButton(life):'')+transitionNotice(life)+painterDisplay(life)+newsNotice(life)+painterInvitation(life)+(p?.deferredHours?`<aside class="schedule-notice">${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</aside>`:'');
   }
   action(target:HTMLElement,root:HTMLElement):LifeCommand|null {
+    if(target.hasAttribute('data-pin-receipt'))return {type:'pin-ship-receipt'};
     if(target.hasAttribute('data-first-reply'))return {type:'open-first-reply'};
     if(target.hasAttribute('data-gap-material'))return {type:'gap-material'};
     if(target.dataset.catRecord==='terms'||target.dataset.catRecord==='pay')return {type:'cat-record',action:target.dataset.catRecord};
@@ -110,4 +111,4 @@ export class SchedulePanel {
     return null;
   }
 }
-export const SCHEDULE_SELECTOR='[data-first-reply],[data-gap-material],[data-cat-record],[data-soup],[data-open-report],[data-painter-invite],[data-schedule-hours],[data-schedule-respond],[data-schedule-wait]';
+export const SCHEDULE_SELECTOR='[data-pin-receipt],[data-first-reply],[data-gap-material],[data-cat-record],[data-soup],[data-open-report],[data-painter-invite],[data-schedule-hours],[data-schedule-respond],[data-schedule-wait]';

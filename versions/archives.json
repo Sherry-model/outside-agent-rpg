@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r21",
+      "file": "OUTSIDE-life-0.18-r21-7d27aa1.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r21",
+      "gitSource": "7d27aa1a79bfdb63be6225c32a47c2c82b7f1c2a:OUTSIDE.html",
+      "sha256": "0d404d55b8401782565b71b9293b2f0473c594b0ed2ad520a96b3a95b9d98eba",
+      "label": "0.18 r21 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r21 候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/ship-r21-7d27aa1.json",
+          "sha256": "097158c8a6d939643d9ca91ab942ee2df28e2a5fe7033c1da62823e66d6d56bb",
+          "description": "r21 ship receipt awaiting confirmation at command 61",
+          "verifiedOn": "2026-12-27",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/pin/archive-r21.json"
+        }
+      ]
+    },
+    {
       "id": "life-r20",
       "file": "OUTSIDE-life-0.18-r20-e5d66a2.html",
       "contentVersion": "0.18.0",
