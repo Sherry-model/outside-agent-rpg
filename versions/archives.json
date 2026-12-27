@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r22",
+      "file": "OUTSIDE-life-0.18-r22-6c0a60c.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r22",
+      "gitSource": "6c0a60ccb652bd474e1b93519b9a2faba691060c:OUTSIDE.html",
+      "sha256": "223bf184ad80f384d93bc7221cc51db855dd686adb668cff8f80309f8f32583a",
+      "label": "0.18 r22 已发布版（旧 v2 存档）",
+      "limitations": "用于恢复 r22 正式存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/walk-r22-6c0a60c.json",
+          "sha256": "c7eb3da2faaa6990d409d152fdef22de1b642ca63d4607a2e4419d0d0ee7e6b3",
+          "description": "r22 immediately after pinning the ship receipt and returning",
+          "verifiedOn": "2026-12-27",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/walk/archive-r22.json"
+        }
+      ]
+    },
+    {
       "id": "life-r21",
       "file": "OUTSIDE-life-0.18-r21-7d27aa1.html",
       "contentVersion": "0.18.0",

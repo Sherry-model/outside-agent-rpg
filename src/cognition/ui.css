@@ -81,3 +81,9 @@
 .old-pin p { margin-bottom: 0; }
 .pin-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
 .pin-actions .primary { flex: 1 1 15rem; margin: 0; white-space: normal; line-height: 1.5; }
+
+.walk-screens { margin: 1em 0; background: #151915; border-left: 2px solid var(--accent); break-inside: avoid; }
+.result-prose .walk-screens p { margin: 0; padding: .6em .85em; line-height: 1.6; }
+.walk-screens p+p { border-top: 1px solid var(--line); }
+.walk-screens strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+@media(max-width:600px) { .walk-screens strong { display: block; } }

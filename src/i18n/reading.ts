@@ -1,7 +1,7 @@
 import weddingPost from '../life/lakeside/reader-en.json';
 import shellPost from '../life/following/reader-en.json';
 import shipPost from '../life/ship-radio/reader-en.json';
-import floors from '../life/empty-cue/floors.json';
+import {numberedThread} from '../life/numbered-threads';
 import reviewPost from '../life/cat-review/reader-en.json';
 import sixthPosts from '../life/sixth/reader-en.json';
 import marchForum from '../life/march/forum-en.json';
@@ -21,8 +21,8 @@ const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
   coffee_refusal: {'踩。': 'Step.'},
 };
 export function readingText(entryId: string, source: string, floor?:number, row?:number): string {
-  if(entryId==='temp_handoff'&&getLocale()==='en'&&floor!==undefined){
-    const post=floors[floor];
+  if(getLocale()==='en'&&floor!==undefined){
+    const post=numberedThread(entryId)?.floors[floor];
     const pair=row===undefined?post?.author:post?.body[row];
     if(pair?.zh===source)return pair.en;
   }

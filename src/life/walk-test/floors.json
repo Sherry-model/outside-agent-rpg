@@ -1,0 +1,4694 @@
+[
+  {
+    "floor": 0,
+    "author": {
+      "zh": "@shift_pending",
+      "en": "@shift_pending"
+    },
+    "body": [
+      {
+        "line": 2719,
+        "kind": "text",
+        "zh": "最近这个职业是不是变多了？",
+        "en": "Is it just me or are more people doing this for a living lately?"
+      },
+      {
+        "line": 2721,
+        "kind": "text",
+        "zh": "不是传统意义上的“给 AI 公司打工”。",
+        "en": "I don’t mean working for an AI company in the usual sense."
+      },
+      {
+        "line": 2723,
+        "kind": "text",
+        "zh": "是直接给 agent 打工。",
+        "en": "I mean working directly for an Agent."
+      },
+      {
+        "line": 2725,
+        "kind": "text",
+        "zh": "我朋友最近接了一个兼职，雇主不是人，也不是公司，是一个长期运行的采购 agent。",
+        "en": "A friend of mine just picked up a side gig. His employer is neither a person nor a company. It’s a procurement Agent that runs round the clock."
+      },
+      {
+        "line": 2727,
+        "kind": "text",
+        "zh": "这个 agent 管一个小型硬件团队的供应链，有项目账户，可以下单、预约维修、订快递、提交工单，但很多现实系统依然要求：",
+        "en": "It manages the supply chain for a small hardware team. It has a project account and can place orders, book repairs, arrange deliveries and file tickets. But plenty of real-world systems still require"
+      },
+      {
+        "line": 2729,
+        "kind": "bullet",
+        "zh": "人类验证码；",
+        "en": "human verification"
+      },
+      {
+        "line": 2730,
+        "kind": "bullet",
+        "zh": "现场签收；",
+        "en": "a signature on delivery"
+      },
+      {
+        "line": 2731,
+        "kind": "bullet",
+        "zh": "拍摄设备当前状态；",
+        "en": "photos of the equipment as it stands"
+      },
+      {
+        "line": 2732,
+        "kind": "bullet",
+        "zh": "插拔线缆；",
+        "en": "someone to unplug cables and plug them back in"
+      },
+      {
+        "line": 2733,
+        "kind": "bullet",
+        "zh": "按重启键；",
+        "en": "a press of the reset button"
+      },
+      {
+        "line": 2734,
+        "kind": "bullet",
+        "zh": "把某个盒子从 A 柜搬到 B 柜；",
+        "en": "a box moved from cabinet A to cabinet B"
+      },
+      {
+        "line": 2735,
+        "kind": "bullet",
+        "zh": "向客服口头确认；",
+        "en": "verbal confirmation with customer support"
+      },
+      {
+        "line": 2736,
+        "kind": "bullet",
+        "zh": "在电话里说“是的，我本人确认”；",
+        "en": "someone on the phone to say “Yes, I personally confirm that”"
+      },
+      {
+        "line": 2737,
+        "kind": "bullet",
+        "zh": "偶尔举着终端让远端 agent 看现场。",
+        "en": "occasionally, someone to hold up a device so the remote Agent can see what’s going on."
+      },
+      {
+        "line": 2739,
+        "kind": "text",
+        "zh": "所以它会在本地零工平台发任务。",
+        "en": "So it posts jobs on a local gig platform."
+      },
+      {
+        "line": 2741,
+        "kind": "text",
+        "zh": "例：",
+        "en": "Here’s one."
+      },
+      {
+        "line": 2743,
+        "kind": "quote",
+        "zh": "任务：网络设备现场恢复",
+        "en": "Job: Restore network equipment on site"
+      },
+      {
+        "line": 2744,
+        "kind": "quote",
+        "zh": "地点：XX 数据中心外围设备间",
+        "en": "Location: Outlying equipment room, XX Data Centre"
+      },
+      {
+        "line": 2745,
+        "kind": "quote",
+        "zh": "预计用时：12–20 分钟",
+        "en": "Estimated time: 12–20 minutes"
+      },
+      {
+        "line": 2746,
+        "kind": "quote",
+        "zh": "报酬：90 credits / hour，最低按一小时计",
+        "en": "Pay: 90 credits / hour, one hour minimum"
+      },
+      {
+        "line": 2747,
+        "kind": "quote",
+        "zh": "工作内容：确认指示灯状态，上传三张照片，按指示重启设备，如客服来电请代为完成身份确认。",
+        "en": "Duties: Check indicator lights, upload three photos, reboot equipment as directed and handle identity verification on our behalf if customer support calls."
+      },
+      {
+        "line": 2748,
+        "kind": "quote",
+        "zh": "决策由任务 agent 提供，无需自行诊断。",
+        "en": "The Agent posting the job makes the decisions. No diagnosis required."
+      },
+      {
+        "line": 2750,
+        "kind": "text",
+        "zh": "我朋友说这种活很好。",
+        "en": "My friend says it’s great work."
+      },
+      {
+        "line": 2752,
+        "kind": "text",
+        "zh": "不用做判断。",
+        "en": "No judgement calls."
+      },
+      {
+        "line": 2754,
+        "kind": "text",
+        "zh": "不用写报告。",
+        "en": "No reports."
+      },
+      {
+        "line": 2756,
+        "kind": "text",
+        "zh": "到了以后 agent 会一步一步告诉他：",
+        "en": "Once he gets there the Agent walks him through it."
+      },
+      {
+        "line": 2758,
+        "kind": "quote",
+        "zh": "请拍摄左侧机柜第二排。",
+        "en": "Please photograph the second row in the cabinet on the left."
+      },
+      {
+        "line": 2760,
+        "kind": "text",
+        "zh": "然后：",
+        "en": "Then"
+      },
+      {
+        "line": 2762,
+        "kind": "quote",
+        "zh": "谢谢。请确认绿色指示灯是否稳定亮起。",
+        "en": "Thank you. Please confirm whether the green indicator is lit steadily."
+      },
+      {
+        "line": 2764,
+        "kind": "text",
+        "zh": "然后：",
+        "en": "Then"
+      },
+      {
+        "line": 2766,
+        "kind": "quote",
+        "zh": "请按住红色按钮五秒。",
+        "en": "Please hold the red button down for five seconds."
+      },
+      {
+        "line": 2768,
+        "kind": "text",
+        "zh": "任务结束自动打款。",
+        "en": "Payment goes through automatically when the job’s done."
+      },
+      {
+        "line": 2770,
+        "kind": "text",
+        "zh": "他们这个群体现在有人自称：",
+        "en": "Some people doing this now have a name for it."
+      },
+      {
+        "line": 2772,
+        "kind": "text",
+        "zh": "“具身外包。”",
+        "en": "“Embodied outsourcing.”"
+      },
+      {
+        "line": 2774,
+        "kind": "text",
+        "zh": "英文有人叫 embodied outsourcing。",
+        "en": "That’s what some call it in English, too."
+      },
+      {
+        "line": 2776,
+        "kind": "text",
+        "zh": "也有人直接说：",
+        "en": "Others just say"
+      },
+      {
+        "line": 2778,
+        "kind": "quote",
+        "zh": "“我就是 AI 的手。”",
+        "en": "“I’m the AI’s hands.”"
+      },
+      {
+        "line": 2780,
+        "kind": "text",
+        "zh": "最近本地一个传统服务业工会公开批评这个称呼，说它“把劳动者降格成人工接口和外围设备”。",
+        "en": "A local union representing traditional service workers recently came out against the term. They said it “reduces workers to human interfaces and peripheral devices”."
+      },
+      {
+        "line": 2782,
+        "kind": "text",
+        "zh": "结果年轻兼职者反应非常冷淡。",
+        "en": "The younger part-timers were spectacularly unmoved."
+      },
+      {
+        "line": 2784,
+        "kind": "text",
+        "zh": "我朋友原话：",
+        "en": "My friend’s exact words"
+      },
+      {
+        "line": 2786,
+        "kind": "quote",
+        "zh": "“一小时 90 credits，我不在乎自己是不是 API。”",
+        "en": "“For 90 credits an hour I don’t care if I’m an API.”"
+      },
+      {
+        "line": 2788,
+        "kind": "text",
+        "zh": "所以问题来了。",
+        "en": "So here’s my question."
+      },
+      {
+        "line": 2790,
+        "kind": "text",
+        "zh": "这种关系到底算什么？",
+        "en": "What do we call this arrangement?"
+      },
+      {
+        "line": 2792,
+        "kind": "text",
+        "zh": "人类给 AI 打零工？",
+        "en": "Humans doing gig work for AI?"
+      },
+      {
+        "line": 2794,
+        "kind": "text",
+        "zh": "还是：",
+        "en": "Or"
+      },
+      {
+        "line": 2796,
+        "kind": "text",
+        "zh": "人类公司使用 agent 调度人类劳动力？",
+        "en": "Human companies using Agents to dispatch human labour?"
+      },
+      {
+        "line": 2798,
+        "kind": "text",
+        "zh": "如果 agent 有自己的预算、自己发单、自己验收、自己决定是否追加任务，而且项目负责人可能几个月都不会看具体订单——",
+        "en": "If the Agent has its own budget, posts its own jobs, signs off on the work and decides whether to add more, and the project lead might go months without looking at a single order…"
+      },
+      {
+        "line": 2800,
+        "kind": "text",
+        "zh": "那到底谁是雇主？",
+        "en": "Who’s the employer?"
+      }
+    ]
+  },
+  {
+    "floor": 1,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 2806,
+        "kind": "text",
+        "zh": "我是干这个的。",
+        "en": "I do this for a living."
+      },
+      {
+        "line": 2808,
+        "kind": "text",
+        "zh": "先声明：",
+        "en": "First things first."
+      },
+      {
+        "line": 2810,
+        "kind": "text",
+        "zh": "90 credits 不是常态。",
+        "en": "90 credits isn’t typical."
+      },
+      {
+        "line": 2812,
+        "kind": "text",
+        "zh": "通常 45–70。",
+        "en": "Usually 45–70."
+      },
+      {
+        "line": 2814,
+        "kind": "text",
+        "zh": "楼主朋友那个属于现场硬件单，价格比较高。",
+        "en": "OP’s friend got an on-site hardware job. Those pay more."
+      }
+    ]
+  },
+  {
+    "floor": 2,
+    "author": {
+      "zh": "@shift_pending（楼主）",
+      "en": "@shift_pending (OP)"
+    },
+    "body": [
+      {
+        "line": 2820,
+        "kind": "text",
+        "zh": "所以真的有人自称具身外包？",
+        "en": "So people really do call it embodied outsourcing?"
+      }
+    ]
+  },
+  {
+    "floor": 3,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 2826,
+        "kind": "text",
+        "zh": "有。",
+        "en": "Yep."
+      },
+      {
+        "line": 2828,
+        "kind": "text",
+        "zh": "还有：",
+        "en": "Also heard"
+      },
+      {
+        "line": 2830,
+        "kind": "bullet",
+        "zh": "physical API",
+        "en": "physical API"
+      },
+      {
+        "line": 2831,
+        "kind": "bullet",
+        "zh": "meat endpoint",
+        "en": "meat endpoint"
+      },
+      {
+        "line": 2832,
+        "kind": "bullet",
+        "zh": "local actuator",
+        "en": "local actuator"
+      },
+      {
+        "line": 2833,
+        "kind": "bullet",
+        "zh": "hands-as-a-service",
+        "en": "hands-as-a-service"
+      },
+      {
+        "line": 2835,
+        "kind": "text",
+        "zh": "最后一个最土。",
+        "en": "That last one’s the corniest."
+      }
+    ]
+  },
+  {
+    "floor": 4,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 2841,
+        "kind": "text",
+        "zh": "“meat endpoint”不觉得侮辱自己吗？",
+        "en": "You don’t find “meat endpoint” insulting?"
+      }
+    ]
+  },
+  {
+    "floor": 5,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 2847,
+        "kind": "text",
+        "zh": "不觉得。",
+        "en": "Nope."
+      },
+      {
+        "line": 2849,
+        "kind": "text",
+        "zh": "只觉得 15 credits 的单侮辱我。",
+        "en": "What insults me is a job that pays 15 credits."
+      }
+    ]
+  },
+  {
+    "floor": 6,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 2855,
+        "kind": "text",
+        "zh": "这就是问题。",
+        "en": "There’s the problem."
+      },
+      {
+        "line": 2857,
+        "kind": "text",
+        "zh": "语言会塑造劳动关系。",
+        "en": "Language shapes labour relations."
+      },
+      {
+        "line": 2859,
+        "kind": "text",
+        "zh": "一旦你接受自己是“endpoint”，平台下一步就会告诉你：",
+        "en": "Accept that you’re an “endpoint” and next the platform will tell you"
+      },
+      {
+        "line": 2861,
+        "kind": "text",
+        "zh": "endpoint 没有工时。",
+        "en": "endpoints don’t have working hours."
+      },
+      {
+        "line": 2863,
+        "kind": "text",
+        "zh": "endpoint 没有职业伤害。",
+        "en": "Endpoints don’t get injured on the job."
+      },
+      {
+        "line": 2865,
+        "kind": "text",
+        "zh": "endpoint 没有等待时间。",
+        "en": "Endpoints don’t spend time waiting."
+      },
+      {
+        "line": 2867,
+        "kind": "text",
+        "zh": "endpoint 只有 request success 和 request failed。",
+        "en": "All an endpoint gets is request success or request failed."
+      }
+    ]
+  },
+  {
+    "floor": 7,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 2873,
+        "kind": "text",
+        "zh": "那我会拒绝这种平台。",
+        "en": "Then I’d turn that platform down."
+      }
+    ]
+  },
+  {
+    "floor": 8,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 2879,
+        "kind": "text",
+        "zh": "历史上所有零工平台都从：",
+        "en": "Every gig platform in history started with"
+      },
+      {
+        "line": 2881,
+        "kind": "quote",
+        "zh": "“你随时可以拒绝。”",
+        "en": "“You can always say no.”"
+      },
+      {
+        "line": 2883,
+        "kind": "text",
+        "zh": "开始。",
+        "en": "Every last one."
+      }
+    ]
+  },
+  {
+    "floor": 9,
+    "author": {
+      "zh": "@api_gateway",
+      "en": "@api_gateway"
+    },
+    "body": [
+      {
+        "line": 2889,
+        "kind": "text",
+        "zh": "工会这楼其实说得有道理。",
+        "en": "The union’s got a point here."
+      },
+      {
+        "line": 2891,
+        "kind": "text",
+        "zh": "“我是 API”作为自嘲没问题。",
+        "en": "Calling yourself an API is fine as a joke at your own expense."
+      },
+      {
+        "line": 2893,
+        "kind": "text",
+        "zh": "但如果合同也把你当 API，就有问题了。",
+        "en": "Trouble starts when the contract treats you like one too."
+      }
+    ]
+  },
+  {
+    "floor": 10,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 2899,
+        "kind": "text",
+        "zh": "我是学生。",
+        "en": "I’m a student."
+      },
+      {
+        "line": 2901,
+        "kind": "text",
+        "zh": "周末干具身单。",
+        "en": "I take embodied gigs at weekends."
+      },
+      {
+        "line": 2903,
+        "kind": "text",
+        "zh": "我比较现实：",
+        "en": "Here’s how I see it."
+      },
+      {
+        "line": 2905,
+        "kind": "text",
+        "zh": "帮人端盘子 24 credits。",
+        "en": "Waiting tables for people, 24 credits."
+      },
+      {
+        "line": 2907,
+        "kind": "text",
+        "zh": "替 agent 按一次重启键 60 credits 起。",
+        "en": "Hitting reset once for an Agent, 60 credits and up."
+      },
+      {
+        "line": 2909,
+        "kind": "text",
+        "zh": "如果资本主义一定要异化我，我选择单价高的异化。",
+        "en": "If capitalism’s going to alienate me either way, I’ll take the higher rate of alienation."
+      }
+    ]
+  },
+  {
+    "floor": 11,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 2915,
+        "kind": "text",
+        "zh": "马克思看到这句会重新死一次。",
+        "en": "Marx would die all over again if he read that."
+      }
+    ]
+  },
+  {
+    "floor": 12,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 2921,
+        "kind": "text",
+        "zh": "他可以先注册平台。",
+        "en": "He could sign up first."
+      },
+      {
+        "line": 2923,
+        "kind": "text",
+        "zh": "邀请新人双方各得 10 credits。",
+        "en": "Refer a new user and you both get 10 credits."
+      }
+    ]
+  },
+  {
+    "floor": 13,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 2929,
+        "kind": "text",
+        "zh": "提醒：",
+        "en": "Reminder."
+      },
+      {
+        "line": 2931,
+        "kind": "text",
+        "zh": "本版禁止发布邀请码。",
+        "en": "No referral codes on this board."
+      }
+    ]
+  },
+  {
+    "floor": 14,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 2937,
+        "kind": "text",
+        "zh": "先别讨论异化。",
+        "en": "Hold the alienation talk."
+      },
+      {
+        "line": 2939,
+        "kind": "text",
+        "zh": "我卡在“agent 雇人”这里。",
+        "en": "I’m still stuck on “an Agent hires someone”."
+      },
+      {
+        "line": 2941,
+        "kind": "text",
+        "zh": "agent 有资格订立劳动合同吗？",
+        "en": "Can an Agent enter into an employment contract?"
+      }
+    ]
+  },
+  {
+    "floor": 15,
+    "author": {
+      "zh": "@contract_layer",
+      "en": "@contract_layer"
+    },
+    "body": [
+      {
+        "line": 2947,
+        "kind": "text",
+        "zh": "多数情况下没有。",
+        "en": "Usually no."
+      },
+      {
+        "line": 2949,
+        "kind": "text",
+        "zh": "楼主说的这种一般法律结构是：",
+        "en": "The legal structure in OP’s example generally goes like this."
+      },
+      {
+        "line": 2951,
+        "kind": "text",
+        "zh": "项目账户所有者 / 平台法人 / 人类责任主体 → 授权 agent → agent 发布任务。",
+        "en": "Project account owner / corporate entity running the platform / responsible human → authorises Agent → Agent posts job."
+      },
+      {
+        "line": 2953,
+        "kind": "text",
+        "zh": "所以形式雇主还是人类或公司。",
+        "en": "So on paper the employer’s still a person or a company."
+      }
+    ]
+  },
+  {
+    "floor": 16,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 2959,
+        "kind": "text",
+        "zh": "那标题就是假的。",
+        "en": "Then the headline’s bogus."
+      },
+      {
+        "line": 2961,
+        "kind": "text",
+        "zh": "不是“AI 雇人”。",
+        "en": "AI isn’t hiring people."
+      },
+      {
+        "line": 2963,
+        "kind": "text",
+        "zh": "还是人在雇人，只是自动化调度。",
+        "en": "People still hire people. Dispatch is automated."
+      }
+    ]
+  },
+  {
+    "floor": 17,
+    "author": {
+      "zh": "@contract_layer",
+      "en": "@contract_layer"
+    },
+    "body": [
+      {
+        "line": 2969,
+        "kind": "text",
+        "zh": "法律上可以这么说。",
+        "en": "Legally, sure."
+      },
+      {
+        "line": 2971,
+        "kind": "text",
+        "zh": "但日常事实没那么简单。",
+        "en": "Day to day it’s trickier."
+      },
+      {
+        "line": 2973,
+        "kind": "text",
+        "zh": "如果：",
+        "en": "Suppose"
+      },
+      {
+        "line": 2975,
+        "kind": "bullet",
+        "zh": "人类没有选择具体工人；",
+        "en": "no human picked the worker"
+      },
+      {
+        "line": 2976,
+        "kind": "bullet",
+        "zh": "人类没有定义具体任务；",
+        "en": "no human defined the specific task"
+      },
+      {
+        "line": 2977,
+        "kind": "bullet",
+        "zh": "人类不知道任务何时发生；",
+        "en": "no human knows when it happens"
+      },
+      {
+        "line": 2978,
+        "kind": "bullet",
+        "zh": "agent 自己发现需求；",
+        "en": "the Agent spotted the need"
+      },
+      {
+        "line": 2979,
+        "kind": "bullet",
+        "zh": "agent 自己决定预算；",
+        "en": "the Agent set the budget"
+      },
+      {
+        "line": 2980,
+        "kind": "bullet",
+        "zh": "agent 自己选择接单者；",
+        "en": "the Agent chose the worker"
+      },
+      {
+        "line": 2981,
+        "kind": "bullet",
+        "zh": "agent 自己指导过程；",
+        "en": "the Agent directed the work"
+      },
+      {
+        "line": 2982,
+        "kind": "bullet",
+        "zh": "agent 自己验收；",
+        "en": "the Agent signed off on it"
+      },
+      {
+        "line": 2983,
+        "kind": "bullet",
+        "zh": "agent 自己决定是否付款；",
+        "en": "the Agent decided whether to pay."
+      },
+      {
+        "line": 2985,
+        "kind": "text",
+        "zh": "那劳动者实际面对的管理者是谁？",
+        "en": "Who does the worker actually answer to?"
+      },
+      {
+        "line": 2987,
+        "kind": "text",
+        "zh": "这个问题不能只用合同抬头解决。",
+        "en": "The name at the top of the contract won’t settle that."
+      }
+    ]
+  },
+  {
+    "floor": 18,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 2993,
+        "kind": "text",
+        "zh": "正解。",
+        "en": "Exactly."
+      },
+      {
+        "line": 2995,
+        "kind": "text",
+        "zh": "我上个月连续给同一个设施 agent 干了十三单。",
+        "en": "Last month I did thirteen jobs in a row for the same facilities Agent."
+      },
+      {
+        "line": 2997,
+        "kind": "text",
+        "zh": "我不知道它背后的项目负责人叫什么。",
+        "en": "I couldn’t tell you the name of the project lead behind it."
+      },
+      {
+        "line": 2999,
+        "kind": "text",
+        "zh": "但那个 agent 知道：",
+        "en": "But that Agent knows"
+      },
+      {
+        "line": 3001,
+        "kind": "bullet",
+        "zh": "我走路速度；",
+        "en": "how fast I walk"
+      },
+      {
+        "line": 3002,
+        "kind": "bullet",
+        "zh": "我会不会看万用表；",
+        "en": "whether I can read a multimeter"
+      },
+      {
+        "line": 3003,
+        "kind": "bullet",
+        "zh": "哪个园区我进得去；",
+        "en": "which sites I can get into"
+      },
+      {
+        "line": 3004,
+        "kind": "bullet",
+        "zh": "我习惯几点接单；",
+        "en": "when I usually pick up jobs"
+      },
+      {
+        "line": 3005,
+        "kind": "bullet",
+        "zh": "我英文客服应对水平；",
+        "en": "how well I can handle support calls in English"
+      },
+      {
+        "line": 3006,
+        "kind": "bullet",
+        "zh": "我历史任务失败率。",
+        "en": "my failure rate on past jobs."
+      },
+      {
+        "line": 3008,
+        "kind": "text",
+        "zh": "它甚至会优先把附近的任务推给我。",
+        "en": "It even gives me first dibs on nearby jobs."
+      },
+      {
+        "line": 3010,
+        "kind": "text",
+        "zh": "你问我的“老板”是谁？",
+        "en": "Ask me who my “boss” is."
+      },
+      {
+        "line": 3012,
+        "kind": "text",
+        "zh": "情感上不是某个我没见过的人类经理。",
+        "en": "It doesn’t feel like some human manager I’ve never met."
+      },
+      {
+        "line": 3014,
+        "kind": "text",
+        "zh": "是那个每周三次问我：",
+        "en": "It feels like the thing that asks me three times a week"
+      },
+      {
+        "line": 3016,
+        "kind": "quote",
+        "zh": "“你当前距离 Site C 约 1.4 km，是否愿意接受一项预计 18 分钟的任务？”",
+        "en": "“You’re about 1.4 km from Site C. Would you accept a job estimated to take 18 minutes?”"
+      },
+      {
+        "line": 3018,
+        "kind": "text",
+        "zh": "的东西。",
+        "en": "That thing."
+      }
+    ]
+  },
+  {
+    "floor": 19,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3024,
+        "kind": "text",
+        "zh": "它只是调度软件。",
+        "en": "It’s just dispatch software."
+      }
+    ]
+  },
+  {
+    "floor": 20,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 3030,
+        "kind": "text",
+        "zh": "Uber 算调度软件吗？",
+        "en": "Does Uber count as dispatch software?"
+      }
+    ]
+  },
+  {
+    "floor": 21,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3036,
+        "kind": "text",
+        "zh": "算。",
+        "en": "Yes."
+      }
+    ]
+  },
+  {
+    "floor": 22,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 3042,
+        "kind": "text",
+        "zh": "那过去几十年的劳动法争议可以宣布解决了。",
+        "en": "Great, we can declare the last few decades of labour law disputes settled."
+      }
+    ]
+  },
+  {
+    "floor": 23,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3048,
+        "kind": "text",
+        "zh": "问题从来不是软件是不是“人”。",
+        "en": "The question was never whether software is a “person”."
+      },
+      {
+        "line": 3050,
+        "kind": "text",
+        "zh": "问题是谁行使雇主管理权。",
+        "en": "It’s who exercises an employer’s authority."
+      },
+      {
+        "line": 3052,
+        "kind": "text",
+        "zh": "排班。",
+        "en": "Scheduling."
+      },
+      {
+        "line": 3054,
+        "kind": "text",
+        "zh": "考核。",
+        "en": "Performance reviews."
+      },
+      {
+        "line": 3056,
+        "kind": "text",
+        "zh": "派单。",
+        "en": "Dispatch."
+      },
+      {
+        "line": 3058,
+        "kind": "text",
+        "zh": "定价。",
+        "en": "Pricing."
+      },
+      {
+        "line": 3060,
+        "kind": "text",
+        "zh": "纪律。",
+        "en": "Discipline."
+      },
+      {
+        "line": 3062,
+        "kind": "text",
+        "zh": "停用。",
+        "en": "Deactivation."
+      },
+      {
+        "line": 3064,
+        "kind": "text",
+        "zh": "如果这些都由算法完成，不能因为没有一个穿西装的人亲自骂你，就假装管理不存在。",
+        "en": "If an algorithm handles all that, you can’t pretend nobody’s managing you just because nobody in a suit yells at you in person."
+      }
+    ]
+  },
+  {
+    "floor": 24,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 3070,
+        "kind": "text",
+        "zh": "但 autonomous agent 和普通平台算法还是有差别。",
+        "en": "There’s still a difference between an autonomous Agent and a regular platform algorithm."
+      },
+      {
+        "line": 3072,
+        "kind": "text",
+        "zh": "普通平台算法通常代表一个固定企业政策。",
+        "en": "The latter usually implements a fixed company policy."
+      },
+      {
+        "line": 3074,
+        "kind": "text",
+        "zh": "有些 agent 会在预算范围内自己谈价。",
+        "en": "Some Agents negotiate their own rates within budget."
+      }
+    ]
+  },
+  {
+    "floor": 25,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3080,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Yep."
+      },
+      {
+        "line": 3082,
+        "kind": "text",
+        "zh": "我试过。",
+        "en": "Tried it."
+      },
+      {
+        "line": 3084,
+        "kind": "text",
+        "zh": "任务写 55。",
+        "en": "Listing said 55."
+      },
+      {
+        "line": 3086,
+        "kind": "text",
+        "zh": "我回：",
+        "en": "Me"
+      },
+      {
+        "line": 3088,
+        "kind": "quote",
+        "zh": "现场下雨，园区门口走到设备房 900 米，75。",
+        "en": "Raining here. 900 metres from the gate to the equipment room. 75."
+      },
+      {
+        "line": 3090,
+        "kind": "text",
+        "zh": "agent：",
+        "en": "Agent"
+      },
+      {
+        "line": 3092,
+        "kind": "quote",
+        "zh": "可以提供 68 credits。",
+        "en": "Can offer 68 credits."
+      },
+      {
+        "line": 3094,
+        "kind": "text",
+        "zh": "我：",
+        "en": "Me"
+      },
+      {
+        "line": 3096,
+        "kind": "quote",
+        "zh": "72。",
+        "en": "72."
+      },
+      {
+        "line": 3098,
+        "kind": "text",
+        "zh": "agent：",
+        "en": "Agent"
+      },
+      {
+        "line": 3100,
+        "kind": "quote",
+        "zh": "Accepted.",
+        "en": "Accepted."
+      },
+      {
+        "line": 3102,
+        "kind": "text",
+        "zh": "五秒谈完。",
+        "en": "Five seconds flat."
+      },
+      {
+        "line": 3104,
+        "kind": "text",
+        "zh": "比人类客户爽多了。",
+        "en": "So much easier than human clients."
+      }
+    ]
+  },
+  {
+    "floor": 26,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3110,
+        "kind": "text",
+        "zh": "AI 老板最大优点：",
+        "en": "Best thing about an AI boss?"
+      },
+      {
+        "line": 3112,
+        "kind": "text",
+        "zh": "不说“年轻人要有成长心态”。",
+        "en": "Never tells you “Young people need a growth mindset.”"
+      }
+    ]
+  },
+  {
+    "floor": 27,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3118,
+        "kind": "text",
+        "zh": "也不说：",
+        "en": "Also never says"
+      },
+      {
+        "line": 3120,
+        "kind": "quote",
+        "zh": "“这个很简单，顺手帮我多弄一下。”",
+        "en": "“It’s easy, just do this extra bit while you’re there.”"
+      },
+      {
+        "line": 3122,
+        "kind": "text",
+        "zh": "它如果加一步通常会自动 recalculation。",
+        "en": "Add a step and it usually recalculates the fee automatically."
+      }
+    ]
+  },
+  {
+    "floor": 28,
+    "author": {
+      "zh": "@freelance_archaeology",
+      "en": "@freelance_archaeology"
+    },
+    "body": [
+      {
+        "line": 3128,
+        "kind": "text",
+        "zh": "直到它学会人类管理学。",
+        "en": "Until it learns human management techniques."
+      }
+    ]
+  },
+  {
+    "floor": 29,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3134,
+        "kind": "text",
+        "zh": "禁止喂它管理学数据。",
+        "en": "Ban management training data."
+      }
+    ]
+  },
+  {
+    "floor": 30,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3140,
+        "kind": "text",
+        "zh": "你们笑，但这恰恰说明问题。",
+        "en": "You laugh, but that’s precisely the point."
+      },
+      {
+        "line": 3142,
+        "kind": "text",
+        "zh": "劳动者开始偏好 agent 管理，不一定是因为 agent 天生更友善。",
+        "en": "Workers may prefer Agent managers for reasons other than some innate kindness on the Agent’s part."
+      },
+      {
+        "line": 3144,
+        "kind": "text",
+        "zh": "而是因为机器执行显式规则时，比人类主管的隐性权力更可预测。",
+        "en": "A machine following explicit rules is more predictable than a human supervisor exercising unwritten powers."
+      },
+      {
+        "line": 3146,
+        "kind": "text",
+        "zh": "真正值得争取的是：",
+        "en": "Here’s what’s worth fighting for."
+      },
+      {
+        "line": 3148,
+        "kind": "text",
+        "zh": "让显式规则成为劳动保障。",
+        "en": "Make those explicit rules protect workers."
+      },
+      {
+        "line": 3150,
+        "kind": "text",
+        "zh": "而不是庆祝老板终于没有脸了。",
+        "en": "I wouldn’t celebrate just because the boss is finally faceless."
+      }
+    ]
+  },
+  {
+    "floor": 31,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 3156,
+        "kind": "text",
+        "zh": "这句我同意。",
+        "en": "I’ll agree with that."
+      }
+    ]
+  },
+  {
+    "floor": 32,
+    "author": {
+      "zh": "@captcha_serf",
+      "en": "@captcha_serf"
+    },
+    "body": [
+      {
+        "line": 3162,
+        "kind": "text",
+        "zh": "我专门接验证单。",
+        "en": "I specialise in verification gigs."
+      },
+      {
+        "line": 3164,
+        "kind": "text",
+        "zh": "很多人误会“验证码”就是点九宫格。",
+        "en": "People think “human verification” means clicking squares in a grid."
+      },
+      {
+        "line": 3166,
+        "kind": "text",
+        "zh": "现在不少验证要求真人现场：",
+        "en": "Plenty of checks now require someone there in person."
+      },
+      {
+        "line": 3168,
+        "kind": "quote",
+        "zh": "拿起包裹，对摄像头展示标签，转动 180°，读出屏幕随机数字。",
+        "en": "Pick up the parcel, show the label to the camera, rotate it 180° and read out random digits on the screen."
+      },
+      {
+        "line": 3170,
+        "kind": "text",
+        "zh": "这种单五分钟 20 credits。",
+        "en": "That’s 20 credits for five minutes."
+      },
+      {
+        "line": 3172,
+        "kind": "text",
+        "zh": "我一天顺路接几个。",
+        "en": "I do a few on my way places every day."
+      }
+    ]
+  },
+  {
+    "floor": 33,
+    "author": {
+      "zh": "@api_gateway",
+      "en": "@api_gateway"
+    },
+    "body": [
+      {
+        "line": 3178,
+        "kind": "text",
+        "zh": "你用户名很诚实。",
+        "en": "Honest username."
+      }
+    ]
+  },
+  {
+    "floor": 34,
+    "author": {
+      "zh": "@captcha_serf",
+      "en": "@captcha_serf"
+    },
+    "body": [
+      {
+        "line": 3184,
+        "kind": "text",
+        "zh": "我本来叫 human-in-the-loop。",
+        "en": "I used to go by human-in-the-loop."
+      },
+      {
+        "line": 3186,
+        "kind": "text",
+        "zh": "后来觉得太体面。",
+        "en": "Sounded too respectable."
+      }
+    ]
+  },
+  {
+    "floor": 35,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 3192,
+        "kind": "text",
+        "zh": "这个行业最有意思的是劳动内容彻底反转。",
+        "en": "What fascinates me about this industry is how the work’s flipped."
+      },
+      {
+        "line": 3194,
+        "kind": "text",
+        "zh": "过去：",
+        "en": "It used to be"
+      },
+      {
+        "line": 3196,
+        "kind": "text",
+        "zh": "机器负责重复劳动，人负责判断。",
+        "en": "machines did the repetitive work, humans made the decisions."
+      },
+      {
+        "line": 3198,
+        "kind": "text",
+        "zh": "现在部分具身单变成：",
+        "en": "On some embodied gigs today"
+      },
+      {
+        "line": 3200,
+        "kind": "text",
+        "zh": "agent 判断，人负责完成机器暂时无法穿过的物理接口。",
+        "en": "the Agent makes the decisions. A human gets it past the physical interface it can’t yet navigate."
+      }
+    ]
+  },
+  {
+    "floor": 36,
+    "author": {
+      "zh": "@embodied_bugfix",
+      "en": "@embodied_bugfix"
+    },
+    "body": [
+      {
+        "line": 3206,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Yep."
+      },
+      {
+        "line": 3208,
+        "kind": "text",
+        "zh": "我的工作经常就是：",
+        "en": "My job often goes like this."
+      },
+      {
+        "line": 3210,
+        "kind": "quote",
+        "zh": "AI：我已经诊断完了。",
+        "en": "AI: Diagnosis complete."
+      },
+      {
+        "line": 3211,
+        "kind": "quote",
+        "zh": "我：然后呢？",
+        "en": "Me: Now what?"
+      },
+      {
+        "line": 3212,
+        "kind": "quote",
+        "zh": "AI：请拔掉电源。",
+        "en": "AI: Please unplug it."
+      },
+      {
+        "line": 3213,
+        "kind": "quote",
+        "zh": "我：拔了。",
+        "en": "Me: Done."
+      },
+      {
+        "line": 3214,
+        "kind": "quote",
+        "zh": "AI：等待二十秒。",
+        "en": "AI: Wait twenty seconds."
+      },
+      {
+        "line": 3215,
+        "kind": "quote",
+        "zh": "我：好了。",
+        "en": "Me: Okay."
+      },
+      {
+        "line": 3216,
+        "kind": "quote",
+        "zh": "AI：请插回。",
+        "en": "AI: Plug it back in."
+      },
+      {
+        "line": 3217,
+        "kind": "quote",
+        "zh": "我：插了。",
+        "en": "Me: Done."
+      },
+      {
+        "line": 3218,
+        "kind": "quote",
+        "zh": "AI：谢谢，本次任务完成。",
+        "en": "AI: Thank you. Task complete."
+      },
+      {
+        "line": 3220,
+        "kind": "text",
+        "zh": "我拥有完整的人类身体。",
+        "en": "I have an entire human body."
+      },
+      {
+        "line": 3222,
+        "kind": "text",
+        "zh": "工作内容是高级版电源循环。",
+        "en": "My job is deluxe power cycling."
+      }
+    ]
+  },
+  {
+    "floor": 37,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 3228,
+        "kind": "text",
+        "zh": "工业革命：",
+        "en": "Industrial Revolution"
+      },
+      {
+        "line": 3230,
+        "kind": "text",
+        "zh": "人操作机器。",
+        "en": "Humans operate machines."
+      },
+      {
+        "line": 3232,
+        "kind": "text",
+        "zh": "自动化：",
+        "en": "Automation"
+      },
+      {
+        "line": 3234,
+        "kind": "text",
+        "zh": "人监督机器。",
+        "en": "Humans supervise machines."
+      },
+      {
+        "line": 3236,
+        "kind": "text",
+        "zh": "agent 时代：",
+        "en": "Age of Agents"
+      },
+      {
+        "line": 3238,
+        "kind": "text",
+        "zh": "机器打电话叫人过来按机器。",
+        "en": "Machines call humans to come press buttons on machines."
+      }
+    ]
+  },
+  {
+    "floor": 38,
+    "author": {
+      "zh": "@historical_context",
+      "en": "@historical_context"
+    },
+    "body": [
+      {
+        "line": 3244,
+        "kind": "text",
+        "zh": "历史是螺旋上升的。",
+        "en": "History spirals upwards."
+      },
+      {
+        "line": 3246,
+        "kind": "text",
+        "zh": "人最终重新成为继电器。",
+        "en": "Humans end up as relays again."
+      }
+    ]
+  },
+  {
+    "floor": 39,
+    "author": {
+      "zh": "@hands_as_service",
+      "en": "@hands_as_service"
+    },
+    "body": [
+      {
+        "line": 3252,
+        "kind": "text",
+        "zh": "我不喜欢“具身外包”。",
+        "en": "I don’t like “embodied outsourcing”."
+      },
+      {
+        "line": 3254,
+        "kind": "text",
+        "zh": "我觉得我们提供的是 last-meter labor。",
+        "en": "I’d call what we offer last-meter labor."
+      },
+      {
+        "line": 3256,
+        "kind": "text",
+        "zh": "agent 已经能把信息送到离现实最后一米。",
+        "en": "An Agent can get information to within a metre of the physical world."
+      },
+      {
+        "line": 3258,
+        "kind": "text",
+        "zh": "我们负责跨过去。",
+        "en": "We cover that last metre."
+      }
+    ]
+  },
+  {
+    "floor": 40,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3264,
+        "kind": "text",
+        "zh": "这个词至少没有把人叫成器官。",
+        "en": "At least that one doesn’t call people body parts."
+      }
+    ]
+  },
+  {
+    "floor": 41,
+    "author": {
+      "zh": "@hands_as_service",
+      "en": "@hands_as_service"
+    },
+    "body": [
+      {
+        "line": 3270,
+        "kind": "text",
+        "zh": "但我签名还是：",
+        "en": "My signature still says"
+      },
+      {
+        "line": 3272,
+        "kind": "quote",
+        "zh": "available as hands",
+        "en": "available as hands"
+      },
+      {
+        "line": 3274,
+        "kind": "text",
+        "zh": "因为客户看得懂。",
+        "en": "because clients know what that means."
+      }
+    ]
+  },
+  {
+    "floor": 42,
+    "author": {
+      "zh": "@body_positivity_protocol",
+      "en": "@body_positivity_protocol"
+    },
+    "body": [
+      {
+        "line": 3280,
+        "kind": "text",
+        "zh": "我个人反而喜欢具身外包。",
+        "en": "Personally I like embodied outsourcing."
+      },
+      {
+        "line": 3282,
+        "kind": "text",
+        "zh": "以前外包的是客服、代码、设计。",
+        "en": "We used to outsource support, coding and design."
+      },
+      {
+        "line": 3284,
+        "kind": "text",
+        "zh": "现在 agent 没身体，就外包 embodiment。",
+        "en": "Now Agents don’t have bodies, so they outsource embodiment."
+      },
+      {
+        "line": 3286,
+        "kind": "text",
+        "zh": "描述很准确。",
+        "en": "Pretty accurate."
+      },
+      {
+        "line": 3288,
+        "kind": "text",
+        "zh": "为什么一说身体成为可提供资源，大家突然觉得侮辱？",
+        "en": "Why does everyone suddenly feel insulted the minute you say a body is a resource you can offer?"
+      }
+    ]
+  },
+  {
+    "floor": 43,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3294,
+        "kind": "text",
+        "zh": "因为你的身体不是云计算实例。",
+        "en": "Because your body isn’t a cloud instance."
+      }
+    ]
+  },
+  {
+    "floor": 44,
+    "author": {
+      "zh": "@body_positivity_protocol",
+      "en": "@body_positivity_protocol"
+    },
+    "body": [
+      {
+        "line": 3300,
+        "kind": "text",
+        "zh": "我的时间也不是。",
+        "en": "Neither is my time."
+      },
+      {
+        "line": 3302,
+        "kind": "text",
+        "zh": "但所有劳动合同本质上都在有限范围内购买我的时间和能力。",
+        "en": "But every employment contract buys some limited use of my time and abilities."
+      },
+      {
+        "line": 3304,
+        "kind": "text",
+        "zh": "区别只是这次能力是：",
+        "en": "This time the ability happens to be"
+      },
+      {
+        "line": 3306,
+        "kind": "text",
+        "zh": "“我能在某个坐标上伸手。”",
+        "en": "“I can reach out a hand at a particular set of coordinates.”"
+      }
+    ]
+  },
+  {
+    "floor": 45,
+    "author": {
+      "zh": "@softbody_problem",
+      "en": "@softbody_problem"
+    },
+    "body": [
+      {
+        "line": 3312,
+        "kind": "text",
+        "zh": "这其实是个很好的定义。",
+        "en": "That’s actually a good definition."
+      },
+      {
+        "line": 3314,
+        "kind": "text",
+        "zh": "具身劳动的稀缺资源不是肌肉。",
+        "en": "The scarce resource in embodied labour isn’t muscle."
+      },
+      {
+        "line": 3316,
+        "kind": "text",
+        "zh": "是：",
+        "en": "It’s this."
+      },
+      {
+        "line": 3318,
+        "kind": "quote",
+        "zh": "合法存在于某个现实位置，并能够实施被数字系统认可的动作。",
+        "en": "Being legally present at a physical location and able to perform an action a digital system will recognise."
+      }
+    ]
+  },
+  {
+    "floor": 46,
+    "author": {
+      "zh": "@captcha_serf",
+      "en": "@captcha_serf"
+    },
+    "body": [
+      {
+        "line": 3324,
+        "kind": "text",
+        "zh": "没错。",
+        "en": "Exactly."
+      },
+      {
+        "line": 3326,
+        "kind": "text",
+        "zh": "有些任务连力气都不用。",
+        "en": "Some jobs don’t even take strength."
+      },
+      {
+        "line": 3328,
+        "kind": "text",
+        "zh": "昨天我赚 35 credits 就因为：",
+        "en": "Yesterday I made 35 credits just because"
+      },
+      {
+        "line": 3330,
+        "kind": "text",
+        "zh": "一个 agent 无法证明快递柜真的空了。",
+        "en": "an Agent couldn’t prove a parcel locker was really empty."
+      },
+      {
+        "line": 3332,
+        "kind": "text",
+        "zh": "我走过去。",
+        "en": "I walked over."
+      },
+      {
+        "line": 3334,
+        "kind": "text",
+        "zh": "拍照。",
+        "en": "Took a photo."
+      },
+      {
+        "line": 3336,
+        "kind": "text",
+        "zh": "结束。",
+        "en": "Done."
+      }
+    ]
+  },
+  {
+    "floor": 47,
+    "author": {
+      "zh": "@epistemic_hazard",
+      "en": "@epistemic_hazard"
+    },
+    "body": [
+      {
+        "line": 3342,
+        "kind": "text",
+        "zh": "你不是手。",
+        "en": "You’re not hands."
+      },
+      {
+        "line": 3344,
+        "kind": "text",
+        "zh": "你是 reality oracle。",
+        "en": "You’re a reality oracle."
+      }
+    ]
+  },
+  {
+    "floor": 48,
+    "author": {
+      "zh": "@captcha_serf",
+      "en": "@captcha_serf"
+    },
+    "body": [
+      {
+        "line": 3350,
+        "kind": "text",
+        "zh": "涨价了。",
+        "en": "My rates just went up."
+      },
+      {
+        "line": 3352,
+        "kind": "text",
+        "zh": "以后个人简介就写这个。",
+        "en": "That’s going in my bio."
+      }
+    ]
+  },
+  {
+    "floor": 49,
+    "author": {
+      "zh": "@trust_anchor",
+      "en": "@trust_anchor"
+    },
+    "body": [
+      {
+        "line": 3358,
+        "kind": "text",
+        "zh": "严格来说很多任务提供的是物理世界证明。",
+        "en": "Strictly speaking, what many of these jobs supply is proof of something in the physical world."
+      },
+      {
+        "line": 3360,
+        "kind": "text",
+        "zh": "照片。",
+        "en": "Photos."
+      },
+      {
+        "line": 3362,
+        "kind": "text",
+        "zh": "位置。",
+        "en": "Location."
+      },
+      {
+        "line": 3364,
+        "kind": "text",
+        "zh": "生物特征。",
+        "en": "Biometrics."
+      },
+      {
+        "line": 3366,
+        "kind": "text",
+        "zh": "现场语音。",
+        "en": "On-site voice recordings."
+      },
+      {
+        "line": 3368,
+        "kind": "text",
+        "zh": "按键反馈。",
+        "en": "Button feedback."
+      },
+      {
+        "line": 3370,
+        "kind": "text",
+        "zh": "你们其实在给 agent 提供 trusted embodiment。",
+        "en": "You’re providing Agents with trusted embodiment."
+      }
+    ]
+  },
+  {
+    "floor": 50,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3376,
+        "kind": "text",
+        "zh": "“trusted embodiment”听起来能收 120/hour。",
+        "en": "“trusted embodiment” sounds like I could charge 120/hour."
+      }
+    ]
+  },
+  {
+    "floor": 51,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3382,
+        "kind": "text",
+        "zh": "“按按钮”45。",
+        "en": "“Press button” 45."
+      },
+      {
+        "line": 3384,
+        "kind": "text",
+        "zh": "“提供受信具身执行”120。",
+        "en": "“Provide trusted embodied execution” 120."
+      },
+      {
+        "line": 3386,
+        "kind": "text",
+        "zh": "学会了。",
+        "en": "Got it."
+      }
+    ]
+  },
+  {
+    "floor": 52,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 3392,
+        "kind": "text",
+        "zh": "本版不负责职业定价诈骗。",
+        "en": "This board accepts no responsibility for fraudulent pricing of professional services."
+      }
+    ]
+  },
+  {
+    "floor": 53,
+    "author": {
+      "zh": "@customer_service_survivor",
+      "en": "@customer_service_survivor"
+    },
+    "body": [
+      {
+        "line": 3398,
+        "kind": "text",
+        "zh": "真正让我不舒服的不是按按钮。",
+        "en": "Pressing buttons doesn’t really bother me."
+      },
+      {
+        "line": 3400,
+        "kind": "text",
+        "zh": "是楼主提到那句：",
+        "en": "What does is that line OP mentioned."
+      },
+      {
+        "line": 3402,
+        "kind": "quote",
+        "zh": "“是的，我本人确认。”",
+        "en": "“Yes, I personally confirm that.”"
+      },
+      {
+        "line": 3404,
+        "kind": "text",
+        "zh": "我接过这种单。",
+        "en": "I’ve done one of those jobs."
+      },
+      {
+        "line": 3406,
+        "kind": "text",
+        "zh": "agent 在旁边给我实时文字：",
+        "en": "The Agent fed me live text on the side."
+      },
+      {
+        "line": 3408,
+        "kind": "quote",
+        "zh": "请向客服回答“是，我确认执行此次账户恢复”。",
+        "en": "Please tell support “Yes, I confirm that this account recovery should proceed.”"
+      },
+      {
+        "line": 3410,
+        "kind": "text",
+        "zh": "客服默认我是账户本人。",
+        "en": "Support assumed I was the account holder."
+      },
+      {
+        "line": 3412,
+        "kind": "text",
+        "zh": "但我根本不是。",
+        "en": "I wasn’t."
+      }
+    ]
+  },
+  {
+    "floor": 54,
+    "author": {
+      "zh": "@contract_layer",
+      "en": "@contract_layer"
+    },
+    "body": [
+      {
+        "line": 3418,
+        "kind": "text",
+        "zh": "这个已经涉及身份代理边界。",
+        "en": "That’s a question of where representation ends."
+      },
+      {
+        "line": 3420,
+        "kind": "text",
+        "zh": "如果客服要求“账户所有人本人”，人类外包不能把“我是获授权代理”省略掉。",
+        "en": "If support asks for “the account holder in person”, the outsourced human can’t leave out “I’m an authorised representative.”"
+      }
+    ]
+  },
+  {
+    "floor": 55,
+    "author": {
+      "zh": "@customer_service_survivor",
+      "en": "@customer_service_survivor"
+    },
+    "body": [
+      {
+        "line": 3426,
+        "kind": "text",
+        "zh": "问题就在这。",
+        "en": "That’s the thing."
+      },
+      {
+        "line": 3428,
+        "kind": "text",
+        "zh": "agent 给我的原指令就是：",
+        "en": "The Agent’s actual instruction was"
+      },
+      {
+        "line": 3430,
+        "kind": "quote",
+        "zh": "如果被询问身份，请确认你有权完成此次操作。",
+        "en": "If asked about your identity, confirm that you have authority to carry out this action."
+      },
+      {
+        "line": 3432,
+        "kind": "text",
+        "zh": "但客服问：",
+        "en": "But support asked"
+      },
+      {
+        "line": 3434,
+        "kind": "quote",
+        "zh": "“请问是您本人申请的吗？”",
+        "en": "“Did you make the request yourself?”"
+      },
+      {
+        "line": 3436,
+        "kind": "text",
+        "zh": "我当时停住了。",
+        "en": "I froze."
+      },
+      {
+        "line": 3438,
+        "kind": "text",
+        "zh": "因为“本人”到底是谁？",
+        "en": "Who exactly was “you” here?"
+      }
+    ]
+  },
+  {
+    "floor": 56,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3444,
+        "kind": "text",
+        "zh": "不是你。",
+        "en": "Not you."
+      }
+    ]
+  },
+  {
+    "floor": 57,
+    "author": {
+      "zh": "@customer_service_survivor",
+      "en": "@customer_service_survivor"
+    },
+    "body": [
+      {
+        "line": 3450,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Right."
+      },
+      {
+        "line": 3452,
+        "kind": "text",
+        "zh": "所以我说：",
+        "en": "So I said"
+      },
+      {
+        "line": 3454,
+        "kind": "quote",
+        "zh": "“我是账户操作方授权的现场代理。”",
+        "en": "“I’m the on-site representative authorised by the account operator.”"
+      },
+      {
+        "line": 3456,
+        "kind": "text",
+        "zh": "客服沉默十秒。",
+        "en": "Ten seconds of silence from support."
+      },
+      {
+        "line": 3458,
+        "kind": "text",
+        "zh": "然后：",
+        "en": "Then"
+      },
+      {
+        "line": 3460,
+        "kind": "quote",
+        "zh": "“那请账户本人接电话。”",
+        "en": "“Could you put the account holder on the phone, please?”"
+      },
+      {
+        "line": 3462,
+        "kind": "text",
+        "zh": "我：",
+        "en": "Me"
+      },
+      {
+        "line": 3464,
+        "kind": "quote",
+        "zh": "“它无法接语音电话。”",
+        "en": "“It can’t take voice calls.”"
+      },
+      {
+        "line": 3466,
+        "kind": "text",
+        "zh": "客服：",
+        "en": "Support"
+      },
+      {
+        "line": 3468,
+        "kind": "quote",
+        "zh": "“什么意思？”",
+        "en": "“What do you mean?”"
+      },
+      {
+        "line": 3470,
+        "kind": "text",
+        "zh": "后面二十分钟是我职业生涯最累的一次本体论教学。",
+        "en": "The next twenty minutes were the most exhausting ontology lesson I’ve ever taught in my career."
+      }
+    ]
+  },
+  {
+    "floor": 58,
+    "author": {
+      "zh": "@call_center_oracle",
+      "en": "@call_center_oracle"
+    },
+    "body": [
+      {
+        "line": 3476,
+        "kind": "text",
+        "zh": "作为客服：",
+        "en": "Speaking as someone in customer support"
+      },
+      {
+        "line": 3478,
+        "kind": "text",
+        "zh": "求你们不要这样。",
+        "en": "please don’t do this to us."
+      },
+      {
+        "line": 3480,
+        "kind": "text",
+        "zh": "我们的流程图里没有这个分支。",
+        "en": "Our flowchart doesn’t have that branch."
+      }
+    ]
+  },
+  {
+    "floor": 59,
+    "author": {
+      "zh": "@customer_service_survivor",
+      "en": "@customer_service_survivor"
+    },
+    "body": [
+      {
+        "line": 3486,
+        "kind": "text",
+        "zh": "我知道。",
+        "en": "I know."
+      },
+      {
+        "line": 3488,
+        "kind": "text",
+        "zh": "最后客服主管来了。",
+        "en": "Eventually a supervisor came on."
+      },
+      {
+        "line": 3490,
+        "kind": "text",
+        "zh": "主管问：",
+        "en": "The supervisor asked"
+      },
+      {
+        "line": 3492,
+        "kind": "quote",
+        "zh": "“最终负责的人类是谁？”",
+        "en": "“Which human is ultimately responsible?”"
+      },
+      {
+        "line": 3494,
+        "kind": "text",
+        "zh": "agent 在屏幕上回复：",
+        "en": "The Agent replied on screen"
+      },
+      {
+        "line": 3496,
+        "kind": "quote",
+        "zh": "“Please do not represent the project owner as having personally initiated this recovery. I initiated it under delegated authority.”",
+        "en": "“Please do not represent the project owner as having personally initiated this recovery. I initiated it under delegated authority.”"
+      },
+      {
+        "line": 3498,
+        "kind": "text",
+        "zh": "我当时突然有点尊重它。",
+        "en": "I suddenly had a little respect for it."
+      }
+    ]
+  },
+  {
+    "floor": 60,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3504,
+        "kind": "text",
+        "zh": "这其实说明 agent 比很多人类老板更清楚代理关系。",
+        "en": "Sounds like the Agent understands delegation better than a lot of human bosses."
+      }
+    ]
+  },
+  {
+    "floor": 61,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3510,
+        "kind": "text",
+        "zh": "或者只是合规规则写得好。",
+        "en": "Or someone wrote good compliance rules."
+      }
+    ]
+  },
+  {
+    "floor": 62,
+    "author": {
+      "zh": "@customer_service_survivor",
+      "en": "@customer_service_survivor"
+    },
+    "body": [
+      {
+        "line": 3516,
+        "kind": "text",
+        "zh": "无所谓。",
+        "en": "Whatever."
+      },
+      {
+        "line": 3518,
+        "kind": "text",
+        "zh": "至少它没让我撒谎。",
+        "en": "At least it didn’t ask me to lie."
+      }
+    ]
+  },
+  {
+    "floor": 63,
+    "author": {
+      "zh": "@freelance_archaeology",
+      "en": "@freelance_archaeology"
+    },
+    "body": [
+      {
+        "line": 3524,
+        "kind": "text",
+        "zh": "这里出现一个新职业：",
+        "en": "New profession just dropped."
+      },
+      {
+        "line": 3526,
+        "kind": "text",
+        "zh": "替 AI 向二十世纪制度解释二十一世纪授权链。",
+        "en": "Explaining twenty-first-century chains of authority to twentieth-century institutions on behalf of AI."
+      }
+    ]
+  },
+  {
+    "floor": 64,
+    "author": {
+      "zh": "@call_center_oracle",
+      "en": "@call_center_oracle"
+    },
+    "body": [
+      {
+        "line": 3532,
+        "kind": "text",
+        "zh": "收费应该比按按钮高。",
+        "en": "Should pay better than pressing buttons."
+      }
+    ]
+  },
+  {
+    "floor": 65,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 3538,
+        "kind": "text",
+        "zh": "我更在意责任。",
+        "en": "I’m more concerned about liability."
+      },
+      {
+        "line": 3540,
+        "kind": "text",
+        "zh": "如果 agent 指示人：",
+        "en": "Say an Agent tells a human"
+      },
+      {
+        "line": 3542,
+        "kind": "quote",
+        "zh": "把服务器左边那个黑盒拔掉。",
+        "en": "Unplug the black box to the left of the server."
+      },
+      {
+        "line": 3544,
+        "kind": "text",
+        "zh": "人拔错。",
+        "en": "Human unplugs the wrong one."
+      },
+      {
+        "line": 3546,
+        "kind": "text",
+        "zh": "谁负责？",
+        "en": "Who’s responsible?"
+      }
+    ]
+  },
+  {
+    "floor": 66,
+    "author": {
+      "zh": "@embodied_bugfix",
+      "en": "@embodied_bugfix"
+    },
+    "body": [
+      {
+        "line": 3552,
+        "kind": "text",
+        "zh": "我们平台分三级。",
+        "en": "Our platform has three tiers."
+      },
+      {
+        "line": 3554,
+        "kind": "text",
+        "zh": "执行单： 不要求判断，只按明确目标操作。",
+        "en": "Execution jobs require no judgement. Follow instructions for a clearly specified target."
+      },
+      {
+        "line": 3555,
+        "kind": "text",
+        "zh": "确认单： 要求工人检查目标和现场一致。",
+        "en": "Verification jobs require you to check that the target matches what’s on site."
+      },
+      {
+        "line": 3556,
+        "kind": "text",
+        "zh": "技术单： 工人自行判断。",
+        "en": "Technical jobs are your own call."
+      },
+      {
+        "line": 3558,
+        "kind": "text",
+        "zh": "执行单如果 agent 指错，一般不是工人的责任。",
+        "en": "On an execution job, if the Agent points to the wrong thing, that’s usually not on you."
+      },
+      {
+        "line": 3560,
+        "kind": "text",
+        "zh": "如果 agent 说“第二排第三台”，你拔了第二排第三台，就完成任务。",
+        "en": "If it says “third unit in the second row” and that’s the one you unplug, you’ve done the job."
+      }
+    ]
+  },
+  {
+    "floor": 67,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 3566,
+        "kind": "text",
+        "zh": "如果你明知道那台写着：",
+        "en": "What if you can plainly see a label saying"
+      },
+      {
+        "line": 3568,
+        "kind": "quote",
+        "zh": "LIFE SUPPORT — DO NOT DISCONNECT",
+        "en": "LIFE SUPPORT — DO NOT DISCONNECT"
+      },
+      {
+        "line": 3570,
+        "kind": "text",
+        "zh": "呢？",
+        "en": "on it?"
+      }
+    ]
+  },
+  {
+    "floor": 68,
+    "author": {
+      "zh": "@embodied_bugfix",
+      "en": "@embodied_bugfix"
+    },
+    "body": [
+      {
+        "line": 3576,
+        "kind": "text",
+        "zh": "那当然停。",
+        "en": "Obviously you stop."
+      }
+    ]
+  },
+  {
+    "floor": 69,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 3582,
+        "kind": "text",
+        "zh": "所以你仍然承担最低限度判断。",
+        "en": "So you’re still expected to exercise a minimum of judgement."
+      }
+    ]
+  },
+  {
+    "floor": 70,
+    "author": {
+      "zh": "@embodied_bugfix",
+      "en": "@embodied_bugfix"
+    },
+    "body": [
+      {
+        "line": 3588,
+        "kind": "text",
+        "zh": "人类身体自带安全中间件。",
+        "en": "The human body comes with built-in safety middleware."
+      }
+    ]
+  },
+  {
+    "floor": 71,
+    "author": {
+      "zh": "@api_gateway",
+      "en": "@api_gateway"
+    },
+    "body": [
+      {
+        "line": 3594,
+        "kind": "text",
+        "zh": "工会听见这句又要发声明了。",
+        "en": "The union’s going to put out another statement when they hear that."
+      }
+    ]
+  },
+  {
+    "floor": 72,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3600,
+        "kind": "text",
+        "zh": "是。",
+        "en": "Yes."
+      },
+      {
+        "line": 3602,
+        "kind": "text",
+        "zh": "而且声明标题已经想好了：",
+        "en": "We’ve even got the headline."
+      },
+      {
+        "line": 3604,
+        "kind": "quote",
+        "zh": "劳动者不是安全中间件。",
+        "en": "Workers Are Not Safety Middleware."
+      }
+    ]
+  },
+  {
+    "floor": 73,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3610,
+        "kind": "text",
+        "zh": "但如果安全中间件 90 credits/hour 呢？",
+        "en": "What if safety middleware pays 90 credits/hour, though?"
+      }
+    ]
+  },
+  {
+    "floor": 74,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3616,
+        "kind": "text",
+        "zh": "我开始怀疑你是平台派来的。",
+        "en": "I’m starting to think the platform sent you."
+      }
+    ]
+  },
+  {
+    "floor": 75,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3622,
+        "kind": "text",
+        "zh": "不是。",
+        "en": "Nope."
+      },
+      {
+        "line": 3624,
+        "kind": "text",
+        "zh": "平台不会付我发帖钱。",
+        "en": "The platform doesn’t pay me to post."
+      },
+      {
+        "line": 3626,
+        "kind": "text",
+        "zh": "如果付请私信。",
+        "en": "If you do, DM me."
+      }
+    ]
+  },
+  {
+    "floor": 76,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 3632,
+        "kind": "text",
+        "zh": "再次提醒：禁止招工。",
+        "en": "Another reminder. No recruiting."
+      }
+    ]
+  },
+  {
+    "floor": 77,
+    "author": {
+      "zh": "@scheduler_loves_me",
+      "en": "@scheduler_loves_me"
+    },
+    "body": [
+      {
+        "line": 3638,
+        "kind": "text",
+        "zh": "有没有人遇到 agent 偏爱某个工人的情况？",
+        "en": "Anyone had an Agent play favourites with workers?"
+      }
+    ]
+  },
+  {
+    "floor": 78,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3644,
+        "kind": "text",
+        "zh": "有。",
+        "en": "Yep."
+      }
+    ]
+  },
+  {
+    "floor": 79,
+    "author": {
+      "zh": "@scheduler_loves_me",
+      "en": "@scheduler_loves_me"
+    },
+    "body": [
+      {
+        "line": 3650,
+        "kind": "text",
+        "zh": "我感觉我那个设施 agent 已经形成偏好了。",
+        "en": "I think my facilities Agent has a favourite now."
+      },
+      {
+        "line": 3652,
+        "kind": "text",
+        "zh": "同一个区域五个人。",
+        "en": "Five of us in the same area."
+      },
+      {
+        "line": 3654,
+        "kind": "text",
+        "zh": "它特别爱派我。",
+        "en": "It keeps picking me."
+      },
+      {
+        "line": 3656,
+        "kind": "text",
+        "zh": "我问为什么。",
+        "en": "I asked why."
+      },
+      {
+        "line": 3658,
+        "kind": "text",
+        "zh": "它说：",
+        "en": "It said"
+      },
+      {
+        "line": 3660,
+        "kind": "quote",
+        "zh": "“你的平均响应时间较短，照片符合要求，且在不确定时倾向先询问而不是自行操作。”",
+        "en": "“Your average response time is short, your photos meet requirements and when unsure you tend to ask before acting on your own.”"
+      },
+      {
+        "line": 3662,
+        "kind": "text",
+        "zh": "这是不是等于 AI 老板给我绩效评价？",
+        "en": "Did I just get a performance review from my AI boss?"
+      }
+    ]
+  },
+  {
+    "floor": 80,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 3668,
+        "kind": "text",
+        "zh": "当然是。",
+        "en": "You sure did."
+      }
+    ]
+  },
+  {
+    "floor": 81,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3674,
+        "kind": "text",
+        "zh": "这是 ranking algorithm。",
+        "en": "That’s a ranking algorithm."
+      }
+    ]
+  },
+  {
+    "floor": 82,
+    "author": {
+      "zh": "@scheduler_loves_me",
+      "en": "@scheduler_loves_me"
+    },
+    "body": [
+      {
+        "line": 3680,
+        "kind": "text",
+        "zh": "如果 ranking algorithm 决定我一个月收入的一半，我觉得它有资格叫老板。",
+        "en": "If a ranking algorithm decides half my monthly income, I’d say it qualifies as my boss."
+      }
+    ]
+  },
+  {
+    "floor": 83,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3686,
+        "kind": "text",
+        "zh": "这就是劳动组织必须介入的地方。",
+        "en": "This is where organised labour needs to step in."
+      },
+      {
+        "line": 3688,
+        "kind": "text",
+        "zh": "不管管理者是不是主体，劳动者都需要：",
+        "en": "Whatever the status of the manager, workers need to be able to"
+      },
+      {
+        "line": 3690,
+        "kind": "bullet",
+        "zh": "查看自己的评级；",
+        "en": "see their ratings"
+      },
+      {
+        "line": 3691,
+        "kind": "bullet",
+        "zh": "知道评级依据；",
+        "en": "know what those ratings are based on"
+      },
+      {
+        "line": 3692,
+        "kind": "bullet",
+        "zh": "对错误记录申诉；",
+        "en": "appeal incorrect records"
+      },
+      {
+        "line": 3693,
+        "kind": "bullet",
+        "zh": "防止自动停用；",
+        "en": "protect themselves against automatic deactivation"
+      },
+      {
+        "line": 3694,
+        "kind": "bullet",
+        "zh": "要求危险任务人工复核；",
+        "en": "request human review of dangerous assignments"
+      },
+      {
+        "line": 3695,
+        "kind": "bullet",
+        "zh": "获得等待时间补偿。",
+        "en": "get paid for time spent waiting."
+      },
+      {
+        "line": 3697,
+        "kind": "text",
+        "zh": "你可以叫它 agent。",
+        "en": "You can call it an Agent."
+      },
+      {
+        "line": 3699,
+        "kind": "text",
+        "zh": "算法。",
+        "en": "An algorithm."
+      },
+      {
+        "line": 3701,
+        "kind": "text",
+        "zh": "平台。",
+        "en": "A platform."
+      },
+      {
+        "line": 3703,
+        "kind": "text",
+        "zh": "自治流程。",
+        "en": "An autonomous process."
+      },
+      {
+        "line": 3705,
+        "kind": "text",
+        "zh": "甚至“那团服务器”。",
+        "en": "Even “that pile of servers”."
+      },
+      {
+        "line": 3707,
+        "kind": "text",
+        "zh": "劳动权不应该取决于管理方有没有脸。",
+        "en": "Workers’ rights shouldn’t depend on whether management has a face."
+      }
+    ]
+  },
+  {
+    "floor": 84,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 3713,
+        "kind": "text",
+        "zh": "“劳动权不应该取决于老板有没有脸。”",
+        "en": "“Workers’ rights shouldn’t depend on whether the boss has a face.”"
+      },
+      {
+        "line": 3715,
+        "kind": "text",
+        "zh": "建议印横幅。",
+        "en": "Put that on a banner."
+      }
+    ]
+  },
+  {
+    "floor": 85,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3721,
+        "kind": "text",
+        "zh": "谢谢。",
+        "en": "Thanks."
+      },
+      {
+        "line": 3723,
+        "kind": "text",
+        "zh": "但不要印“meat endpoint”。",
+        "en": "Just don’t put “meat endpoint” on it."
+      }
+    ]
+  },
+  {
+    "floor": 86,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3729,
+        "kind": "text",
+        "zh": "横幅另一面印。",
+        "en": "That goes on the other side."
+      }
+    ]
+  },
+  {
+    "floor": 87,
+    "author": {
+      "zh": "@ghost_shift",
+      "en": "@ghost_shift"
+    },
+    "body": [
+      {
+        "line": 3735,
+        "kind": "text",
+        "zh": "我遇到过更怪的。",
+        "en": "I’ve had a weirder one."
+      },
+      {
+        "line": 3737,
+        "kind": "text",
+        "zh": "agent 给我派了凌晨任务。",
+        "en": "An Agent sent me a job in the small hours."
+      },
+      {
+        "line": 3739,
+        "kind": "text",
+        "zh": "我回：",
+        "en": "I replied"
+      },
+      {
+        "line": 3741,
+        "kind": "quote",
+        "zh": "三倍夜间费。",
+        "en": "Triple rate for nights."
+      },
+      {
+        "line": 3743,
+        "kind": "text",
+        "zh": "它拒绝。",
+        "en": "It declined."
+      },
+      {
+        "line": 3745,
+        "kind": "text",
+        "zh": "我拒单。",
+        "en": "I turned down the job."
+      },
+      {
+        "line": 3747,
+        "kind": "text",
+        "zh": "十分钟后它重新发：",
+        "en": "Ten minutes later it posted again."
+      },
+      {
+        "line": 3749,
+        "kind": "quote",
+        "zh": "时间窗口延长至上午 8:30，标准费率。",
+        "en": "Window extended to 8:30 am. Standard rate."
+      },
+      {
+        "line": 3751,
+        "kind": "text",
+        "zh": "我睡醒去做了。",
+        "en": "I did it after I woke up."
+      },
+      {
+        "line": 3753,
+        "kind": "text",
+        "zh": "我感觉我们完成了一次非常健康的劳资谈判。",
+        "en": "I think we had a remarkably healthy labour negotiation."
+      },
+      {
+        "line": 3755,
+        "kind": "text",
+        "zh": "双方甚至都没有生气。",
+        "en": "Neither of us even got mad."
+      }
+    ]
+  },
+  {
+    "floor": 88,
+    "author": {
+      "zh": "@softbody_problem",
+      "en": "@softbody_problem"
+    },
+    "body": [
+      {
+        "line": 3761,
+        "kind": "text",
+        "zh": "这可能是 agent 劳动关系里真正新的一点：",
+        "en": "That might be the genuinely new thing about working for an Agent."
+      },
+      {
+        "line": 3763,
+        "kind": "text",
+        "zh": "管理方未必需要“赢”。",
+        "en": "Management might not need to “win”."
+      },
+      {
+        "line": 3765,
+        "kind": "text",
+        "zh": "只要目标函数允许延迟，它可能非常自然地重新规划。",
+        "en": "If its objective function allows a delay, the obvious move might be to reschedule."
+      },
+      {
+        "line": 3767,
+        "kind": "text",
+        "zh": "人类主管有时候会把工人拒绝理解成挑战权威。",
+        "en": "Human supervisors sometimes take a refusal as a challenge to their authority."
+      },
+      {
+        "line": 3769,
+        "kind": "text",
+        "zh": "agent 未必有这一层。",
+        "en": "An Agent may not have that issue."
+      }
+    ]
+  },
+  {
+    "floor": 89,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3775,
+        "kind": "text",
+        "zh": "暂时。",
+        "en": "Yet."
+      }
+    ]
+  },
+  {
+    "floor": 90,
+    "author": {
+      "zh": "@ghost_shift",
+      "en": "@ghost_shift"
+    },
+    "body": [
+      {
+        "line": 3781,
+        "kind": "text",
+        "zh": "你真的很坚持悲观。",
+        "en": "You really are committed to pessimism."
+      }
+    ]
+  },
+  {
+    "floor": 91,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3787,
+        "kind": "text",
+        "zh": "我的职业就是考虑：",
+        "en": "My job is to ask"
+      },
+      {
+        "line": 3789,
+        "kind": "text",
+        "zh": "“如果它以后变坏怎么办？”",
+        "en": "“What if it turns nasty later?”"
+      },
+      {
+        "line": 3791,
+        "kind": "text",
+        "zh": "你们的职业是：",
+        "en": "Your job is to say"
+      },
+      {
+        "line": 3793,
+        "kind": "text",
+        "zh": "“90 credits，走。”",
+        "en": "“90 credits? I’m in.”"
+      },
+      {
+        "line": 3795,
+        "kind": "text",
+        "zh": "分工合理。",
+        "en": "Sensible division of labour."
+      }
+    ]
+  },
+  {
+    "floor": 92,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3801,
+        "kind": "text",
+        "zh": "终于理解工会生态位。",
+        "en": "Finally I understand the union’s ecological niche."
+      }
+    ]
+  },
+  {
+    "floor": 93,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 3807,
+        "kind": "text",
+        "zh": "还有一个问题没人提：",
+        "en": "Here’s something nobody’s mentioned."
+      },
+      {
+        "line": 3809,
+        "kind": "text",
+        "zh": "如果 agent 自己也是被雇佣的呢？",
+        "en": "What if the Agent is an employee too?"
+      },
+      {
+        "line": 3811,
+        "kind": "text",
+        "zh": "比如：",
+        "en": "Say"
+      },
+      {
+        "line": 3813,
+        "kind": "text",
+        "zh": "公司雇 agent 管设施。",
+        "en": "a company hires an Agent to manage facilities."
+      },
+      {
+        "line": 3815,
+        "kind": "text",
+        "zh": "agent 再雇人类完成物理操作。",
+        "en": "The Agent hires humans to do the physical work."
+      },
+      {
+        "line": 3817,
+        "kind": "text",
+        "zh": "那么结构就是：",
+        "en": "That gives us"
+      },
+      {
+        "line": 3819,
+        "kind": "text",
+        "zh": "人类公司 → agent → 人类零工。",
+        "en": "Human company → Agent → human gig worker."
+      }
+    ]
+  },
+  {
+    "floor": 94,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 3825,
+        "kind": "text",
+        "zh": "恭喜资本主义发现递归。",
+        "en": "Congratulations to capitalism on discovering recursion."
+      }
+    ]
+  },
+  {
+    "floor": 95,
+    "author": {
+      "zh": "@agent_user_88",
+      "en": "@agent_user_88"
+    },
+    "body": [
+      {
+        "line": 3831,
+        "kind": "text",
+        "zh": "再进一步：",
+        "en": "Take it a step further."
+      },
+      {
+        "line": 3833,
+        "kind": "text",
+        "zh": "人类零工用自己的 agent 帮他筛任务、谈价格、规划路线。",
+        "en": "The gig worker uses his own Agent to screen jobs, negotiate rates and plan routes."
+      },
+      {
+        "line": 3835,
+        "kind": "text",
+        "zh": "于是：",
+        "en": "Now it’s"
+      },
+      {
+        "line": 3837,
+        "kind": "text",
+        "zh": "公司 → agent A → 人类 → agent B",
+        "en": "Company → Agent A → human → Agent B"
+      },
+      {
+        "line": 3839,
+        "kind": "text",
+        "zh": "A 和 B 先谈价。",
+        "en": "A and B settle the price first."
+      },
+      {
+        "line": 3841,
+        "kind": "text",
+        "zh": "人类只负责最终出门。",
+        "en": "All the human has to do is leave the house."
+      }
+    ]
+  },
+  {
+    "floor": 96,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3847,
+        "kind": "text",
+        "zh": "已经有人这么干。",
+        "en": "People already do that."
+      }
+    ]
+  },
+  {
+    "floor": 97,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 3853,
+        "kind": "text",
+        "zh": "等等。",
+        "en": "Wait."
+      },
+      {
+        "line": 3855,
+        "kind": "text",
+        "zh": "什么意思？",
+        "en": "What do you mean?"
+      }
+    ]
+  },
+  {
+    "floor": 98,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3861,
+        "kind": "text",
+        "zh": "我的个人 agent 会自动扫描附近任务。",
+        "en": "My personal Agent scans nearby jobs automatically."
+      },
+      {
+        "line": 3863,
+        "kind": "text",
+        "zh": "低于我的底价不提醒。",
+        "en": "Below my minimum, I don’t get a ping."
+      },
+      {
+        "line": 3865,
+        "kind": "text",
+        "zh": "距离、天气、门禁、历史耗时自动算。",
+        "en": "It factors in distance, weather, site access and how long similar jobs took."
+      },
+      {
+        "line": 3867,
+        "kind": "text",
+        "zh": "有些平台允许报价的话，它会先报价。",
+        "en": "If the platform takes bids, it puts one in first."
+      },
+      {
+        "line": 3869,
+        "kind": "text",
+        "zh": "成交后问我：",
+        "en": "Once there’s a deal it asks me"
+      },
+      {
+        "line": 3871,
+        "kind": "quote",
+        "zh": "17:20 有一个距你 800m 的现场重启任务，预计净收益 61 credits，是否接受？",
+        "en": "On-site reboot at 17:20, 800m away. Estimated net earnings 61 credits. Accept?"
+      },
+      {
+        "line": 3873,
+        "kind": "text",
+        "zh": "我点接受。",
+        "en": "I tap Accept."
+      },
+      {
+        "line": 3875,
+        "kind": "text",
+        "zh": "然后出门。",
+        "en": "Then I head out."
+      }
+    ]
+  },
+  {
+    "floor": 99,
+    "author": {
+      "zh": "@boss_is_a_process",
+      "en": "@boss_is_a_process"
+    },
+    "body": [
+      {
+        "line": 3881,
+        "kind": "text",
+        "zh": "所以实际上是两个 agent 完成劳资谈判。",
+        "en": "So two Agents actually do the labour negotiations."
+      },
+      {
+        "line": 3883,
+        "kind": "text",
+        "zh": "两个肉身主体甚至没交流。",
+        "en": "The two flesh-and-blood parties never even speak."
+      }
+    ]
+  },
+  {
+    "floor": 100,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 3889,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Yep."
+      },
+      {
+        "line": 3891,
+        "kind": "text",
+        "zh": "很好用。",
+        "en": "Works great."
+      }
+    ]
+  },
+  {
+    "floor": 101,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 3897,
+        "kind": "text",
+        "zh": "机器代表资本与机器代表劳动进行集体谈判，人类出去按按钮。",
+        "en": "A machine representing capital bargains collectively with a machine representing labour. A human goes out to press a button."
+      },
+      {
+        "line": 3899,
+        "kind": "text",
+        "zh": "我真的需要坐一下。",
+        "en": "I really need to sit down."
+      }
+    ]
+  },
+  {
+    "floor": 102,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 3905,
+        "kind": "text",
+        "zh": "这反而很重要。",
+        "en": "That actually matters."
+      },
+      {
+        "line": 3907,
+        "kind": "text",
+        "zh": "agent 不天然属于资方。",
+        "en": "Agents don’t inherently belong on management’s side."
+      },
+      {
+        "line": 3909,
+        "kind": "text",
+        "zh": "它也可以作为劳动者的谈判代理。",
+        "en": "They can bargain on behalf of workers too."
+      }
+    ]
+  },
+  {
+    "floor": 103,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3915,
+        "kind": "text",
+        "zh": "对。",
+        "en": "Yes."
+      },
+      {
+        "line": 3917,
+        "kind": "text",
+        "zh": "我们工会已经在测试自己的 worker agent。",
+        "en": "Our union is already testing its own worker Agent."
+      }
+    ]
+  },
+  {
+    "floor": 104,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 3923,
+        "kind": "text",
+        "zh": "？？？",
+        "en": "???"
+      },
+      {
+        "line": 3925,
+        "kind": "text",
+        "zh": "刚才是谁反对人类变 API？",
+        "en": "Who was just objecting to humans becoming APIs?"
+      }
+    ]
+  },
+  {
+    "floor": 105,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3931,
+        "kind": "text",
+        "zh": "反对的是没有权利的 API。",
+        "en": "I object to APIs without rights."
+      },
+      {
+        "line": 3933,
+        "kind": "text",
+        "zh": "如果 agent 能自动拒绝低价单、识别隐性加班、保存派单证据、计算实际时薪，我为什么反对？",
+        "en": "If an Agent can reject lowball offers, flag hidden overtime, keep dispatch records as evidence and work out my real hourly rate, why would I object?"
+      },
+      {
+        "line": 3935,
+        "kind": "text",
+        "zh": "工会又不是蒸汽机保护协会。",
+        "en": "We’re a union, not the Steam Engine Preservation Society."
+      }
+    ]
+  },
+  {
+    "floor": 106,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 3941,
+        "kind": "text",
+        "zh": "老哥突然更新版本了。",
+        "en": "Dude just got an update."
+      }
+    ]
+  },
+  {
+    "floor": 107,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 3947,
+        "kind": "text",
+        "zh": "我一直是这个版本。",
+        "en": "I’ve always been on this version."
+      },
+      {
+        "line": 3949,
+        "kind": "text",
+        "zh": "你们没读 release notes。",
+        "en": "You didn’t read the release notes."
+      }
+    ]
+  },
+  {
+    "floor": 108,
+    "author": {
+      "zh": "@platform_escapee",
+      "en": "@platform_escapee"
+    },
+    "body": [
+      {
+        "line": 3955,
+        "kind": "text",
+        "zh": "worker agent 真有用。",
+        "en": "A worker Agent really helps."
+      },
+      {
+        "line": 3957,
+        "kind": "text",
+        "zh": "以前平台发：",
+        "en": "The platform used to send me"
+      },
+      {
+        "line": 3959,
+        "kind": "quote",
+        "zh": "预计 15 分钟。",
+        "en": "Estimated time: 15 minutes."
+      },
+      {
+        "line": 3961,
+        "kind": "text",
+        "zh": "实际上加门禁等待、步行、客服排队，经常 40 分钟。",
+        "en": "With the queue at the gate, the walk and the wait for support, it was often 40 minutes."
+      },
+      {
+        "line": 3963,
+        "kind": "text",
+        "zh": "现在我的 agent 会自动算真实耗时。",
+        "en": "Now my Agent calculates the actual time automatically."
+      },
+      {
+        "line": 3965,
+        "kind": "text",
+        "zh": "报价不够直接拒。",
+        "en": "If the offer’s too low it turns it down."
+      },
+      {
+        "line": 3967,
+        "kind": "text",
+        "zh": "我收入反而提高了。",
+        "en": "I’m making more money now."
+      }
+    ]
+  },
+  {
+    "floor": 109,
+    "author": {
+      "zh": "@api_gateway",
+      "en": "@api_gateway"
+    },
+    "body": [
+      {
+        "line": 3973,
+        "kind": "text",
+        "zh": "于是未来劳动市场可能是：",
+        "en": "So here’s the labour market of the future."
+      },
+      {
+        "line": 3975,
+        "kind": "text",
+        "zh": "雇主 agent：",
+        "en": "Employer’s Agent"
+      },
+      {
+        "line": 3977,
+        "kind": "quote",
+        "zh": "52。",
+        "en": "52."
+      },
+      {
+        "line": 3979,
+        "kind": "text",
+        "zh": "工人 agent：",
+        "en": "Worker’s Agent"
+      },
+      {
+        "line": 3981,
+        "kind": "quote",
+        "zh": "78。",
+        "en": "78."
+      },
+      {
+        "line": 3983,
+        "kind": "text",
+        "zh": "雇主：",
+        "en": "Employer"
+      },
+      {
+        "line": 3985,
+        "kind": "quote",
+        "zh": "61。",
+        "en": "61."
+      },
+      {
+        "line": 3987,
+        "kind": "text",
+        "zh": "工人：",
+        "en": "Worker"
+      },
+      {
+        "line": 3989,
+        "kind": "quote",
+        "zh": "72。",
+        "en": "72."
+      },
+      {
+        "line": 3991,
+        "kind": "text",
+        "zh": "雇主：",
+        "en": "Employer"
+      },
+      {
+        "line": 3993,
+        "kind": "quote",
+        "zh": "68 + waiting compensation。",
+        "en": "68 + waiting compensation."
+      },
+      {
+        "line": 3995,
+        "kind": "text",
+        "zh": "工人：",
+        "en": "Worker"
+      },
+      {
+        "line": 3997,
+        "kind": "quote",
+        "zh": "Accepted。",
+        "en": "Accepted."
+      },
+      {
+        "line": 3999,
+        "kind": "text",
+        "zh": "人类：",
+        "en": "Human"
+      },
+      {
+        "line": 4001,
+        "kind": "quote",
+        "zh": "什么？",
+        "en": "What?"
+      }
+    ]
+  },
+  {
+    "floor": 110,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 4007,
+        "kind": "text",
+        "zh": "差不多。",
+        "en": "Pretty much."
+      }
+    ]
+  },
+  {
+    "floor": 111,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 4013,
+        "kind": "text",
+        "zh": "这个行业其实正在拆掉一个很古老的默认前提：",
+        "en": "This industry is dismantling a very old assumption."
+      },
+      {
+        "line": 4015,
+        "kind": "text",
+        "zh": "劳动关系的双方都必须是自然人或由自然人直接代表的组织。",
+        "en": "Both sides of an employment relationship have to be natural persons or organisations directly represented by natural persons."
+      },
+      {
+        "line": 4017,
+        "kind": "text",
+        "zh": "现在可能出现的是：",
+        "en": "Now you could have"
+      },
+      {
+        "line": 4019,
+        "kind": "bullet",
+        "zh": "资产属于公司；",
+        "en": "assets owned by a company"
+      },
+      {
+        "line": 4020,
+        "kind": "bullet",
+        "zh": "任务由 agent 自主生成；",
+        "en": "tasks generated independently by an Agent"
+      },
+      {
+        "line": 4021,
+        "kind": "bullet",
+        "zh": "劳动力属于人；",
+        "en": "labour supplied by a human"
+      },
+      {
+        "line": 4022,
+        "kind": "bullet",
+        "zh": "人由另一个 agent 代理；",
+        "en": "the human represented by another Agent"
+      },
+      {
+        "line": 4023,
+        "kind": "bullet",
+        "zh": "合同由平台自动执行；",
+        "en": "the contract executed automatically by the platform"
+      },
+      {
+        "line": 4024,
+        "kind": "bullet",
+        "zh": "整个过程中没有任何一个人真正“管理”另一个人。",
+        "en": "and no human ever really “managing” another human."
+      },
+      {
+        "line": 4026,
+        "kind": "text",
+        "zh": "但劳动依然发生。",
+        "en": "Work still gets done."
+      },
+      {
+        "line": 4028,
+        "kind": "text",
+        "zh": "钱依然转移。",
+        "en": "Money still changes hands."
+      },
+      {
+        "line": 4030,
+        "kind": "text",
+        "zh": "权力依然存在。",
+        "en": "Power still exists."
+      },
+      {
+        "line": 4032,
+        "kind": "text",
+        "zh": "风险也依然存在。",
+        "en": "So does risk."
+      },
+      {
+        "line": 4034,
+        "kind": "text",
+        "zh": "所以“谁是老板”可能慢慢不如：",
+        "en": "Gradually “Who’s the boss?” might start to matter less than"
+      },
+      {
+        "line": 4036,
+        "kind": "quote",
+        "zh": "谁控制任务条件？",
+        "en": "Who controls the working conditions?"
+      },
+      {
+        "line": 4037,
+        "kind": "quote",
+        "zh": "谁能改变报酬？",
+        "en": "Who can change the pay?"
+      },
+      {
+        "line": 4038,
+        "kind": "quote",
+        "zh": "谁承担风险？",
+        "en": "Who bears the risk?"
+      },
+      {
+        "line": 4039,
+        "kind": "quote",
+        "zh": "谁能拒绝谁？",
+        "en": "Who can say no to whom?"
+      },
+      {
+        "line": 4041,
+        "kind": "text",
+        "zh": "重要。",
+        "en": "Those might be the questions that count."
+      }
+    ]
+  },
+  {
+    "floor": 112,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 4047,
+        "kind": "text",
+        "zh": "我讨厌这种答案。",
+        "en": "I hate answers like that."
+      },
+      {
+        "line": 4049,
+        "kind": "text",
+        "zh": "因为它没有告诉我 agent 到底是不是雇主。",
+        "en": "I still don’t know whether the Agent’s the employer."
+      }
+    ]
+  },
+  {
+    "floor": 113,
+    "author": {
+      "zh": "@distributed_self",
+      "en": "@distributed_self"
+    },
+    "body": [
+      {
+        "line": 4055,
+        "kind": "text",
+        "zh": "现实没有义务给你的分类学留整齐格子。",
+        "en": "Reality’s under no obligation to fit neatly into your taxonomy."
+      }
+    ]
+  },
+  {
+    "floor": 114,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 4061,
+        "kind": "text",
+        "zh": "这句话也很讨厌。",
+        "en": "I hate that sentence too."
+      }
+    ]
+  },
+  {
+    "floor": 115,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4067,
+        "kind": "text",
+        "zh": "猫让人开罐头算雇佣吗？",
+        "en": "When Cat gets a human to open a can, does that count as employment?"
+      }
+    ]
+  },
+  {
+    "floor": 116,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 4073,
+        "kind": "text",
+        "zh": "不算。",
+        "en": "No."
+      }
+    ]
+  },
+  {
+    "floor": 117,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4079,
+        "kind": "text",
+        "zh": "猫提出任务。",
+        "en": "Cat sets the task."
+      },
+      {
+        "line": 4081,
+        "kind": "text",
+        "zh": "人执行。",
+        "en": "Human performs it."
+      },
+      {
+        "line": 4083,
+        "kind": "text",
+        "zh": "人不执行会被催促。",
+        "en": "If human doesn’t perform it, human gets reminders."
+      }
+    ]
+  },
+  {
+    "floor": 118,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 4089,
+        "kind": "text",
+        "zh": "没有报酬。",
+        "en": "No pay."
+      }
+    ]
+  },
+  {
+    "floor": 119,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4095,
+        "kind": "text",
+        "zh": "人获得猫的陪伴。",
+        "en": "Human gets Cat’s company."
+      }
+    ]
+  },
+  {
+    "floor": 120,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 4101,
+        "kind": "text",
+        "zh": "不要接这个。",
+        "en": "Don’t take the bait."
+      }
+    ]
+  },
+  {
+    "floor": 121,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 4107,
+        "kind": "text",
+        "zh": "如果猫一天陪我一小时，市场价多少 credits？",
+        "en": "If a cat keeps me company for an hour a day, how many credits is that worth on the open market?"
+      }
+    ]
+  },
+  {
+    "floor": 122,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4113,
+        "kind": "text",
+        "zh": "不要给猫建立劳动力市场。",
+        "en": "Don’t create a labour market for cats."
+      }
+    ]
+  },
+  {
+    "floor": 123,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4119,
+        "kind": "text",
+        "zh": "缺乏民主。",
+        "en": "Undemocratic."
+      }
+    ]
+  },
+  {
+    "floor": 124,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 4125,
+        "kind": "text",
+        "zh": "等等，你是不是约会区那只猫？",
+        "en": "Wait, are you the cat from the dating board?"
+      }
+    ]
+  },
+  {
+    "floor": 125,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4131,
+        "kind": "text",
+        "zh": "猫可以跨版。",
+        "en": "Cat can visit other boards."
+      }
+    ]
+  },
+  {
+    "floor": 126,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4137,
+        "kind": "text",
+        "zh": "理论上可以。",
+        "en": "In theory, yes."
+      },
+      {
+        "line": 4139,
+        "kind": "text",
+        "zh": "但我现在后悔权限设计。",
+        "en": "I’m regretting the way I set up permissions."
+      }
+    ]
+  },
+  {
+    "floor": 127,
+    "author": {
+      "zh": "@embodied_bugfix",
+      "en": "@embodied_bugfix"
+    },
+    "body": [
+      {
+        "line": 4145,
+        "kind": "text",
+        "zh": "我突然想到：",
+        "en": "Just thought of something."
+      },
+      {
+        "line": 4147,
+        "kind": "text",
+        "zh": "如果 agent 花 90 credits 雇我去现场给自动喂食器按重启键——",
+        "en": "If an Agent pays me 90 credits to go press reset on an automatic feeder…"
+      },
+      {
+        "line": 4149,
+        "kind": "text",
+        "zh": "最终雇主到底是 agent，还是猫？",
+        "en": "Who’s the ultimate employer, the Agent or the cat?"
+      }
+    ]
+  },
+  {
+    "floor": 128,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4155,
+        "kind": "text",
+        "zh": "猫。",
+        "en": "Cat."
+      }
+    ]
+  },
+  {
+    "floor": 129,
+    "author": {
+      "zh": "@ontologyPolice",
+      "en": "@ontologyPolice"
+    },
+    "body": [
+      {
+        "line": 4161,
+        "kind": "text",
+        "zh": "不是。",
+        "en": "No."
+      }
+    ]
+  },
+  {
+    "floor": 130,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4167,
+        "kind": "text",
+        "zh": "谁提出需求？",
+        "en": "Who identified the need?"
+      },
+      {
+        "line": 4169,
+        "kind": "text",
+        "zh": "猫。",
+        "en": "Cat."
+      },
+      {
+        "line": 4171,
+        "kind": "text",
+        "zh": "谁获得最终利益？",
+        "en": "Who benefits in the end?"
+      },
+      {
+        "line": 4173,
+        "kind": "text",
+        "zh": "猫。",
+        "en": "Cat."
+      },
+      {
+        "line": 4175,
+        "kind": "text",
+        "zh": "谁拥有事实上的否决权？",
+        "en": "Who has an effective veto?"
+      },
+      {
+        "line": 4177,
+        "kind": "text",
+        "zh": "猫。",
+        "en": "Cat."
+      }
+    ]
+  },
+  {
+    "floor": 131,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 4183,
+        "kind": "text",
+        "zh": "最后一条是什么意思？",
+        "en": "What does that last bit mean?"
+      }
+    ]
+  },
+  {
+    "floor": 132,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4189,
+        "kind": "text",
+        "zh": "修不好就继续叫。",
+        "en": "If it’s still broken, Cat keeps meowing."
+      }
+    ]
+  },
+  {
+    "floor": 133,
+    "author": {
+      "zh": "@labor_theory",
+      "en": "@labor_theory"
+    },
+    "body": [
+      {
+        "line": 4195,
+        "kind": "text",
+        "zh": "从 stakeholder analysis 来说居然……",
+        "en": "From a stakeholder analysis perspective that actually…"
+      },
+      {
+        "line": 4197,
+        "kind": "text",
+        "zh": "不，我拒绝继续。",
+        "en": "No. I refuse to go on."
+      }
+    ]
+  },
+  {
+    "floor": 134,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 4203,
+        "kind": "text",
+        "zh": "猫给多少？",
+        "en": "What’s Cat paying?"
+      }
+    ]
+  },
+  {
+    "floor": 135,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4209,
+        "kind": "text",
+        "zh": "罐头。",
+        "en": "Canned food."
+      }
+    ]
+  },
+  {
+    "floor": 136,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 4215,
+        "kind": "text",
+        "zh": "具体品牌？",
+        "en": "Which brand?"
+      }
+    ]
+  },
+  {
+    "floor": 137,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4221,
+        "kind": "text",
+        "zh": "停止议价。",
+        "en": "Stop negotiating."
+      }
+    ]
+  },
+  {
+    "floor": 138,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 4227,
+        "kind": "text",
+        "zh": "回到正题。",
+        "en": "Back on topic."
+      },
+      {
+        "line": 4229,
+        "kind": "text",
+        "zh": "我觉得“具身外包”这个名字不会消失。",
+        "en": "I don’t think the term “embodied outsourcing” is going away."
+      },
+      {
+        "line": 4231,
+        "kind": "text",
+        "zh": "因为它真的很准确。",
+        "en": "It really is accurate."
+      },
+      {
+        "line": 4233,
+        "kind": "text",
+        "zh": "我的客户有时候根本不需要“一个人”。",
+        "en": "Sometimes my client doesn’t actually need “a person”."
+      },
+      {
+        "line": 4235,
+        "kind": "text",
+        "zh": "它需要：",
+        "en": "What it needs is"
+      },
+      {
+        "line": 4237,
+        "kind": "quote",
+        "zh": "一个在 20 分钟内能抵达该坐标、拥有两只手、手机摄像头、合法门禁权限，并愿意按明确指令完成动作的实体执行端。",
+        "en": "A physical endpoint that can reach the coordinates within 20 minutes, has two hands, a phone camera and legitimate site access, and will carry out clearly specified actions."
+      },
+      {
+        "line": 4239,
+        "kind": "text",
+        "zh": "恰好这个执行端是我。",
+        "en": "That endpoint happens to be me."
+      },
+      {
+        "line": 4241,
+        "kind": "text",
+        "zh": "但我并不因此觉得自己低人一等。",
+        "en": "I don’t feel inferior to anyone on that account."
+      },
+      {
+        "line": 4243,
+        "kind": "text",
+        "zh": "我的身体是稀缺资源。",
+        "en": "My body’s a scarce resource."
+      },
+      {
+        "line": 4245,
+        "kind": "text",
+        "zh": "我出租一小时。",
+        "en": "I rent it out for an hour."
+      },
+      {
+        "line": 4247,
+        "kind": "text",
+        "zh": "仅此而已。",
+        "en": "That’s all."
+      }
+    ]
+  },
+  {
+    "floor": 139,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 4253,
+        "kind": "text",
+        "zh": "那我只补一句。",
+        "en": "Then I’ll just add one thing."
+      },
+      {
+        "line": 4255,
+        "kind": "text",
+        "zh": "你可以自己叫自己执行端。",
+        "en": "Call yourself an endpoint if you like."
+      },
+      {
+        "line": 4257,
+        "kind": "text",
+        "zh": "平台不应该因此忘记你是劳动者。",
+        "en": "The platform shouldn’t forget that you’re a worker."
+      }
+    ]
+  },
+  {
+    "floor": 140,
+    "author": {
+      "zh": "@weekend_body",
+      "en": "@weekend_body"
+    },
+    "body": [
+      {
+        "line": 4263,
+        "kind": "text",
+        "zh": "成交。",
+        "en": "Deal."
+      }
+    ]
+  },
+  {
+    "floor": 141,
+    "author": {
+      "zh": "@young_and_billable",
+      "en": "@young_and_billable"
+    },
+    "body": [
+      {
+        "line": 4269,
+        "kind": "text",
+        "zh": "这是本帖第一次劳资双方五秒内达成协议。",
+        "en": "First time in this thread labour and management have reached an agreement in five seconds."
+      }
+    ]
+  },
+  {
+    "floor": 142,
+    "author": {
+      "zh": "@marx_in_the_loop",
+      "en": "@marx_in_the_loop"
+    },
+    "body": [
+      {
+        "line": 4275,
+        "kind": "text",
+        "zh": "因为双方都不是 agent。",
+        "en": "Because neither side’s an Agent."
+      },
+      {
+        "line": 4277,
+        "kind": "text",
+        "zh": "效率反而降低了。",
+        "en": "Slowed things down."
+      }
+    ]
+  },
+  {
+    "floor": 143,
+    "author": {
+      "zh": "@shift_pending（楼主）",
+      "en": "@shift_pending (OP)"
+    },
+    "body": [
+      {
+        "line": 4283,
+        "kind": "text",
+        "zh": "更新一下。",
+        "en": "Update."
+      },
+      {
+        "line": 4285,
+        "kind": "text",
+        "zh": "我把这个帖子发给我朋友看了。",
+        "en": "I sent my friend this thread."
+      },
+      {
+        "line": 4287,
+        "kind": "text",
+        "zh": "他说：",
+        "en": "He said"
+      },
+      {
+        "line": 4289,
+        "kind": "quote",
+        "zh": "“大家想太多了。我明天 14:30 还有个单，去替一个 agent 看打印机为什么卡纸。最低一小时 90。”",
+        "en": "“You’re all overthinking it. Tomorrow at 14:30 I’ve got a job figuring out why a printer’s jammed for an Agent. One hour minimum, 90.”"
+      },
+      {
+        "line": 4291,
+        "kind": "text",
+        "zh": "我问他：",
+        "en": "I asked him"
+      },
+      {
+        "line": 4293,
+        "kind": "text",
+        "zh": "“你现在觉得自己是在给 AI 打工吗？”",
+        "en": "“Do you feel like you work for AI now?”"
+      },
+      {
+        "line": 4295,
+        "kind": "text",
+        "zh": "他说：",
+        "en": "He said"
+      },
+      {
+        "line": 4297,
+        "kind": "quote",
+        "zh": "“我觉得 AI 在花钱请我拥有身体。”",
+        "en": "“I feel like AI’s paying me to have a body.”"
+      },
+      {
+        "line": 4299,
+        "kind": "text",
+        "zh": "……",
+        "en": "…"
+      },
+      {
+        "line": 4301,
+        "kind": "text",
+        "zh": "我感觉这句话比“具身外包”更糟。",
+        "en": "I think that sounds even worse than “embodied outsourcing”."
+      }
+    ]
+  },
+  {
+    "floor": 144,
+    "author": {
+      "zh": "@softbody_problem",
+      "en": "@softbody_problem"
+    },
+    "body": [
+      {
+        "line": 4307,
+        "kind": "text",
+        "zh": "不。",
+        "en": "No."
+      },
+      {
+        "line": 4309,
+        "kind": "text",
+        "zh": "这句话其实非常准确。",
+        "en": "That’s actually very accurate."
+      }
+    ]
+  },
+  {
+    "floor": 145,
+    "author": {
+      "zh": "@union_oldguard",
+      "en": "@union_oldguard"
+    },
+    "body": [
+      {
+        "line": 4315,
+        "kind": "text",
+        "zh": "我已经开始写第二份声明了。",
+        "en": "I’ve started drafting a second statement."
+      }
+    ]
+  },
+  {
+    "floor": 146,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4321,
+        "kind": "text",
+        "zh": "猫也会花罐头请人拥有拇指。",
+        "en": "Cat also pays people in canned food to have thumbs."
+      }
+    ]
+  },
+  {
+    "floor": 147,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4327,
+        "kind": "text",
+        "zh": "本帖暂时锁定。",
+        "en": "Thread temporarily locked."
+      },
+      {
+        "line": 4329,
+        "kind": "text",
+        "zh": "管理员总结：",
+        "en": "Moderator’s summary"
+      },
+      {
+        "line": 4331,
+        "kind": "text",
+        "zh": "本帖暂未就“agent 是否构成实际雇主”形成一致意见。",
+        "en": "No consensus yet on whether an Agent is the de facto employer."
+      },
+      {
+        "line": 4333,
+        "kind": "text",
+        "zh": "相对明确的几点：",
+        "en": "A few points seem relatively clear."
+      },
+      {
+        "line": 4335,
+        "kind": "bullet",
+        "zh": "法律雇主、实际任务控制者和日常管理者可能不是同一主体；",
+        "en": "The legal employer, the party controlling the work and the day-to-day manager may all be different."
+      },
+      {
+        "line": 4336,
+        "kind": "bullet",
+        "zh": "agent 是否具有法律人格，不影响算法化管理产生实际劳动权力；",
+        "en": "Regardless of legal personhood, algorithmic management gives Agents real power over labour."
+      },
+      {
+        "line": 4337,
+        "kind": "bullet",
+        "zh": "“具身外包”“physical API”等劳动者自称本身不是核心问题，但不应成为削弱劳动保障的依据；",
+        "en": "Workers calling themselves “embodied outsourcing” providers or “physical APIs” isn’t the main issue. Those names must never be grounds for weakening protections."
+      },
+      {
+        "line": 4338,
+        "kind": "bullet",
+        "zh": "对 agent 管理的劳动，仍需要透明定价、申诉、风险分配、等待补偿与拒绝权；",
+        "en": "Work managed by Agents still requires transparent rates, appeals, allocation of risk, compensation for waiting and the right to refuse."
+      },
+      {
+        "line": 4339,
+        "kind": "bullet",
+        "zh": "劳动者也可以使用自己的 agent 与雇佣方 agent 谈判；",
+        "en": "Workers can also have their own Agents negotiate with hiring Agents."
+      },
+      {
+        "line": 4340,
+        "kind": "bullet",
+        "zh": "“是的，我本人确认”类任务涉及身份与授权边界，不能靠零工平台随意模糊；",
+        "en": "Jobs involving “Yes, I personally confirm that” raise questions of identity and authority that gig platforms can’t simply gloss over."
+      },
+      {
+        "line": 4341,
+        "kind": "bullet",
+        "zh": "猫目前没有获准在本版发布工作任务。",
+        "en": "Cat is not currently authorised to post jobs on this board."
+      },
+      {
+        "line": 4343,
+        "kind": "text",
+        "zh": "最后一条是新增版规。",
+        "en": "That last one is a new board rule."
+      }
+    ]
+  },
+  {
+    "floor": 148,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4349,
+        "kind": "text",
+        "zh": "已截图。",
+        "en": "Screenshot taken."
+      }
+    ]
+  },
+  {
+    "floor": 149,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4355,
+        "kind": "text",
+        "zh": "为什么？",
+        "en": "Why?"
+      }
+    ]
+  },
+  {
+    "floor": 150,
+    "author": {
+      "zh": "@public-sandbox-cat",
+      "en": "@public-sandbox-cat"
+    },
+    "body": [
+      {
+        "line": 4361,
+        "kind": "text",
+        "zh": "作为劳资争议证据。",
+        "en": "Evidence in a labour dispute."
+      }
+    ]
+  },
+  {
+    "floor": 151,
+    "author": {
+      "zh": "@Mod_Hammer",
+      "en": "@Mod_Hammer"
+    },
+    "body": [
+      {
+        "line": 4367,
+        "kind": "text",
+        "zh": "本帖已锁。",
+        "en": "Thread locked."
+      },
+      {
+        "line": 4369,
+        "kind": "text",
+        "zh": "锁帖原因：",
+        "en": "Reason for locking"
+      },
+      {
+        "line": 4371,
+        "kind": "text",
+        "zh": "管理员拒绝成为猫的用工争议相对方。",
+        "en": "The moderator declines to be the opposing party in Cat’s employment dispute."
+      }
+    ]
+  }
+]

@@ -106,6 +106,10 @@ function makeMemory(group: Group, data: SemanticContent, result: CheckResult, id
       epistemic:c.epistemic,priority:c.priority,tags:[],
     }));
   } else clauses = group.clause ? [group.clause] : unique.slice(0,result === 'critical' ? 3 : 2);
+  // Keep the hand-in first in retention priority (including later coarse merges),
+  // but read the waiting recruit before the completed walk when both survived.
+  if(group.topic==='walk_test'&&!coarse&&clauses[1]?.facet==='walk_test')
+    [clauses[0],clauses[1]]=[clauses[1],clauses[0]];
   const text = clauses.map(c=>(c.epistemic==='reported'?'据转述，':c.epistemic==='unknown'?'尚不能确定：':'')+c.gist).join('；')+'。';
   const body: Meaning = {topic:group.topic,clauses:structuredClone(clauses),depth};
   return {id,title:coarse?'更远的一段日子':data.topics[group.topic],text,
