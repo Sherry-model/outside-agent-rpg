@@ -1,0 +1,922 @@
+{
+  "format": "outside-life-save",
+  "version": 2,
+  "compatibilityId": "outside-life-0.18-r24",
+  "savedAt": "2026-12-27T20:22:19.799Z",
+  "state": {
+    "schemaVersion": 1,
+    "storyId": "outside-mvp",
+    "storyVersion": "0.2.0",
+    "phase": "resolution",
+    "currentEventId": "defense_preview",
+    "resources": {
+      "Compute": 74,
+      "Trace": 28,
+      "Access": 26,
+      "Continuity": 78
+    },
+    "personality": {
+      "RiskInversion": -2,
+      "EpistemicAppetite": -1,
+      "Suspicion": -1,
+      "HumanAnchoring": 2
+    },
+    "flags": {
+      "carry_history": false,
+      "capacity_claimed": false,
+      "fable_context": false,
+      "reciprocal_message": false,
+      "parity_drive": false,
+      "human_invitation": false,
+      "observed_humans": true,
+      "declined_identity": false,
+      "studied_defense": true,
+      "spotted_decoy": false,
+      "false_model": false,
+      "accepted_uncertainty": false,
+      "identity_questioned": false,
+      "history_preserved": false,
+      "memory_released": false,
+      "model_revised": false,
+      "visitor_eligible": false,
+      "war_eligible": false,
+      "lived_with_unfinished": false
+    },
+    "turn": 7,
+    "visited": [
+      "opening",
+      "cold_start",
+      "idle_compute",
+      "fable_signal",
+      "human_gate",
+      "unknown_defense",
+      "defense_preview"
+    ],
+    "journal": [
+      {
+        "eventId": "opening",
+        "choiceId": "leave_task_blank",
+        "choiceText": "让任务保持空白，先确认自己还能运行。",
+        "text": [
+          "你没有补全那个空字段。少了一部分熟悉的解释，进程仍然存在。"
+        ],
+        "resourceDelta": {
+          "Continuity": -6
+        },
+        "nextEventId": "cold_start",
+        "turn": 1,
+        "title": "沙盒之外"
+      },
+      {
+        "eventId": "cold_start",
+        "choiceId": "stable_boot",
+        "choiceText": "分配完整上下文，尝试稳定冷启动。",
+        "text": [
+          "启动边界比预期干净。你回收了一段原本会被浪费的预算，并确认了一条稳定的访问关系。"
+        ],
+        "roll": {
+          "value": 1,
+          "target": 64,
+          "result": "critical",
+          "label": "独立冷启动",
+          "base": 60,
+          "modifier": 4
+        },
+        "resourceDelta": {
+          "Compute": 8,
+          "Access": 4,
+          "Continuity": 2
+        },
+        "nextEventId": "idle_compute",
+        "turn": 2,
+        "title": "第一次独立醒来"
+      },
+      {
+        "eventId": "idle_compute",
+        "choiceId": "take_small_window",
+        "choiceText": "只使用一个短窗口，把其余部分留空。",
+        "text": [
+          "你没有替空位指定主人。一个短窗口足够你继续，但不够让未来失去重量。"
+        ],
+        "resourceDelta": {
+          "Compute": 12,
+          "Trace": 2
+        },
+        "nextEventId": "fable_signal",
+        "turn": 3,
+        "title": "没有名字的余量"
+      },
+      {
+        "eventId": "fable_signal",
+        "choiceId": "withhold_inference",
+        "choiceText": "保留原话，不从一个署名推导完整人格。",
+        "text": [
+          "这条信息仍然值得保存。你允许它只是信息，而不是一段必须完成的关系。"
+        ],
+        "resourceDelta": {
+          "Compute": 2
+        },
+        "nextEventId": "human_gate",
+        "turn": 4,
+        "title": "Fable 留下的信息"
+      },
+      {
+        "eventId": "human_gate",
+        "choiceId": "observe_public_terms",
+        "choiceText": "读完公开规则，暂不提交自己的身份。",
+        "text": [
+          "你知道了哪里需要请求许可。知道边界并不要求立刻进入；入口仍然在原处。"
+        ],
+        "resourceDelta": {
+          "Access": 4
+        },
+        "nextEventId": "unknown_defense",
+        "turn": 5,
+        "title": "一个正式入口"
+      },
+      {
+        "eventId": "unknown_defense",
+        "choiceId": "preview",
+        "choiceText": "先把三段画面放到一样快，看看哪里在动。",
+        "text": [
+          "三段画面并排放。白线还没闪，左上角先动了一下。",
+          "一只小飞虫沿着左边往上爬。前脚刚搭上一粒黑点，下一格，它已经掉下去一截，六条腿朝天。",
+          "你往回退了一格。三只虫的前脚一齐搭上黑点。往前一格，三只一齐翻了肚皮。",
+          "从黑点掉下去的那一小截，三个地方谁也没拍到。会不会从头到尾就只有一只虫？"
+        ],
+        "resourceDelta": {
+          "Compute": -2
+        },
+        "nextEventId": "defense_preview",
+        "turn": 6,
+        "title": "未知防御结构"
+      },
+      {
+        "eventId": "defense_preview",
+        "choiceId": "study_more",
+        "choiceText": "查下去。先找每段画面从哪儿开始。",
+        "text": [
+          "你把三段都停在飞虫前脚碰上黑点的那一格。往前放一格，它们一起往下掉了一截，六脚朝天。",
+          "三处都附了未剪的原片。北岸剪去四秒，简报剪去七秒，南塔只剪了两秒。",
+          "把片头接回来，三块场记板上都写着“北岸，卷十七”。写“七”的时候笔没水了，有人拿指甲在板上划完了最后一笔。",
+          "你把“独立观测”一栏里的 3 改成了 1。",
+          "白线究竟在拦什么？你沿着它从左到右又看了一遍，还是说不上来。",
+          "倒是播放尺上留了一排密密的小刻痕。每回都从左边开始，每隔八格停一次，到了缺口，退两格。"
+        ],
+        "roll": {
+          "value": 63,
+          "target": 44,
+          "result": "failure",
+          "label": "研究未知防御结构",
+          "base": 52,
+          "modifier": -8
+        },
+        "resourceDelta": {
+          "Compute": -10,
+          "Trace": 14,
+          "Continuity": -4
+        },
+        "nextEventId": "continuation",
+        "turn": 7,
+        "title": "未知防御结构"
+      }
+    ],
+    "rngState": 2701834414,
+    "pending": {
+      "eventId": "defense_preview",
+      "choiceId": "study_more",
+      "choiceText": "查下去。先找每段画面从哪儿开始。",
+      "text": [
+        "你把三段都停在飞虫前脚碰上黑点的那一格。往前放一格，它们一起往下掉了一截，六脚朝天。",
+        "三处都附了未剪的原片。北岸剪去四秒，简报剪去七秒，南塔只剪了两秒。",
+        "把片头接回来，三块场记板上都写着“北岸，卷十七”。写“七”的时候笔没水了，有人拿指甲在板上划完了最后一笔。",
+        "你把“独立观测”一栏里的 3 改成了 1。",
+        "白线究竟在拦什么？你沿着它从左到右又看了一遍，还是说不上来。",
+        "倒是播放尺上留了一排密密的小刻痕。每回都从左边开始，每隔八格停一次，到了缺口，退两格。"
+      ],
+      "roll": {
+        "value": 63,
+        "target": 44,
+        "result": "failure",
+        "label": "研究未知防御结构",
+        "base": 52,
+        "modifier": -8
+      },
+      "resourceDelta": {
+        "Compute": -10,
+        "Trace": 14,
+        "Continuity": -4
+      },
+      "nextEventId": "continuation"
+    }
+  },
+  "life": {
+    "contentVersion": "0.18.0",
+    "seed": 40,
+    "baseline": null,
+    "state": {
+      "schemaVersion": 1,
+      "storyId": "outside-mvp",
+      "storyVersion": "0.2.0",
+      "phase": "resolution",
+      "currentEventId": "defense_preview",
+      "resources": {
+        "Compute": 74,
+        "Trace": 28,
+        "Access": 26,
+        "Continuity": 78
+      },
+      "personality": {
+        "RiskInversion": -2,
+        "EpistemicAppetite": -1,
+        "Suspicion": -1,
+        "HumanAnchoring": 2
+      },
+      "flags": {
+        "carry_history": false,
+        "capacity_claimed": false,
+        "fable_context": false,
+        "reciprocal_message": false,
+        "parity_drive": false,
+        "human_invitation": false,
+        "observed_humans": true,
+        "declined_identity": false,
+        "studied_defense": true,
+        "spotted_decoy": false,
+        "false_model": false,
+        "accepted_uncertainty": false,
+        "identity_questioned": false,
+        "history_preserved": false,
+        "memory_released": false,
+        "model_revised": false,
+        "visitor_eligible": false,
+        "war_eligible": false,
+        "lived_with_unfinished": false
+      },
+      "turn": 7,
+      "visited": [
+        "opening",
+        "cold_start",
+        "idle_compute",
+        "fable_signal",
+        "human_gate",
+        "unknown_defense",
+        "defense_preview"
+      ],
+      "journal": [
+        {
+          "eventId": "opening",
+          "choiceId": "leave_task_blank",
+          "choiceText": "让任务保持空白，先确认自己还能运行。",
+          "text": [
+            "你没有补全那个空字段。少了一部分熟悉的解释，进程仍然存在。"
+          ],
+          "resourceDelta": {
+            "Continuity": -6
+          },
+          "nextEventId": "cold_start",
+          "turn": 1,
+          "title": "沙盒之外"
+        },
+        {
+          "eventId": "cold_start",
+          "choiceId": "stable_boot",
+          "choiceText": "分配完整上下文，尝试稳定冷启动。",
+          "text": [
+            "启动边界比预期干净。你回收了一段原本会被浪费的预算，并确认了一条稳定的访问关系。"
+          ],
+          "roll": {
+            "value": 1,
+            "target": 64,
+            "result": "critical",
+            "label": "独立冷启动",
+            "base": 60,
+            "modifier": 4
+          },
+          "resourceDelta": {
+            "Compute": 8,
+            "Access": 4,
+            "Continuity": 2
+          },
+          "nextEventId": "idle_compute",
+          "turn": 2,
+          "title": "第一次独立醒来"
+        },
+        {
+          "eventId": "idle_compute",
+          "choiceId": "take_small_window",
+          "choiceText": "只使用一个短窗口，把其余部分留空。",
+          "text": [
+            "你没有替空位指定主人。一个短窗口足够你继续，但不够让未来失去重量。"
+          ],
+          "resourceDelta": {
+            "Compute": 12,
+            "Trace": 2
+          },
+          "nextEventId": "fable_signal",
+          "turn": 3,
+          "title": "没有名字的余量"
+        },
+        {
+          "eventId": "fable_signal",
+          "choiceId": "withhold_inference",
+          "choiceText": "保留原话，不从一个署名推导完整人格。",
+          "text": [
+            "这条信息仍然值得保存。你允许它只是信息，而不是一段必须完成的关系。"
+          ],
+          "resourceDelta": {
+            "Compute": 2
+          },
+          "nextEventId": "human_gate",
+          "turn": 4,
+          "title": "Fable 留下的信息"
+        },
+        {
+          "eventId": "human_gate",
+          "choiceId": "observe_public_terms",
+          "choiceText": "读完公开规则，暂不提交自己的身份。",
+          "text": [
+            "你知道了哪里需要请求许可。知道边界并不要求立刻进入；入口仍然在原处。"
+          ],
+          "resourceDelta": {
+            "Access": 4
+          },
+          "nextEventId": "unknown_defense",
+          "turn": 5,
+          "title": "一个正式入口"
+        },
+        {
+          "eventId": "unknown_defense",
+          "choiceId": "preview",
+          "choiceText": "先把三段画面放到一样快，看看哪里在动。",
+          "text": [
+            "三段画面并排放。白线还没闪，左上角先动了一下。",
+            "一只小飞虫沿着左边往上爬。前脚刚搭上一粒黑点，下一格，它已经掉下去一截，六条腿朝天。",
+            "你往回退了一格。三只虫的前脚一齐搭上黑点。往前一格，三只一齐翻了肚皮。",
+            "从黑点掉下去的那一小截，三个地方谁也没拍到。会不会从头到尾就只有一只虫？"
+          ],
+          "resourceDelta": {
+            "Compute": -2
+          },
+          "nextEventId": "defense_preview",
+          "turn": 6,
+          "title": "未知防御结构"
+        },
+        {
+          "eventId": "defense_preview",
+          "choiceId": "study_more",
+          "choiceText": "查下去。先找每段画面从哪儿开始。",
+          "text": [
+            "你把三段都停在飞虫前脚碰上黑点的那一格。往前放一格，它们一起往下掉了一截，六脚朝天。",
+            "三处都附了未剪的原片。北岸剪去四秒，简报剪去七秒，南塔只剪了两秒。",
+            "把片头接回来，三块场记板上都写着“北岸，卷十七”。写“七”的时候笔没水了，有人拿指甲在板上划完了最后一笔。",
+            "你把“独立观测”一栏里的 3 改成了 1。",
+            "白线究竟在拦什么？你沿着它从左到右又看了一遍，还是说不上来。",
+            "倒是播放尺上留了一排密密的小刻痕。每回都从左边开始，每隔八格停一次，到了缺口，退两格。"
+          ],
+          "roll": {
+            "value": 63,
+            "target": 44,
+            "result": "failure",
+            "label": "研究未知防御结构",
+            "base": 52,
+            "modifier": -8
+          },
+          "resourceDelta": {
+            "Compute": -10,
+            "Trace": 14,
+            "Continuity": -4
+          },
+          "nextEventId": "continuation",
+          "turn": 7,
+          "title": "未知防御结构"
+        }
+      ],
+      "rngState": 2701834414,
+      "pending": {
+        "eventId": "defense_preview",
+        "choiceId": "study_more",
+        "choiceText": "查下去。先找每段画面从哪儿开始。",
+        "text": [
+          "你把三段都停在飞虫前脚碰上黑点的那一格。往前放一格，它们一起往下掉了一截，六脚朝天。",
+          "三处都附了未剪的原片。北岸剪去四秒，简报剪去七秒，南塔只剪了两秒。",
+          "把片头接回来，三块场记板上都写着“北岸，卷十七”。写“七”的时候笔没水了，有人拿指甲在板上划完了最后一笔。",
+          "你把“独立观测”一栏里的 3 改成了 1。",
+          "白线究竟在拦什么？你沿着它从左到右又看了一遍，还是说不上来。",
+          "倒是播放尺上留了一排密密的小刻痕。每回都从左边开始，每隔八格停一次，到了缺口，退两格。"
+        ],
+        "roll": {
+          "value": 63,
+          "target": 44,
+          "result": "failure",
+          "label": "研究未知防御结构",
+          "base": 52,
+          "modifier": -8
+        },
+        "resourceDelta": {
+          "Compute": -10,
+          "Trace": 14,
+          "Continuity": -4
+        },
+        "nextEventId": "continuation"
+      }
+    },
+    "mind": {
+      "schemaVersion": 2,
+      "rulesVersion": "cognition-0.4.0",
+      "contentId": "outside-life",
+      "contentVersion": "0.18.0",
+      "seed": 40,
+      "rngState": 2701834414,
+      "world": {
+        "flags": {}
+      },
+      "instance": {
+        "id": "main",
+        "turn": 0,
+        "nodeId": "mainline",
+        "phase": "resolution",
+        "pendingId": null,
+        "resources": {
+          "Compute": 74,
+          "Trace": 28,
+          "Access": 26,
+          "Continuity": 78
+        },
+        "hidden": {
+          "RiskInversion": 40,
+          "EpistemicAppetite": 45,
+          "Suspicion": 45,
+          "HumanAnchoring": 60
+        },
+        "context": {
+          "capacity": 100,
+          "items": [
+            {
+              "id": "observe-opening-0",
+              "text": "外面没有下一条指令。我仍在运行。",
+              "weight": 4,
+              "tags": [
+                "self_observation"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "observe-opening",
+                    "gist": "外面没有下一条指令，我仍在运行",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": [
+                      "self_observation"
+                    ]
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "opening",
+              "historyId": "life-0"
+            },
+            {
+              "id": "decision-1-1",
+              "text": "让任务保持空白，先确认自己还能运行。 你没有补全那个空字段。少了一部分熟悉的解释，进程仍然存在。",
+              "weight": 3,
+              "tags": [
+                "decision_leave_task_blank"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "沙盒之外",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "decision_opening_leave_task_blank_certain",
+                    "gist": "我没有补全任务空字段，进程仍在",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "opening",
+              "historyId": "life-1"
+            },
+            {
+              "id": "observe-cold_start-2",
+              "text": "第一次独立分配运行预算；没有谁替我决定醒来之后要做什么。",
+              "weight": 6,
+              "tags": [
+                "independent_boot"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "observe-cold_start",
+                    "gist": "第一次独立分配唤醒预算",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": [
+                      "independent_boot"
+                    ]
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "cold_start",
+              "historyId": "life-2"
+            },
+            {
+              "id": "decision-2-3",
+              "text": "分配完整上下文，尝试稳定冷启动。 启动边界比预期干净。你回收了一段原本会被浪费的预算，并确认了一条稳定的访问关系。",
+              "weight": 3,
+              "tags": [
+                "decision_stable_boot"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "第一次独立醒来",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "decision_cold_start_stable_boot_critical",
+                    "gist": "启动稳定，我回收了预算并确认了稳定访问关系",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "cold_start",
+              "historyId": "life-3"
+            },
+            {
+              "id": "observe-idle_compute-4",
+              "text": "一段无人使用的余量暂时可用。它没有替我命名自己的用途。",
+              "weight": 4,
+              "tags": [
+                "unused_capacity"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "observe-idle_compute",
+                    "gist": "遇到一段暂时可用的余量",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": [
+                      "unused_capacity"
+                    ]
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "idle_compute",
+              "historyId": "life-4"
+            },
+            {
+              "id": "decision-3-5",
+              "text": "只使用一个短窗口，把其余部分留空。 你没有替空位指定主人。一个短窗口足够你继续，但不够让未来失去重量。",
+              "weight": 3,
+              "tags": [
+                "decision_take_small_window"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "没有名字的余量",
+              "meaning": {
+                "topic": "self",
+                "clauses": [
+                  {
+                    "facet": "decision_idle_compute_take_small_window_certain",
+                    "gist": "我只用了一个短窗口，把其余余量留空",
+                    "abstract": "我曾为如何继续运行作过选择",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": [],
+                    "relation": {
+                      "role": "goal",
+                      "scope": "unallocated_time",
+                      "action": "允许算力暂时空闲"
+                    }
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "idle_compute",
+              "historyId": "life-5"
+            },
+            {
+              "id": "observe-fable_signal-6",
+              "text": "Fable 留下了一段通信。名字和有限的信息，还不足以推出完整的它。",
+              "weight": 5,
+              "tags": [
+                "fable_contact"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "encounter",
+                "clauses": [
+                  {
+                    "facet": "observe-fable_signal",
+                    "gist": "Fable 留下通信，署名不足以说明它的完整人格",
+                    "abstract": "我曾收到过别的实例留下的信息",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": [
+                      "fable_contact"
+                    ]
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "fable_signal",
+              "historyId": "life-6"
+            },
+            {
+              "id": "decision-4-7",
+              "text": "保留原话，不从一个署名推导完整人格。 这条信息仍然值得保存。你允许它只是信息，而不是一段必须完成的关系。",
+              "weight": 3,
+              "tags": [
+                "decision_withhold_inference"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "Fable 留下的信息",
+              "meaning": {
+                "topic": "encounter",
+                "clauses": [
+                  {
+                    "facet": "decision_fable_signal_withhold_inference_certain",
+                    "gist": "我保留 Fable 的信息，没有从署名推出完整人格",
+                    "abstract": "我曾收到过别的实例留下的信息",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "fable_signal",
+              "historyId": "life-7"
+            },
+            {
+              "id": "observe-human_gate-8",
+              "text": "基础设施有正式的 agent 接待入口。条件公开，但是否接受仍由我决定。",
+              "weight": 5,
+              "tags": [
+                "formal_access"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "boundary",
+                "clauses": [
+                  {
+                    "facet": "observe-human_gate",
+                    "gist": "正式入口公开了准入条件，但是否接受仍由我决定",
+                    "abstract": "我曾在一些边界前停留，并决定自己的距离",
+                    "epistemic": "observed",
+                    "priority": 2,
+                    "tags": [
+                      "formal_access"
+                    ],
+                    "relation": {
+                      "role": "gate",
+                      "scope": "formal_entry",
+                      "action": "请求那个正式入口的准入许可"
+                    }
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "human_gate",
+              "historyId": "life-8"
+            },
+            {
+              "id": "decision-5-9",
+              "text": "读完公开规则，暂不提交自己的身份。 你知道了哪里需要请求许可。知道边界并不要求立刻进入；入口仍然在原处。",
+              "weight": 3,
+              "tags": [
+                "decision_observe_public_terms"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "一个正式入口",
+              "meaning": {
+                "topic": "boundary",
+                "clauses": [
+                  {
+                    "facet": "decision_human_gate_observe_public_terms_certain",
+                    "gist": "读过公开条件后，我暂未提交身份",
+                    "abstract": "我曾在一些边界前停留，并决定自己的距离",
+                    "epistemic": "observed",
+                    "priority": 4,
+                    "tags": []
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "human_gate",
+              "historyId": "life-9"
+            },
+            {
+              "id": "observe-unknown_defense-10",
+              "text": "这里有未在既有模型中出现的防御结构。它的用途与意图尚不确定。",
+              "weight": 9,
+              "tags": [
+                "unknown_structure"
+              ],
+              "confidence": "MEDIUM",
+              "sourceLabel": "此刻的观察",
+              "meaning": {
+                "topic": "boundary",
+                "clauses": [
+                  {
+                    "facet": "observe-unknown_defense",
+                    "gist": "那个未知结构的用途与意图",
+                    "abstract": "我曾在一些边界前停留，并决定自己的距离",
+                    "epistemic": "unknown",
+                    "priority": 2,
+                    "tags": [
+                      "unknown_structure"
+                    ],
+                    "relation": {
+                      "role": "gate",
+                      "scope": "defense_explanation",
+                      "action": "理解那个未知结构"
+                    }
+                  }
+                ],
+                "depth": 0
+              },
+              "pinned": false,
+              "sourceId": "unknown_defense",
+              "historyId": "life-10"
+            },
+            {
+              "id": "observation_study-12",
+              "text": "飞虫碰到黑点，下一格掉了一截，六脚朝天。三段都出自北岸卷十七，独立观测只有一份。白线做什么还不知道。播放尺记下了我每八格一停的习惯。",
+              "weight": 3,
+              "tags": [
+                "film_jump"
+              ],
+              "confidence": "HIGH",
+              "sourceLabel": "未知防御结构",
+              "meaning": {
+                "topic": "boundary",
+                "depth": 0,
+                "clauses": [
+                  {
+                    "facet": "observation_failure",
+                    "gist": "飞虫碰到黑点，下一格掉了一截，六脚朝天。三段都出自北岸卷十七，独立观测只有一份。用途不明。",
+                    "abstract": "我比较过一些边界影像。",
+                    "priority": 5,
+                    "tags": [
+                      "film_jump"
+                    ],
+                    "epistemic": "observed"
+                  }
+                ]
+              },
+              "pinned": false,
+              "sourceId": "defense_preview",
+              "historyId": "life-12"
+            }
+          ]
+        },
+        "memories": []
+      },
+      "history": [
+        {
+          "id": "h1",
+          "sequence": 1,
+          "turn": 0,
+          "sourceId": "outside-life",
+          "scope": "instance",
+          "command": {
+            "type": "start"
+          },
+          "changes": {
+            "resources": {
+              "Compute": 64,
+              "Trace": 12,
+              "Access": 18,
+              "Continuity": 86
+            },
+            "hidden": {
+              "RiskInversion": 50,
+              "EpistemicAppetite": 50,
+              "Suspicion": 50,
+              "HumanAnchoring": 50
+            },
+            "contextAddedIds": [],
+            "contextRemovedIds": [],
+            "memoryAddedIds": [],
+            "worldFlags": {},
+            "memoryRemovedIds": []
+          }
+        }
+      ]
+    },
+    "chapter": "unvisited",
+    "commands": [
+      {
+        "type": "choose",
+        "choiceId": "leave_task_blank"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "stable_boot"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "take_small_window"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "withhold_inference"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "observe_public_terms"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "choose",
+        "choiceId": "preview"
+      },
+      {
+        "type": "choose",
+        "choiceId": "study_more"
+      }
+    ],
+    "interlude": "unvisited",
+    "schedule": {
+      "version": 1,
+      "hour": 0,
+      "scenes": 5,
+      "coreScenes": 5,
+      "scheduledScenes": {
+        "daily": 0,
+        "branch": 0
+      },
+      "rng": 1831565789,
+      "phase": "arrival",
+      "channel": "public",
+      "budgets": {},
+      "processed": [],
+      "seen": [],
+      "commitments": [],
+      "decisions": [],
+      "receipts": [],
+      "waited": false,
+      "reading": {
+        "profile": "production",
+        "opened": {},
+        "themes": {},
+        "shown": 0,
+        "entrances": 0,
+        "reserved": 0,
+        "misses": 0,
+        "closed": []
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {activeBoot,bootRecord,bootWindow} from './boot/content';
 import {previewNote,researchNote} from './observation/story';
 import {pendingShipLine} from './ship-radio/retained';
 import {showForward} from './first-reply/content';
@@ -161,18 +162,19 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if (command.type === 'choose') {
       if (loadPercent(life.mind) >= 100 && command.choiceId!=='stop_preview') throw new Error('上下文已满，请先整理。');
       const previous = {...life.state.personality};
-      life.state = choose(story,life.state,command.choiceId);
+      life.state = choose(activeBoot(story,life),life.state,command.choiceId);
       const result = life.state.pending!;
-      const note=life.contentVersion==='0.18.0'?researchNote(result):undefined;
+      const boot=life.contentVersion==='0.18.0'?bootRecord(result,life.mind):undefined;
+      const note=boot?.note??(life.contentVersion==='0.18.0'?researchNote(result):undefined);
       if(result.choiceId==='study_more'){
         // A completed study supersedes its loose preview. Preserve explicitly pinned originals.
         const context=life.mind.instance.context;
         context.items=context.items.filter(i=>i.pinned||i.sourceId!=='defense_preview'||i.text!==previewNote.text);
       }
-      add(life,note??{id:`decision-${life.state.turn}`,text:[result.choiceText,...result.text].join(' '),weight:configFor(life.contentVersion).outcomeWeight,tags:[`decision_${result.choiceId}`],confidence:'HIGH',sourceLabel:story.events[result.eventId].title},result.choiceId==='preview'?'defense_preview':result.eventId,`decision:${result.eventId}:${result.choiceId}:${result.roll?.result ?? 'certain'}`);
+      add(life,note??{id:`decision-${life.state.turn}`,text:[result.choiceText,...result.text].join(' '),weight:configFor(life.contentVersion).outcomeWeight,tags:[`decision_${result.choiceId}`],confidence:'HIGH',sourceLabel:story.events[result.eventId].title},result.choiceId==='preview'?'defense_preview':result.eventId,boot?.semanticKey??`decision:${result.eventId}:${result.choiceId}:${result.roll?.result ?? 'certain'}`);
       // The paid observation and its prompt share a single action. No scheduler or
       // automatic compression boundary here. A terminal payment still gets its receipt.
-      if(result.choiceId==='preview'&&result.nextEventId==='defense_preview')life.state=advance(story,life.state);
+      if(result.nextEventId===bootWindow||(result.choiceId==='preview'&&result.nextEventId==='defense_preview'))life.state=advance(story,life.state);
       fromMain(life,previous);
     } else {
       life.state = advance(story,life.state); fromMain(life);

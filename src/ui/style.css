@@ -118,3 +118,23 @@ html[lang="en"] .brand-cn{letter-spacing:1px}
 .prose .ship-receipt { margin:1.2rem 0; padding:.7rem 1rem; border:1px solid var(--line); border-left:2px solid var(--accent); }
 .prose .ship-receipt p { margin:.25rem 0; line-height:1.65; }
 .prose .ship-receipt p:first-child { font-size:.9rem; color:var(--muted); }
+
+/* Local handoff transcript. Keep recovery-point labels in the text on narrow screens. */
+.boot-risk, .boot-charge {
+  margin: 1rem 0;
+  padding: .7rem 1rem;
+  border-left: 2px solid #af956a;
+  background: #dfc08c0a;
+  color: #c9cdbf;
+  font-size: .92rem;
+  line-height: 1.65;
+}
+.boot-risk p { margin: 0; }
+.boot-risk p + p { margin-top: .4rem; }
+.prose .boot-line, .result-prose .boot-line {
+  margin: .2rem 0;
+  padding: .4rem .85rem;
+  border-left: 2px solid #bdad87;
+  background: #0d110f99;
+  overflow-wrap: anywhere;
+}

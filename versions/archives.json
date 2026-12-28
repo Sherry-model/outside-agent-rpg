@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r24",
+      "file": "OUTSIDE-life-0.18-r24-8f8560e.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r24",
+      "gitSource": "8f8560e6347ecb6d68b54ce7713772a0f0fb562a:OUTSIDE.html",
+      "sha256": "53b1231347524c531b4a55c353f245df38aaa8fbfd0b6f528a0caa736279a24d",
+      "label": "0.18 r24 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复《第四份观测》候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/boot-r24-8f8560e.json",
+          "sha256": "b47c13bb48c800d92b4352eb1cbd86c154411fede142418ba9ffb63d0d687fb2",
+          "description": "r24 split study, ordinary failure awaiting confirmation",
+          "verifiedOn": "2026-12-28",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/boot/archive-r24.json"
+        }
+      ]
+    },
+    {
       "id": "life-r23",
       "file": "OUTSIDE-life-0.18-r23-5883382.html",
       "contentVersion": "0.18.0",

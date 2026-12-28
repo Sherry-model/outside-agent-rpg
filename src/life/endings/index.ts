@@ -1,3 +1,4 @@
+import {reviseBoot} from '../boot/content';
 import {reviseObservation} from '../observation/story';
 import Ajv from 'ajv';
 import schema from '../../../schemas/cognition/content.schema.json';
@@ -75,7 +76,7 @@ export function storyForLife(base: Story, version: Life['contentVersion'], state
     if(!story) {
       const legacy=storyForLife(base,'0.12.0'),events=structuredClone(legacy.events);
       reviseContinuation(events);
-      if(version==='0.18.0')reviseObservation(events);
+      if(version==='0.18.0'){reviseObservation(events);reviseBoot(events);}
       story=parseStory(legacy.manifest,Object.entries(events).map(([source,data])=>({source,data})));
       cache.set(base,story);
     }

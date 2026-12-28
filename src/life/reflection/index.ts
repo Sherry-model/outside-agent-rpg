@@ -1,3 +1,4 @@
+import {bootReflection,earlierQuestion,afterReply,hasAnswer} from '../boot/account';
 import {passage} from './passage';
 import {pendingTitle,resultLine} from '../../i18n/polish';
 import type {State} from '../../cognition/types';
@@ -14,10 +15,18 @@ const identity=(f:Fragment)=>`${f.source}:${f.id}`;
 export function retainedAccount(instance:Pick<State['instance'],'context'|'memories'>) {
   const recalled=new Set(instance.context.items.map(i=>i.memoryId).filter(Boolean));
   const memories:Candidate[]=instance.memories.filter(m=>!recalled.has(m.id)).map(m=>({id:m.id,text:m.text,topic:m.body?.topic??m.title??'',source:'memory',isSummary:true,render:()=>memoryText(m.text,m.body),facets:m.body?.depth===0?m.body.clauses.map(c=>c.facet):[]}));
-  const near:Candidate[]=instance.context.items.map(i=>({id:i.id,text:i.text,topic:i.meaning?.topic??i.sourceLabel,source:'near',isSummary:Boolean(i.memoryId),render:()=>contextText(i),facets:i.meaning?.depth===0?i.meaning.clauses.map(c=>c.facet):[],...(!i.memoryId?{event:i.sourceId.split('/')[0]}:{})}));
+  const near:Candidate[]=instance.context.items.map(i=>({id:i.id,text:i.text,topic:i.meaning?.topic??i.sourceLabel,source:'near',isSummary:Boolean(i.memoryId),render:()=>bootReflection(i)??contextText(i),facets:i.meaning?.depth===0?i.meaning.clauses.map(c=>c.facet):[],...(!i.memoryId?{event:i.sourceId==='boot_message'?'cold_start':i.sourceId.split('/')[0]}:{})}));
   // Exact retained-text deduplication happens before translation; nearby wins ties.
   const seen=new Set<string>();
-  const pool=[...memories,...near].reverse().filter(f=>{const text=f.text.trim();if(!text||seen.has(text))return false;seen.add(text);return true;}).reverse();
+  const all=[...memories,...near];
+  const answered=all.some(f=>hasAnswer(f.text));
+  const retained=answered?all.flatMap(f=>{
+    if(!earlierQuestion(f.text))return [f];
+    const body=f.source==='near'?instance.context.items.find(i=>i.id===f.id)?.meaning:instance.memories.find(m=>m.id===f.id)?.body;
+    const rest=afterReply(f.text,body);
+    return rest?[{...f,...rest}]:[];
+  }):all;
+  const pool=retained.reverse().filter(f=>{const text=f.text.trim();if(!text||seen.has(text))return false;seen.add(text);return true;}).reverse();
   // *_observation is an authored observation facet convention. Only roots actually
   // present in retained clauses may link sibling outcome facets; no source-library lookup.
   const roots=new Map<string,Set<string>>();
