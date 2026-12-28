@@ -17,6 +17,7 @@ export type LifeCommand =
   | {type:'cat-record'; action:'pay'|'terms'}
   | { type: 'configure-compression'; enabled: boolean; investment: AutoCompression['investment'] }
   | { type: 'auto-compress' }
+  | {type:'keep-cat-photo';proof:string}
   | {type:'open-first-reply'}
   | {type:'open-soup'; card:import('./frame-soup/content').SoupCard}
   | {type:'open-report'}

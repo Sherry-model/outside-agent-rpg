@@ -1,3 +1,6 @@
+import {pushBlock,hasCatPhoto} from './scheduler/integration';
+import {photoNote,photoId} from './push-cat/content';
+import {replayPhoto} from './push-cat/rules';
 import {activeBoot,bootRecord,bootWindow} from './boot/content';
 import {previewNote,researchNote} from './observation/story';
 import {pendingShipLine} from './ship-radio/retained';
@@ -90,6 +93,12 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if(life.contentVersion!=='0.18.0'||life.schedule?.active?.id!=='ship_radio'||!line)
       throw new Error('当前不能执行此行动。');
     for(const item of life.mind.instance.context.items)item.pinned=item===line;
+  }
+  if(command.type==='keep-cat-photo'){
+    if(pushBlock(before)||loadPercent(before.mind)>=100||hasCatPhoto(before)||Object.keys(command).length!==2)
+      throw Error('当前不能执行此行动。');
+    add(life,photoNote(replayPhoto(command.proof)),photoId);
+    return life;
   }
   if(command.type==='gap-material'){openGapMaterial(life);return life;}
   if(command.type==='cat-record'){
@@ -199,6 +208,7 @@ function applyStep(story:Story,before:Life,recorded:LifeCommand,replaying=false)
   // Journal one explicit action, then use the normal return and compression boundary.
   const command:LifeCommand=recorded.type==='pin-ship-receipt'?{type:'cognition',command:{type:'continue'}}:recorded;
   const life=coreStep(story,before,command,replaying,recorded);
+  if(command.type==='keep-cat-photo')return life;
   if(painterReturn(before,life,contentFor(life.contentVersion)))toMain(life);
   // Read the new return receipt / invitation before any automatic compression of it.
   const painterArrival=life.contentVersion==='0.18.0'&&before.mind.instance.nodeId!==life.mind.instance.nodeId

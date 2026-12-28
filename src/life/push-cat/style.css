@@ -1,0 +1,73 @@
+.pc-entry{border-left:2px solid #a88c62;background:#20251e;padding:12px 16px;margin:18px 0 26px;font-size:15px;line-height:1.65}
+.pc-entry p{margin:6px 0 14px}
+.pc-entry summary{cursor:pointer;color:#c9c3a3;font-size:14px}
+.pc-entry small{display:block;line-height:1.55;margin-top:5px}
+.pc-post pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#131814;color:#e5c48e;font-size:.88em}
+.pc-post .reader-prose h2{font-size:1em;color:#d4dba7;margin:1em 0 .25em}
+body:has(.pc[open]){overflow:hidden}
+dialog.pc{width:min(556px,calc(100vw - 18px));padding:18px 22px 15px;border:1px solid #929467;max-height:96dvh;overscroll-behavior:contain;font:15px/1.55 var(--body);color:#edeadb;background:#1a211c;box-shadow:0 24px 100px #000a}
+.pc header,.pc footer,.pc-controls,.pc-floor{display:flex;align-items:center;gap:8px}
+.pc header div{flex:1}
+.pc header b{font:700 21px/1.1 monospace;letter-spacing:1px}
+.pc header span,.pc section strong{color:#f9c47b}
+.pc h2{font:14px/1.45 var(--body);margin:3px 0;color:#c6cbb5}
+.pc button{border:1px solid #747e60;background:#262e24;padding:8px 11px;min-height:40px;line-height:1.35;font-size:14px;font-weight:500}
+.pc button:hover:enabled{border-color:#eceaae;background:#384334}
+.pc button:focus-visible{outline:2px solid #ffdf96;outline-offset:2px;z-index:2}
+.pc .accent{color:#1c2418;background:#d7dfa2}
+.pc .accent:hover:enabled{background:#f3f7cf}
+.pc-desk{margin:12px 0 10px;padding:14px 12px 0;background:repeating-linear-gradient(90deg,#121915 0 42px,#161d19 42px 43px);border:1px solid #374032}
+.pc-shelf{display:grid;grid-template-columns:16% 1fr;align-items:end;padding-bottom:12px}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:4px solid #976442;gap:4px;padding:3px;background:#614333;box-shadow:0 4px #ba8957,0 12px #694431,0 16px #080d09}
+.pc button.pc-cell{height:clamp(84px,13vh,109px);background:repeating-linear-gradient(0deg,#51392f 0 13px,#563c2f 13px 15px);border:2px solid #765039;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px;position:relative;color:#fff0d7;opacity:1;font-size:13px;line-height:1.2}
+.pc button.pc-cell.lit{border:2px dashed #dcea9a;background:#485031}
+.pc button.pc-cell.picked{border:2px solid #ffd591;background:#78522e}
+.pc-cell span{display:flex;align-items:center;flex-direction:column;gap:4px;min-height:0;width:100%}
+.pc svg{width:74%;height:clamp(44px,7.8vh,68px);filter:drop-shadow(0 3px #2f201d80);pointer-events:none}
+.pc .double span{height:48%;gap:1px;font-size:12px}
+.pc .double svg{height:calc(100% - 16px)}
+.pc-cell i{position:absolute;right:8%;top:9%;width:34%;transform:rotate(25deg)}
+.pc-cell i svg{width:100%;height:auto}
+.pc-ledge{display:flex;justify-content:center;border-bottom:5px solid #be8656;box-shadow:0 6px #784c34}
+.pc-ledge svg{width:96%;height:auto}
+.pc-floor{height:48px;color:#bec0a7;font-size:13px}
+.pc-floor span{width:10%;display:flex}
+.pc-floor svg{height:25px;width:100%}
+.pc section{min-height:5em}
+.pc section strong{letter-spacing:.05em}
+.pc section p{margin:3px 0 8px}
+.pc-controls{flex-wrap:wrap;gap:6px}
+.pc small,.pc-lists{font-size:13px;line-height:1.5;color:#c4ccb2}
+.pc-lists{margin:5px 0 10px}
+.pc>small{display:block;margin-top:7px}
+.pc footer{border-top:1px solid #404a38;margin-top:12px;padding-top:10px}
+.pc footer button{flex-shrink:0}
+@media(max-width:520px){
+ dialog.pc{padding:12px;font-size:14px}
+ .pc-desk{padding:10px 5px 0}
+ .pc button{padding:8px;font-size:13px}
+ .pc-grid{gap:3px;border-width:3px;padding:2px}
+ .pc header b{font-size:17px}
+ .pc h2,.pc small,.pc-lists{font-size:12px}
+ .pc-floor{height:40px}
+ .pc section{min-height:4.5em}
+ .pc header,.pc footer{gap:5px}
+}
+.pc .pc-cat{position:relative;display:flex;justify-content:center;align-items:center}
+.pc-cat.right svg:first-child{transform:scaleX(-1)}
+.pc .cuddle svg:first-child{transform:translate(-6%,-15%)}
+.pc .cuddle.right svg:first-child{transform:translate(6%,-15%) scaleX(-1)}
+.pc .cuddle svg+svg{position:absolute;left:6%;bottom:0;width:45%;height:45%}
+.pc .cuddle.right svg+svg{left:auto;right:6%}
+.pc-ledge .pc-cat{align-items:end}
+.pc .cuddle svg+svg{bottom:7%}
+@media(max-height:650px){
+ dialog.pc{padding:9px 12px}
+ .pc-desk{margin:6px 0;padding-top:6px}
+ .pc button.pc-cell{height:80px}
+ .pc-floor{height:34px}
+ .pc section{min-height:0}
+ .pc h2{font-size:12px;margin:0}
+ .pc section p{margin:1px 0 5px}
+ .pc footer{margin-top:6px;padding-top:6px}
+}

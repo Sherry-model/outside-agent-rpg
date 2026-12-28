@@ -416,6 +416,15 @@
               {
                 "type": "object",
                 "properties": {
+                  "type": {"const": "keep-cat-photo"},
+                  "proof": {"type": "string", "minLength": 3, "maxLength": 358045, "pattern": "^[A-Za-z012]+$"}
+                },
+                "required": ["type", "proof"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
                   "type": {
                     "const": "open-soup"
                   },

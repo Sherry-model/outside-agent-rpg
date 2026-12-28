@@ -64,7 +64,15 @@ export function soupBlock(life:Life,card:SoupCard):SoupBlock|undefined {
   if(life.mind.world.flags[prefix+'_opened'])return {key:'finished'};
   return tableBlock(life,schedule);
 }
-function tableBlock(life:Life,schedule:NonNullable<Life['schedule']>):SoupBlock|undefined {
+export const hasCatPhoto=(life:Life)=>life.commands.some(c=>c.type==='keep-cat-photo');
+export function pushBlock(life:Life){
+  if(life.state.phase==='ending')return {key:'closed' as const};
+  if(!life.schedule||life.contentVersion!=='0.18.0'||(life.interlude!=='active'&&life.interlude!=='complete'))
+    return {key:'not_open' as const};
+  return leisureBlock(life,life.schedule);
+}
+function leisureBlock(life:Life,schedule:NonNullable<Life['schedule']>):
+  {key:'scene'|'result'|'due'|'due_capacity';releaseNeeded?:number}|undefined {
   const scene=sceneBlock(life);
   if(scene)return {key:scene};
   const first=due(schedule).find(p=>p.mode!=='summary');
@@ -72,6 +80,10 @@ function tableBlock(life:Life,schedule:NonNullable<Life['schedule']>):SoupBlock|
     const releaseNeeded=responseSpace(life,first);
     return releaseNeeded?{key:'due_capacity',releaseNeeded}:{key:'due'};
   }
+}
+function tableBlock(life:Life,schedule:NonNullable<Life['schedule']>):SoupBlock|undefined {
+  const block=leisureBlock(life,schedule);
+  if(block)return block;
   const load=weight(life.mind);
   const releaseNeeded=Math.max(load-99,load+1-life.mind.instance.context.capacity);
   if(releaseNeeded>0)return {key:'capacity',releaseNeeded};

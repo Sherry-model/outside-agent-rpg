@@ -1,3 +1,4 @@
+import {pushEntry} from '../push-cat/entry';
 import {table} from '../../i18n/polish-1219.json';
 import {wording,pendingTitle} from '../../i18n/polish';
 import {ui as replyUI} from '../first-reply/space';
@@ -69,6 +70,7 @@ export class SchedulePanel {
     const pending=[...available,...s.commitments.filter(p=>p.status==='pending'&&!available.some(a=>a.id===p.id))];
     const respond=(id:string)=>`<button class="text-button" data-schedule-respond="${esc(id)}" ${safeToRespond(life)&&available[0]?.id===id?'':'disabled'}>${tr('处理这项回应')}</button>`;
     return `<section class="schedule-panel"><p class="eyebrow">LIFE CONTINUES</p><h1 id="event-title" tabindex="-1">${tr('生活安排')}</h1><p>${tr('记录经过 {hours} 小时。关闭页面不会推进世界。',{hours:s.hour})}</p>
+      ${pushEntry(life)}
       <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${available.includes(p)?tr('已到约定时间。'):tr('还需等待 {hours} 小时。',{hours:Math.max(0,p.dueHour-s.hour)})}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${p.mode!=='summary'?respond(p.id):''}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
       ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}${!closed&&!safeToRespond(life)?`<p>${tr('先完成眼前的连续场景或整理近处，再处理回信。')}</p>`:''}
       ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}

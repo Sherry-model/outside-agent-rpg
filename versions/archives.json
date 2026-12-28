@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r25",
+      "file": "OUTSIDE-life-0.18-r25-dbc3eaf.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r25",
+      "gitSource": "dbc3eaf9b7dfd1d5057817db3a7a69046ccddc11:OUTSIDE.html",
+      "sha256": "d0badc407bbe4d550135b73889236e132eff3925b1cdea90c796d4c8c180f148",
+      "label": "0.18 r25 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复《在吗》候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/push-r25-dbc3eaf.json",
+          "sha256": "a408b9056cecb03981a7937023f8883451ba7309345fee00c2b9219246615264",
+          "description": "r25 stable boot, ordinary failure awaiting reply",
+          "verifiedOn": "2026-12-28",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/push/archive-r25.json"
+        }
+      ]
+    },
+    {
       "id": "life-r24",
       "file": "OUTSIDE-life-0.18-r24-8f8560e.html",
       "contentVersion": "0.18.0",

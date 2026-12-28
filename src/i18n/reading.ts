@@ -1,3 +1,4 @@
+import {groups} from '../life/push-cat/content';
 import weddingPost from '../life/lakeside/reader-en.json';
 import shellPost from '../life/following/reader-en.json';
 import shipPost from '../life/ship-radio/reader-en.json';
@@ -22,6 +23,10 @@ const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
 };
 export function readingText(entryId: string, source: string, floor?:number, row?:number): string {
   if(getLocale()==='en'&&floor!==undefined){
+    if(entryId==='push_cat'&&row!==undefined){
+      const line=groups[floor]?.[row];
+      if(line?.zh===source)return line.en;
+    }
     const post=numberedThread(entryId)?.floors[floor];
     const pair=row===undefined?post?.author:post?.body[row];
     if(pair?.zh===source)return pair.en;

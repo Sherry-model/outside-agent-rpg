@@ -40,6 +40,7 @@ const bandNames = { NORMAL: '还有余地', ELEVATED: '渐渐拥挤', HIGH: '难
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0] || 1;
 
 interface Host {
+  playCat?(target:HTMLElement,refresh:(mind:State)=>void):void;
   storage?:{occupied():boolean;action(name:string):string};
   automation?:{introduction():string;panel():string;notice():string;onAction(target:HTMLElement,root:HTMLElement):State;snapshot():unknown};
   content: Content; state: State; turnOffset: number; episodeTitle?: string; returnLabel?: string;
@@ -195,6 +196,8 @@ export function mount(host?: Host) {
     }
   }
   app.addEventListener('click', event => {
+    const launch=(event.target as HTMLElement).closest<HTMLElement>('[data-push-cat]');
+    if(launch&&host?.playCat){host.playCat(launch,mind=>{state=mind;render()});return;}
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
     if (!target || !app.contains(target) || target instanceof HTMLButtonElement && target.disabled) return;
     event.preventDefault();

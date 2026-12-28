@@ -1,3 +1,4 @@
+import {openBookcase} from './life/push-cat/ui';
 import {activeBoot,bootWindow,isBoot} from './life/boot/content';
 import {bootHint,bootReceipt,bootCommon,messages} from './life/boot/display';
 import {previewLines,studyHint,receipt} from './life/observation/display';
@@ -240,6 +241,8 @@ function handleAction(action:string) {
 let bootClick:{x:number;y:number;time:number}|undefined;
 app.addEventListener('click',event=>{
   if(episodeActive(life)&&!saveStore.blocked) return;
+  const launch=(event.target as HTMLElement).closest<HTMLElement>('[data-push-cat]');
+  if(launch){playCat(launch,render);return;}
   const toggle=(event.target as HTMLElement).closest<HTMLButtonElement>('[data-passage-toggle]');
   if(toggle){togglePassage(toggle);return;}
   const target=(event.target as HTMLElement).closest<HTMLElement>('[data-locale], [data-action], [data-view], [data-choice], [data-mind-pin], [data-mind-recall], [data-mind-invest], [data-reading], [data-reading-section], [data-bookmark],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
@@ -388,6 +391,13 @@ function chapterReaderAction(target:HTMLElement) {
   } else if(target.dataset.action==='reader-index')selectedReading=null;
   return life.mind;
 }
+function playCat(target:HTMLElement,refresh:(mind:Life['mind'])=>void){
+  openBookcase(target,life,storage,proof=>{
+    const next=step(story,life,{type:'keep-cat-photo',proof});
+    saveStore.write('auto',next);
+    life=next;state=life.state;
+  },()=>switchLocale(getLocale(),storage,app,()=>refresh(life.mind)));
+}
 function showCurrent() {
   if(saveStore.blocked){
     disposeChapter?.();disposeChapter=undefined;window.render_game_to_text=mainText;render();
@@ -398,6 +408,7 @@ function showCurrent() {
   if(episodeActive(life)) {
     disposeChapter?.();
     disposeChapter=mount({
+      playCat,
       automation:{introduction:()=>autoCompressionIntroduction(life),panel:()=>autoCompressionPanel(life),notice:()=>autoCompressionNotice(life),snapshot:()=>autoCompressionSnapshot(life),onAction(target,root){const command=autoCompressionAction(life,target,root);if(command){life=step(story,life,command);state=life.state;}return life.mind;}},
       get content(){const base=contentFor(life.contentVersion);return life.contentVersion==='0.18.0'?sixthView(marchRoutes(painterRoutes(base,life.mind),life.mind),life):base;}, state:life.mind, turnOffset:state.turn,
       ...(life.schedule?{scheduler:{receipt:()=>afterSolution(life)+catReceipt(life)+gapPanel(life),continueLabel:()=>schedulePanel.continueLabel(life),render:()=>schedulePanel.render(life),notice:()=>schedulePanel.notice(life),onAction(target:HTMLElement){const command=schedulePanel.action(target,app);if(command){life=step(story,life,command);state=life.state;persist();}return life.mind;},snapshot:()=>({hour:life.schedule!.hour,pending:life.schedule!.commitments.filter(p=>p.status==='pending').map(p=>({id:p.id,title:t(pendingTitle(p))}))})}}:{}),
