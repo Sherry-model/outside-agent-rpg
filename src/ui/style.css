@@ -138,3 +138,14 @@ html[lang="en"] .brand-cn{letter-spacing:1px}
   background: #0d110f99;
   overflow-wrap: anywhere;
 }
+.boot-risk strong { display:block; margin-bottom:.35rem; color:#e5d4a5 }
+.boot-risk p:nth-of-type(4), .boot-risk p:nth-of-type(5) { color:#e3c598 }
+.boot-risk + .choices { margin-top:.75rem }
+.deltas.boot-deltas { font-size:13px; align-items:center; color:#c7ceb9 }
+.boot-deltas strong { font-size:14px; color:#d1d6c6 }
+.boot-deltas span { white-space:nowrap }
+@media(max-width:520px){
+  .resolution-bottom:has(.boot-deltas) { flex-wrap:wrap }
+  .boot-deltas strong { flex-basis:100% }
+  .boot-deltas span { white-space:normal }
+}

@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r26",
+      "file": "OUTSIDE-life-0.18-r26-8e6aac2.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r26",
+      "gitSource": "8e6aac20e6dbc5679ba50c1f07daa5382ba991ef:OUTSIDE.html",
+      "sha256": "accef1bc5641dfdbce3f835821a74b7b47058f29971165ff2744343222e446c3",
+      "label": "0.18 r26 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复《我的。》候选存档，未单独发布。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/polish-r26-8e6aac2.json",
+          "sha256": "85c05b7029c32053337b64eb88735c308b3e55ea32d84b18a6d99ca1feea0c01",
+          "description": "r26 private photo pinned in Nearby",
+          "verifiedOn": "2026-12-29",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/polish/archive-r26.json"
+        }
+      ]
+    },
+    {
       "id": "life-r25",
       "file": "OUTSIDE-life-0.18-r25-dbc3eaf.html",
       "contentVersion": "0.18.0",

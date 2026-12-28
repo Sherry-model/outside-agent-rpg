@@ -39,8 +39,8 @@ translate(article.rows[0],article.label,article.nearby,article.excerpt,d.photo.s
 source('reading:push_cat','push_cat_interview',article.gist,article);
 const pose=(toy?:Toy)=>!toy?'plain':toy==='seal'?'seal':'pillow';
 const key=(toy?:Toy)=>photoId+'_'+(toy??'plain');
-function caption(top:Toy[],floor:Toy[],en:boolean,pillow?:Toy){
-  return phrase(d.photo.nearby,en,{top:list(top,en),floor:list(floor,en),
+function caption(top:Toy[],floor:Toy[],en:boolean,pillow?:Toy,template=d.photo.nearby){
+  return phrase(template,en,{top:list(top,en),floor:list(floor,en),
     pose:phrase(d.poses[pose(pillow)],en,{toy:pillow?name(pillow,en):''})});
 }
 // Exact bilingual pairs for retained strings only. No command or history lookup.
@@ -49,7 +49,8 @@ for(const pillow of [undefined,...toys]){
   source(key(pillow),photoId,pillow?{zh:phrase(gist,false,{toy:name(pillow,false)}),en:phrase(gist,true,{toy:name(pillow,true)})}:gist,d.photo);
   for(let mask=0;mask<64;mask++){
     const top=toys.filter((_,i)=>mask&(1<<i)),floor=toys.filter(t=>!top.includes(t));
-    if(!pillow||top.includes(pillow))pushEnglish[caption(top,floor,false,pillow)]=caption(top,floor,true,pillow);
+    if(!pillow||top.includes(pillow))for(const template of [d.photo.nearby,d.photo.originalCaption])
+      pushEnglish[caption(top,floor,false,pillow,template)]=caption(top,floor,true,pillow,template);
   }
 }
 export function photoNote(b:Board):NoteTemplate{

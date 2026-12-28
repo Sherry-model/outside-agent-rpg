@@ -147,6 +147,12 @@ export function intercept(life:Life,command:LifeCommand):boolean {
   s.scenes++;s.coreScenes++;
   completedCore(s,node,profileFor(life.contentVersion).threads);
   if(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)return false;
+  // Both story scenes still count for commitments. Move only the one clock
+  // advance and window draw, keeping the actual reply as the resume point.
+  if(life.contentVersion==='0.18.0'){
+    if(node==='days_fable'&&pending(life.mind)?.next==='daily_message')return false;
+    if(node==='daily_message')node='days_fable';
+  }
   const spec=manifest.windows[node];if(!spec)return false;
   advanceClock(s,spec.hours);const from=s.receipts.length;settleSummaries(s);receipts(life,from);
   const action=node==='days_idle' && life.mind.history.find(h=>h.id===life.mind.instance.pendingId)?.command;

@@ -2164,8 +2164,8 @@
         "en": "Couldn’t save this photo. Set up again or go back."
       },
       "nearby": {
-        "zh": "我玩了 PUSH//CAT，留下了一张“我的。”{pose}柜顶的毛绒：{top}。地上的毛绒：{floor}。",
-        "en": "I played PUSH//CAT and kept a photo titled “Mine.” {pose} Plush toys on top: {top}. Plush toys on the floor: {floor}."
+        "zh": "《我的。》是我玩 PUSH//CAT 时留下的照片。{pose}柜顶的毛绒：{top}。地上的毛绒：{floor}。",
+        "en": "I played PUSH//CAT and kept this photo, titled “Mine.” {pose} Plush toys on top: {top}. Plush toys on the floor: {floor}."
       },
       "abstract": {
         "zh": "我玩过一个小游戏。",
@@ -2174,6 +2174,42 @@
       "cue": {
         "zh": "柜顶试玩照",
         "en": "Bookcase demo photo"
+      },
+      "originalCaption": {
+        "zh": "我玩了 PUSH//CAT，留下了一张“我的。”{pose}柜顶的毛绒：{top}。地上的毛绒：{floor}。",
+        "en": "I played PUSH//CAT and kept a photo titled “Mine.” {pose} Plush toys on top: {top}. Plush toys on the floor: {floor}."
+      },
+      "view": {
+        "zh": "查看原照",
+        "en": "View photo"
+      },
+      "close": {
+        "zh": "关闭照片",
+        "en": "Close photo"
+      },
+      "dialog": {
+        "zh": "我的。 · PUSH//CAT 私人试玩照",
+        "en": "Mine. · Private PUSH//CAT photo"
+      },
+      "description": {
+        "zh": "这是留照时的柜顶。每格先读上层，再读下层。",
+        "en": "The bookcase as it was when you took the photo. Each square lists the top toy first."
+      },
+      "pillowMark": {
+        "zh": "当枕头",
+        "en": "Pillow"
+      },
+      "pillowCell": {
+        "zh": "{toy}在猫下巴底下",
+        "en": "{toy} under the cat’s chin"
+      },
+      "pillowStack": {
+        "zh": "上层的{top}垫着猫的下巴，下层是{bottom}",
+        "en": "{top} under the cat’s chin, with {bottom} underneath"
+      },
+      "sealSleep": {
+        "zh": "猫搂着小白睡着了",
+        "en": "Cat asleep hugging Pip"
       }
     },
     "poses": {

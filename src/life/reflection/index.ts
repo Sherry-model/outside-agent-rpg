@@ -81,6 +81,17 @@ export function retainedAccount(instance:Pick<State['instance'],'context'|'memor
       chosen.push(n);
     }
   }
+  // Break ties only among independent fragments of the same class. Keep the
+  // original topic slots, paired corrections, linked group and summary count.
+  const pins=instance.context.items.filter(i=>i.pinned);
+  const pin=pins.length===1?pool.findIndex(f=>f.source==='near'&&f.id===pins[0].id):-1;
+  const needsPair=belief>=0&&reply>=0&&belief!==reply&&(pin===belief||pin===reply);
+  if(pin>=0&&!needsPair&&!chosen.includes(pin)){
+    const same=chosen.find(n=>pool[n].topic===pool[pin].topic);
+    const eligible=(n:number)=>!focus.includes(n)&&!pair.includes(n)&&pool[n].isSummary===pool[pin].isSummary;
+    const replace=same??[...chosen].reverse().find(eligible);
+    if(replace!==undefined&&eligible(replace))chosen[chosen.indexOf(replace)]=pin;
+  }
   const display=(n:number):Fragment=>{const f=pool[n];return {id:f.id,source:f.source,topic:f.topic,text:clean(f.render())};};
   const selected=chosen.map(display);
   return {pair:pair.map(display),near:selected.filter(f=>f.source==='near'),memories:selected.filter(f=>f.source==='memory'),available:near.length+memories.length,focus:focus.sort((a,b)=>a-b).map(display)};
