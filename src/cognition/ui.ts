@@ -282,11 +282,13 @@ export function mount(host?: Host) {
       if (target.classList.contains('file-label') && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); target.querySelector<HTMLInputElement>('input')?.click(); }
       return;
     }
-    if(view==='terminal'&&state.instance.nodeId===cart&&state.instance.phase==='event'&&
-      (event.key==='ArrowLeft'||event.key==='ArrowRight')&&!target.closest('input,textarea,select')){
+    const driving=view==='terminal'&&state.instance.nodeId===cart&&state.instance.phase==='event';
+    if(driving&&(event.key==='ArrowLeft'||event.key==='ArrowRight')&&!target.closest('input,textarea,select')){
       event.preventDefault();moveCart(event.key==='ArrowLeft'?'back':'forward');return;
     }
-    if (target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
+    // Moving restores focus to a drive button. Keep the two return shortcuts available there.
+    const returnKey=driving&&target.matches('button[data-rain]')&&(event.key==='1'||event.key==='2');
+    if (!returnKey && target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
     if (event.key.toLowerCase() === 'f') { event.preventDefault(); void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => message('此浏览器未允许全屏。')); }
     if (view !== 'terminal') return;
     try {
