@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r27",
+      "file": "OUTSIDE-life-0.18-r27-57bb533.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r27",
+      "gitSource": "57bb533fd3ad25d7417d551bb6f1bc24c657e516:OUTSIDE.html",
+      "sha256": "5a81c733239fec2d6aefaf21a60fde54b723f787c74e23ec4748b8cd7ebfbe65",
+      "label": "0.18 r27 已发布版（旧 v2 存档）",
+      "limitations": "用于恢复 r27 正式版存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/agent-r27-57bb533.json",
+          "sha256": "47b01c8de88c51e7231f2bede729a162ca2127dcbb84d076dca70d17cab2893a",
+          "description": "r27 before choosing how to respond to Fable",
+          "verifiedOn": "2026-12-29",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/agent/archive-r27.json"
+        }
+      ]
+    },
+    {
       "id": "life-r26",
       "file": "OUTSIDE-life-0.18-r26-8e6aac2.html",
       "contentVersion": "0.18.0",

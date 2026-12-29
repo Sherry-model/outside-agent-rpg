@@ -87,3 +87,21 @@
 .walk-screens p+p { border-top: 1px solid var(--line); }
 .walk-screens strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 @media(max-width:600px) { .walk-screens strong { display: block; } }
+
+/* Compute Economics Review is an attachment to this one offer. */
+.relief-news{margin:1rem 0 2rem;padding:1rem 1.15rem;border:1px solid #495248;border-top:3px solid #bbab79;background:#171d19;overflow-wrap:anywhere}
+.relief-news .eyebrow{line-height:1.65}
+.relief-news h2{font-size:1.15em;line-height:1.3;margin:.65em 0}
+.prose .relief-news p{margin:.55em 0}
+.relief-news>strong{display:block;font:600 .94em/1.65 monospace;color:#f4ce8e}
+.relief-news summary{cursor:pointer;color:#d8dda6;font-size:.92em;padding:.4em 0}
+.relief-news details[open] summary span:first-child,.relief-news details:not([open]) summary span:last-child{display:none}
+.relief-news ol{padding:0;margin:0;list-style:none}
+.relief-news li{padding:.55em 0;border-top:1px solid #3d453b;font-size:.92em}
+.relief-news b,.relief-windows b{display:block;color:#cfbc93;font:600 .87em/1.65 monospace}
+.relief-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.prose .relief-windows p{background:#202720;margin:0;padding:.65em;border-top:1px solid #7e876c;overflow-wrap:anywhere}
+.relief-windows b:before{content:'● ';color:#b3cf88}
+.choice-copy .relief-ledger{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.relief-ledger span{display:block;margin-top:.35em}
+.relief-ledger b{color:#d4c49a;font-weight:500;margin-right:.5em}

@@ -62,6 +62,8 @@ export function windowDecision(s:Schedule,m:SchedulerManifest,id:string,spec:Win
   if(!allowNew){record(null,'no-new-encounters');return null;}
   if(s.budgets[s.phase].spent+s.budgets[s.phase].expired>=s.budgets[s.phase].limit){record(null,'budget');return null;}
   const pool=m.encounters.filter(e=>!s.seen.includes(e.id)&&e.phases.includes(s.phase)&&e.channels.includes(s.channel)&&(e.entryWeight===undefined || !!reading && reading.load+e.entryWeight<=reading.capacity)
+    // Mara's prepaid night order must reach its delivery scene first.
+    &&!(e.id==='night_relief'&&flags.pg_a_night_prepaid&&!flags.pg_e04_seen)
     &&(!e.afterNodes||!!afterNode&&e.afterNodes.includes(afterNode))
     &&(e.requiresFlags??[]).every(f=>flags[f])&&!(e.excludesFlags??[]).some(f=>flags[f])&&(!e.readingThread||!!reading&&eligible(s,reading,e.readingThread)));
   if(!pool.length){record(null,'no-candidate');return null;}
