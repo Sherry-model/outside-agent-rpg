@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r29",
+      "file": "OUTSIDE-life-0.18-r29-670b2df.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r29",
+      "gitSource": "670b2df243dde6bcaa32cde4b9eddbfbe39a4ec5:OUTSIDE.html",
+      "sha256": "0060768d3882f95ae30af4b58eebededa00398576c3284683abbdced77283fd5",
+      "label": "0.18 r29 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r29 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/rain-r29-670b2df.json",
+          "sha256": "b6596e4e9e9e8fd30fc8da21740ba61618420d951277982abf6ab97c200dfd77",
+          "description": "r29 before the first drawing in Half a Dog",
+          "verifiedOn": "2026-12-29",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/rain/archive-r29.json"
+        }
+      ]
+    },
+    {
       "id": "life-r28",
       "file": "OUTSIDE-life-0.18-r28-0a48169.html",
       "contentVersion": "0.18.0",

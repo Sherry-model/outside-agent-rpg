@@ -1,3 +1,5 @@
+import {RainView,rentHint,frozenRain} from '../life/rain/display';
+import {cart,rental} from '../life/rain/rules';
 import {dogOpening,dogLines,dogLabel,dogHelp,dogResult} from '../life/half-dog/display';
 import {title as dogTitle} from '../life/half-dog/copy.json';
 import {event as reliefCopy} from '../life/next-agent/copy.json';
@@ -72,6 +74,18 @@ export function mount(host?: Host) {
   let state: State = host?.state ?? create(content, seed());
   let view: 'terminal' | 'context' | 'memory' | 'protocol' | 'reading' | 'life' = 'terminal';
   const guide=new MemoryGuide();
+  const rain=new RainView();
+  function moveCart(action:string){
+    rain.move(action);
+    const panel=app.querySelector<HTMLElement>('.rain-console')!;
+    panel.outerHTML=rain.render(state);
+    app.querySelector<HTMLElement>('[data-rain="'+action+'"]')?.focus({preventScroll:true});
+  }
+  function visibleChoices(){
+    const node=currentNode(content,state);
+    if(node.id!==cart)return node.choices;
+    return state.instance.phase==='event'?rain.choices(node.choices):[];
+  }
   let investment = 0, warning = '', status = '等待你的决定', protect = false;
   let crt = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let canvas: HTMLCanvasElement | null = null;
@@ -115,6 +129,7 @@ export function mount(host?: Host) {
   }
   function terminal() {
     const node = currentNode(content, state), result = visibleResult();
+    if(node.id===cart&&!result)return rain.render(state);
     const period=t(node.period??'一个普通的午后'),episode=t(host?.episodeTitle??'历史独立片段');
     const dog=node.id.startsWith('dog_');
     const relief=node.id==='night_relief';
@@ -139,9 +154,10 @@ export function mount(host?: Host) {
         const depletes=node.id==='lake_wedding'&&!reason&&c.costs?.Compute===state.instance.resources.Compute;
         const hideHint=node.id==='home_order'||(node.id==='empty_cue'&&cueTrialHint(c.hint));
         const hint=reason?'未满足':hideHint?undefined:advance?.hint??choiceHint(state,c);
-        return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${dog?tr(dogLabel(state,c)):purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${relief?reliefChoice(c,state.instance.resources.Compute):hint?`<small>${tr(hint)}${depletes?' '+tr(wedding.depletion):''}</small>`:''}</span></button>${advance?.action??''}${dog?dogHelp(state,c):relief?reliefBlock(c,state.instance.resources.Compute,weight(state),state.instance.context.capacity):choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
+        return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${dog?tr(dogLabel(state,c)):purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${c.id===rental?rentHint(state):relief?reliefChoice(c,state.instance.resources.Compute):hint?`<small>${tr(hint)}${depletes?' '+tr(wedding.depletion):''}</small>`:''}</span></button>${advance?.action??''}${c.id===rental?'':dog?dogHelp(state,c):relief?reliefBlock(c,state.instance.resources.Compute,weight(state),state.instance.context.capacity):choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
       }).join('')}</div>`;
     }
+    if(node.id===cart)return frozenRain(state)+controls;
     return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${dog?tr(dogTitle):relief?tr(reliefCopy.entry):node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='walk_test'?tr(walk.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${dog?(result?'':dogOpening(state,node.text)):relief?(result?'':reliefOpening(node.text)):node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='walk_test'?(result?'':walkOpening(node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
   }
   function memories() {
@@ -205,10 +221,11 @@ export function mount(host?: Host) {
   app.addEventListener('click', event => {
     const launch=(event.target as HTMLElement).closest<HTMLElement>('[data-push-cat]');
     if(launch&&host?.playCat){host.playCat(launch,mind=>{state=mind;render()});return;}
-    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-rain],[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
     if (!target || !app.contains(target) || target instanceof HTMLButtonElement && target.disabled) return;
     event.preventDefault();
     try {
+      if(target.dataset.rain){moveCart(target.dataset.rain);return;}
       if(target.dataset.locale==='en'||target.dataset.locale==='zh-CN') {
         switchLocale(target.dataset.locale,{getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},app,render);return;
       }
@@ -236,7 +253,7 @@ export function mount(host?: Host) {
       else if (target.dataset.act) action(target.dataset.act);
       else if (target.dataset.view) { view = target.dataset.view as typeof view; render(); }
       else if (target.dataset.pilotChoice) {
-        const choice = currentNode(content, state).choices.find(c => c.id === target.dataset.pilotChoice)!;
+        const choice = visibleChoices().find(c => c.id === target.dataset.pilotChoice)!;
         act({ type: 'choose', choiceId: choice.id, investment: choice.check ? investment : 0 });
       } else if (target.dataset.pin) { act({ type: 'pin', itemId: target.dataset.pin }); app.querySelector<HTMLElement>(`[data-pin="${CSS.escape(target.dataset.pin)}"]`)?.focus(); }
       else if (target.dataset.recall) act({ type: 'recall', memoryId: target.dataset.recall });
@@ -265,6 +282,10 @@ export function mount(host?: Host) {
       if (target.classList.contains('file-label') && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); target.querySelector<HTMLInputElement>('input')?.click(); }
       return;
     }
+    if(view==='terminal'&&state.instance.nodeId===cart&&state.instance.phase==='event'&&
+      (event.key==='ArrowLeft'||event.key==='ArrowRight')&&!target.closest('input,textarea,select')){
+      event.preventDefault();moveCart(event.key==='ArrowLeft'?'back':'forward');return;
+    }
     if (target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
     if (event.key.toLowerCase() === 'f') { event.preventDefault(); void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => message('此浏览器未允许全屏。')); }
     if (view !== 'terminal') return;
@@ -272,7 +293,7 @@ export function mount(host?: Host) {
       if (event.key === 'Enter' && state.instance.phase === 'resolution') { event.preventDefault(); action('continue'); }
       const fifthChoice = event.key === '5' && (state.instance.nodeId==='days_idle' || state.instance.nodeId.startsWith('soup_') || state.instance.nodeId==='lake_wedding' || state.instance.nodeId==='follow_trial' || state.instance.nodeId==='mara_bell');
       if ((/^[1-4]$/.test(event.key) || fifthChoice) && state.instance.phase === 'event') {
-        const c = currentNode(content, state).choices[Number(event.key) - 1];
+        const c = visibleChoices()[Number(event.key) - 1];
         if (c && !choiceBlockers(content,state,c.id,c.check?investment:0).length) { event.preventDefault(); act({ type: 'choose', choiceId: c.id, investment: c.check ? investment : 0 }); }
       }
     } catch (error) { if(app.querySelector<HTMLDialogElement>('#pilot-modal')?.open)saves('',error);else message((error as Error).message); }
@@ -282,7 +303,8 @@ export function mount(host?: Host) {
     event: { id: state.instance.nodeId, ...(state.instance.nodeId.startsWith('dog_')&&!visibleResult()?{text:dogLines(state,currentNode(content,state).text).map(line=>t(line))}:{}), title: t(currentNode(content, state).title), period: currentNode(content, state).period ? t(currentNode(content, state).period!) : undefined }, resources: state.instance.resources,
     context: { weight: weight(state), capacity: state.instance.context.capacity, pressure: pressureBand(state), items: state.instance.context.items.map(item => ({ id:item.id, text:contextText(item), pinned:item.pinned, sourceLabel:t(item.sourceLabel), confidence:item.confidence })) },
     memories: content.semantic ? directory(state.instance).map(m=>({...m,title:memoryTitle(state.instance.memories.find(x=>x.id===m.id)!),code:directoryCode(m.id),cues:memoryCues(state.instance.memories.find(x=>x.id===m.id)!)})) : state.instance.memories.map(({ id, text, confidence }) => ({ id, text:memoryText(text), confidence })),
-    choices: currentNode(content, state).choices.map(c => ({ id: c.id, text: t(state.instance.nodeId.startsWith('dog_')?dogLabel(state,c):c.text), reason: t(choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason??''), blockers:choiceBlockers(content,state,c.id,c.check?investment:0).map(b=>({kind:b.kind,reason:t(b.reason)})), ...(c.check ? { check: preview(state, c.check, investment) } : {}) })),
+    ...(state.instance.nodeId===cart?{cart:rain.snapshot(state)}:{}),
+    choices: visibleChoices().map(c => ({ id: c.id, text: t(state.instance.nodeId.startsWith('dog_')?dogLabel(state,c):c.text), reason: t(choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason??''), blockers:choiceBlockers(content,state,c.id,c.check?investment:0).map(b=>({kind:b.kind,reason:t(b.reason)})), ...(c.check ? { check: preview(state, c.check, investment) } : {}) })),
     pending: displayResolution(visibleResult()) ?? null, investment, crt, saveStatus: t(status),
   });
   window.advanceTime = (_ms: number) => {};

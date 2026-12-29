@@ -135,7 +135,11 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
   } else if (command.type === 'cognition') {
     if (!episodeActive(life) && command.command.type === 'choose') throw new Error('请使用当前主线的选项。');
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
-    life.mind = reduce(routedContent(life.contentVersion,life.mind),life.mind,command.command,life.schedule?8192:500,replaying,!atSoupTable(life));
+    const rent=command.command.type==='choose'&&command.command.choiceId==='rain_rent';
+    const content=routedContent(life.contentVersion,life.mind);
+    life.mind = reduce(content,life.mind,command.command,life.schedule?8192:500,replaying,!rent&&!atSoupTable(life));
+    // Enter directly after payment. Returning the cart consumes the ad's only turn and window.
+    if(rent)life.mind=reduce(content,life.mind,{type:'continue'},8192,replaying);
     if(command.command.type==='continue'&&life.schedule?.active?.kind==='table-note')showForward(life.mind);
     if(command.command.type==='choose'){
       const id=command.command.choiceId;

@@ -144,6 +144,7 @@ export function intercept(life:Life,command:LifeCommand):boolean {
   // The purchase and tray share one days_idle window. Resume the actual pending tray result.
   if(node==='days_idle'&&pending(life.mind)?.next==='badge_tray')return false;
   if(node==='badge_tray')node='days_idle';
+  if(node==='rain_cart')node='days_cat';
   s.scenes++;s.coreScenes++;
   completedCore(s,node,profileFor(life.contentVersion).threads);
   if(life.state.resources.Compute<=0||life.state.resources.Continuity<=0)return false;

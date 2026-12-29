@@ -1,3 +1,5 @@
+import {cart,sampleShort} from '../life/rain/rules';
+import {returns as rainReturn} from '../life/rain/copy.json';
 import {dogTag,missing} from '../life/half-dog/retained';
 import {entry as badge,tray} from '../life/badge/copy.json';
 import {usable} from './retained';
@@ -24,6 +26,10 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
   const used=directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
   const choice=content.nodes.find(n=>n.id===s.instance.nodeId)?.choices.find(c=>c.id===id);
   if(used>=s.instance.context.capacity&&!isCapacityExit(content,choice)) issues.push({kind:'capacity',reason:'上下文已满，先整理一次。'});
+  if(s.instance.nodeId===cart&&choice&&!choice.capacityExempt&&used<s.instance.context.capacity){
+    const missing=sampleShort(used,s.instance.context.capacity);
+    if(missing)issues.push({kind:'capacity',reason:missing===1?rainReturn.shortOne:rainReturn.short.replace('{missing}',String(missing))});
+  }
   const space=replySpace(content,choice,used,s.instance.context.capacity);
   if(space?.missing&&used<s.instance.context.capacity)issues.push({kind:'capacity',reason:ui.load.replace('{weight}',String(space.weight)).replace('{missing}',String(space.missing))});
   if(s.instance.nodeId==='gap_material'&&(id==='gap_public'||id==='gap_private')&&used<s.instance.context.capacity&&used+materialWeight(s,id)>s.instance.context.capacity)

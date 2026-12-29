@@ -12,13 +12,20 @@ import type { Command, Content, State } from './types';
 const esc = (s:unknown)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const confidence = {UNKNOWN:'未确定',LOW:'较低',MEDIUM:'暂信',HIGH:'确信'};
 const disabled = (b:boolean)=>b?'disabled':'';
+// Only lay out the two rows already present on the original, never infer a lost trace.
+function nearbyText(id:string,text:string){
+  const escaped=esc(text);
+  if(!id.startsWith('rain_')||!id.endsWith('_sample'))return escaped;
+  return escaped.replace(/^([^\n　]+　)([·─●]{12})$/gm,(_,label,row)=>
+    '<span class="rain-reading"><span>'+label+'</span>'+[...row].map(n=>'<span>'+n+'</span>').join('')+'</span>');
+}
 export function nearPanel(s:State, content:Content, investment:number,automation='',photo?:{id:string;label:string}):string {
   const locked=s.instance.phase==='resolution';
   const letter=pendingLetter(s),line=letter??pendingShipLine(s);
   return `<p class="eyebrow">STILL NEARBY / ${weight(s)} OF ${s.instance.context.capacity}</p><h1 id="event-title" tabindex="-1">${tr("近处")}</h1>
   <p class="section-intro">${tr('眼前的经历与正在回想的摘要，共用这片空间。另有 {count} 个记忆入口，占用 {weight}。',{count:s.instance.memories.length,weight:directoryWeight(s.instance)})}</p>
   <section class="context-tools" data-compression-tools>${automation}${manualCompressionPanel(s,content,investment)}</section>
-  ${s.instance.context.items.map(i=>`<article class="context-card" tabindex="-1" data-context-id="${esc(i.id)}"><div class="card-meta"><span>${tr(i.sourceLabel)}${i.memoryId?' / '+tr('回想'):''}</span><span>${i.weight} / ${tr('置信')} ${tr(confidence[i.confidence])}</span></div><p>${esc(contextText(i))}</p>
+  ${s.instance.context.items.map(i=>`<article class="context-card" tabindex="-1" data-context-id="${esc(i.id)}"><div class="card-meta"><span>${tr(i.sourceLabel)}${i.memoryId?' / '+tr('回想'):''}</span><span>${i.weight} / ${tr('置信')} ${tr(confidence[i.confidence])}</span></div><p>${nearbyText(i.id,contextText(i))}</p>
   ${i.id===photo?.id?`<button class="text-button" data-push-cat="photo">${esc(photo.label)}</button>`:''}
   ${i.pinned&&i.tags.includes('dog_original')?'<p>'+tr(letterPin.kept)+'</p>':''}
   ${i===line?`<p>${tr(letter?letterPin.hint:pinPrompt.locked)} <button class="text-button" data-act="back-to-receipt">${tr(pinPrompt.back)}</button></p>`:''}

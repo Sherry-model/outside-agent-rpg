@@ -1,0 +1,20 @@
+import {positions,sample,returns,view} from './copy.json';
+
+export type Stop=keyof typeof positions;
+export interface View {stop:Stop; weather:boolean}
+export const stops:Stop[]=['inside','edge','outside'];
+export const rental='rain_rent',cart='rain_cart';
+export const returnId=({stop,weather}:View,save:boolean)=>
+  `rain_${stop}_${weather?'on':'off'}_${save?'sample':'only'}`;
+// The uncommitted cart can move freely between all three stops. Only these
+// final exposures are valid return commands. Never accept supplied waveforms.
+export const exposures=stops.flatMap(stop=>[true,false].flatMap(weather=>[false,true].map(save=>({
+  stop,weather,save,id:returnId({stop,weather},save),weight:save?12:1,
+}))));
+export function sampleBody(stop:Stop){
+  const p=positions[stop];
+  const row=(pad:string,data:string)=>sample.row.replace('{pad}',pad).replace('{trace}',
+    [...data].map(n=>sample.symbols[n as keyof typeof sample.symbols]).join(''));
+  return [returns.sampleHeader.replace('{position}',p.position),row(view.front,p.front),row(view.rear,p.rear)].join('\n');
+}
+export const sampleShort=(used:number,capacity:number)=>Math.max(0,used+12-capacity);
