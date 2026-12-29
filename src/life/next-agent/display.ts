@@ -27,7 +27,9 @@ export function reliefQuote(c:Choice,balance:number){
   if(!reward)return tr(ui.noPay);
   if(balance<(c.minCompute??0))return tr(ui.logBlocked);
   const received=Math.min(reward,100-(balance-cost));
-  return [tr(cost?ui.log:ui.standard,{received}),cost?netLabel(received-cost):'',received<reward?tr(ui.cap):''].filter(Boolean).join(' ');
+  const terms=tr(cost?ui.log:ui.standard,{received});
+  const extra=[cost?netLabel(received-cost):'',received<reward?tr(ui.cap):''].filter(Boolean).join(' · ');
+  return extra?terms+' '+extra:terms;
 }
 export function reliefChoice(c:Choice,balance:number){
   return `<small class="relief-ledger"><span><b>${tr(ui.player)}</b> ${reliefQuote(c,balance)}</span>

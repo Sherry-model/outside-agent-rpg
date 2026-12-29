@@ -149,6 +149,16 @@ test('controlled balances: reserve one, charge first, show the actual capped pay
     }
   }
 });
+test('the capped shift-log quote separates the net amount from the cap notice',()=>{
+  const log=node.choices.find(c=>c.id==='night_relief_log')!;
+  for(const lang of ['zh-CN','en'] as const)try{
+    setLocale(lang);
+    const cap=t(event.ui.cap);
+    assert.ok(reliefQuote(log,100).endsWith('0 Compute · '+cap));
+    assert.ok(!reliefQuote(log,99).includes(cap));
+  }finally{setLocale('zh-CN')}
+});
+
 test('full Context still allows leaving and r27 stays isolated',()=>{
   let full=cap;
   for(const e of readingEntries(full)){
