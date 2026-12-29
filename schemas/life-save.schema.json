@@ -374,7 +374,7 @@
                 "type": "object",
                 "properties": {
                   "type": {
-                    "enum": ["auto-compress", "pin-ship-receipt"]
+                    "enum": ["auto-compress", "pin-ship-receipt", "pin-dog-letter"]
                   }
                 },
                 "required": [

@@ -1,3 +1,4 @@
+import goodnight from '../life/half-dog/reader-en.json';
 import {groups} from '../life/push-cat/content';
 import weddingPost from '../life/lakeside/reader-en.json';
 import shellPost from '../life/following/reader-en.json';
@@ -14,6 +15,7 @@ import {getLocale, t} from './index';
 const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
   lake_wedding_post:weddingPost,
   imitation_shell:shellPost,
+  goodnight_checksum:goodnight,
   yesterday_debt:shipPost,
   home_review:reviewPost,
   ...sixthPosts, ...deliveryPosts,

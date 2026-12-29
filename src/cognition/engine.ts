@@ -1,3 +1,4 @@
+import {reply as dogReply} from '../life/half-dog/retained';
 import { directoryWeight, compressionReason, compressNear, loadMemory, dropContext, forgetMemory, mergeReason, mergeMemories } from './semantic';
 import {originalLine} from '../life/ship-radio/retained';
 import { choiceBlockers } from './availability';
@@ -133,7 +134,11 @@ export function reduce(content: Content, state: State, command: Exclude<Command,
       const roll = choice.check ? draw(s, choice.check, command.investment) : undefined;
       for (const k of RESOURCE_KEYS) instance.resources[k] -= choice.costs?.[k] ?? 0;
       const outcome = roll ? choice.outcomes![roll.result] : choice.outcome!;
-      const text=choice.id==='ship_check_exact'
+      const text=choice.id==='dog_third_letter'
+        ?outcome.text.map(line=>line==='{reply}'?dogReply(s):line)
+        :instance.nodeId.startsWith('dog_')
+        ?outcome.text.flatMap((line,i)=>i===0?line.split('\n'):[line])
+        :choice.id==='ship_check_exact'
         ?outcome.text.map(line=>line==='{line}'?originalLine(s):line):[...outcome.text];
       effects(s, outcome.effects);
       for (const note of outcome.inject ?? []) inject(s,note,sourceId,id);

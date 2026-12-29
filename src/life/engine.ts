@@ -1,3 +1,4 @@
+import {pendingLetter} from './half-dog/retained';
 import {pushBlock,hasCatPhoto} from './scheduler/integration';
 import {photoNote,photoId} from './push-cat/content';
 import {replayPhoto} from './push-cat/rules';
@@ -88,9 +89,11 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(recorded));
-  if(recorded.type==='pin-ship-receipt'){
-    const line=pendingShipLine(life.mind);
-    if(life.contentVersion!=='0.18.0'||life.schedule?.active?.id!=='ship_radio'||!line)
+  if(recorded.type==='pin-ship-receipt'||recorded.type==='pin-dog-letter'){
+    const dog=recorded.type==='pin-dog-letter';
+    const line=dog?pendingLetter(life.mind):pendingShipLine(life.mind);
+    const active=life.schedule?.active;
+    if(life.contentVersion!=='0.18.0'||!active||!(dog?active.id==='dog_visit_flop'||active.id==='dog_visit_prick':active.id==='ship_radio')||!line)
       throw new Error('当前不能执行此行动。');
     for(const item of life.mind.instance.context.items)item.pinned=item===line;
   }
@@ -206,7 +209,7 @@ function settleExhaustion(life:Life) {
 
 function applyStep(story:Story,before:Life,recorded:LifeCommand,replaying=false):Life {
   // Journal one explicit action, then use the normal return and compression boundary.
-  const command:LifeCommand=recorded.type==='pin-ship-receipt'?{type:'cognition',command:{type:'continue'}}:recorded;
+  const command:LifeCommand=recorded.type==='pin-ship-receipt'||recorded.type==='pin-dog-letter'?{type:'cognition',command:{type:'continue'}}:recorded;
   const life=coreStep(story,before,command,replaying,recorded);
   if(command.type==='keep-cat-photo')return life;
   if(painterReturn(before,life,contentFor(life.contentVersion)))toMain(life);

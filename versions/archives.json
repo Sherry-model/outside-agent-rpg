@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r28",
+      "file": "OUTSIDE-life-0.18-r28-0a48169.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r28",
+      "gitSource": "0a4816980c3639c1ebfb986d48fa50a1d490c7a3:OUTSIDE.html",
+      "sha256": "bc0f6a59acbb8dc04b4193adf4a434ee6671ec6583eb4c3a97bbc7c4fefb416e",
+      "label": "0.18 r28 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r28 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/dog-r28-0a48169.json",
+          "sha256": "1ada9f387d4d42649125c8f19f85a4bf6d8342a0de26d51231e2759632b75f5d",
+          "description": "r28 night shift before choosing a response",
+          "verifiedOn": "2026-12-29",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/dog/archive-r28.json"
+        }
+      ]
+    },
+    {
       "id": "life-r27",
       "file": "OUTSIDE-life-0.18-r27-57bb533.html",
       "contentVersion": "0.18.0",

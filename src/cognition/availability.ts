@@ -1,3 +1,4 @@
+import {dogTag,missing} from '../life/half-dog/retained';
 import {entry as badge,tray} from '../life/badge/copy.json';
 import {usable} from './retained';
 import {shipTag,missingLine} from '../life/ship-radio/retained';
@@ -30,7 +31,7 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
   if(!choice) return [...issues,{kind:'missing',reason:'没有这项选择。'}];
   if(id==='badge_take'&&s.instance.resources.Compute>=100) issues.push({kind:'limit',reason:tray.cap});
   if(choice.requiresWorldFlag&&!s.world.flags[choice.requiresWorldFlag]) issues.push({kind:'world',reason:'这段实际经历尚未发生。'});
-  if(choice.requiresTag&&!s.instance.context.items.some(i=>usable(i,choice.requiresTag!))) issues.push({kind:'knowledge',tag:choice.requiresTag,reason:shipTag(choice.requiresTag)?missingLine(s,choice.requiresTag):'当前上下文没有这条线索；可以检查留下的记忆。'});
+  if(choice.requiresTag&&!s.instance.context.items.some(i=>usable(i,choice.requiresTag!))) issues.push({kind:'knowledge',tag:choice.requiresTag,reason:dogTag(choice.requiresTag)?missing(s,choice.requiresTag):shipTag(choice.requiresTag)?missingLine(s,choice.requiresTag):'当前上下文没有这条线索；可以检查留下的记忆。'});
   if(s.instance.resources.Compute<(choice.minCompute??0)) issues.push({kind:'minimum',required:choice.minCompute!,reason:`Compute 至少需要 ${choice.minCompute}，以保留运行余量。`});
   for(const resource of RESOURCE_KEYS) {
     const required=(choice.costs?.[resource]??0)+(resource==='Compute'&&choice.check?investment:0);

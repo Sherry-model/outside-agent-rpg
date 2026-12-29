@@ -44,7 +44,7 @@ export function readerView(life:Life, selected:string|null, large:boolean, bookm
   const seen=readIds(life);
   const authorLine=(author:string,role:string,i:number)=>{
     if(!entry)return '';
-    if(numbered||entry.id==='yesterday_debt'||entry.id==='imitation_shell'||entry.id==='lake_wedding_post')return `<h2>${readingHtml(entry.id,author,i)}</h2>`;
+    if(numbered||entry.id==='goodnight_checksum'||entry.id==='yesterday_debt'||entry.id==='imitation_shell'||entry.id==='lake_wedding_post')return `<h2>${readingHtml(entry.id,author,i)}</h2>`;
     const first=i===0&&['gap_recruitment','gap_public_summary'].includes(entry.id);
     return (first&&author===entry.source?'':`<h2>${readingHtml(entry.id,author)}</h2>`)+
       (first&&role===author?'':`<span>${readingHtml(entry.id,role)}</span>`);

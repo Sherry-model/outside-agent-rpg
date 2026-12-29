@@ -105,3 +105,8 @@
 .choice-copy .relief-ledger{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .relief-ledger span{display:block;margin-top:.35em}
 .relief-ledger b{color:#d4c49a;font-weight:500;margin-right:.5em}
+
+.dog-board{display:block;width:min(100%,330px);margin:.75rem auto 1.35rem;border:1px solid #64706a;box-shadow:0 3px #101512}
+.dog-mail{white-space:pre-line;overflow-wrap:anywhere;margin:.85em 0;padding:.85em 1em;background:#202d2a;color:#e9e7ca;border-left:3px solid #b0ceae;font-size:1rem;line-height:1.75}
+.dog-beat{color:#f6d49a;font-variant-numeric:tabular-nums}
+.context-card[data-context-id^="dog_mail_"] p{white-space:pre-line;overflow-wrap:anywhere}

@@ -1,3 +1,4 @@
+import {letterGist,publicResult} from '../half-dog/retained';
 import {bootReflection,earlierQuestion,afterReply,hasAnswer} from '../boot/account';
 import {passage} from './passage';
 import {pendingTitle,resultLine} from '../../i18n/polish';
@@ -15,7 +16,7 @@ const identity=(f:Fragment)=>`${f.source}:${f.id}`;
 export function retainedAccount(instance:Pick<State['instance'],'context'|'memories'>) {
   const recalled=new Set(instance.context.items.map(i=>i.memoryId).filter(Boolean));
   const memories:Candidate[]=instance.memories.filter(m=>!recalled.has(m.id)).map(m=>({id:m.id,text:m.text,topic:m.body?.topic??m.title??'',source:'memory',isSummary:true,render:()=>memoryText(m.text,m.body),facets:m.body?.depth===0?m.body.clauses.map(c=>c.facet):[]}));
-  const near:Candidate[]=instance.context.items.map(i=>({id:i.id,text:i.text,topic:i.meaning?.topic??i.sourceLabel,source:'near',isSummary:Boolean(i.memoryId),render:()=>bootReflection(i)??contextText(i),facets:i.meaning?.depth===0?i.meaning.clauses.map(c=>c.facet):[],...(!i.memoryId?{event:i.sourceId==='boot_message'?'cold_start':i.sourceId.split('/')[0]}:{})}));
+  const near:Candidate[]=instance.context.items.map(i=>({id:i.id,text:letterGist(i)??i.text,topic:i.meaning?.topic??i.sourceLabel,source:'near',isSummary:Boolean(i.memoryId),render:()=>{const gist=letterGist(i);return gist?t(gist):bootReflection(i)??contextText(i)},facets:i.meaning?.depth===0?i.meaning.clauses.map(c=>c.facet):[],...(!i.memoryId?{event:i.sourceId==='boot_message'?'cold_start':i.sourceId.split('/')[0]}:{})}));
   // Exact retained-text deduplication happens before translation; nearby wins ties.
   const seen=new Set<string>();
   const all=[...memories,...near];
@@ -110,7 +111,7 @@ export function playerExperience(life:Life) {
     }else if(c.type==='cognition'&&c.command.type==='choose'){
       const h=mind[b++];
       if(h?.resolution){
-        const result=h.resolution.text.map(line=>resultLine(line,h));
+        const result=publicResult(c.command.choiceId,h.resolution.text).map(line=>resultLine(line,h));
         // Only the recorded next confirmation can add a forward to this player's choice.
         const confirmation=life.mind.history[h.sequence];
         if(confirmation?.sourceId==='first_reply_waiting'&&confirmation.command.type==='continue'&&confirmation.resolution)

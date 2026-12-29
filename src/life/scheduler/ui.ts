@@ -100,6 +100,7 @@ export class SchedulePanel {
     return (life.mind.instance.nodeId==='days_wage'?reportButton(life):'')+transitionNotice(life)+painterDisplay(life)+newsNotice(life)+painterInvitation(life)+(p?.deferredHours?`<aside class="schedule-notice">${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</aside>`:'');
   }
   action(target:HTMLElement,root:HTMLElement):LifeCommand|null {
+    if(target.getAttribute('data-pin-receipt')==='dog')return {type:'pin-dog-letter'};
     if(target.hasAttribute('data-pin-receipt'))return {type:'pin-ship-receipt'};
     if(target.hasAttribute('data-first-reply'))return {type:'open-first-reply'};
     if(target.hasAttribute('data-gap-material'))return {type:'gap-material'};
