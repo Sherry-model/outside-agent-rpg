@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r32",
+      "file": "OUTSIDE-life-0.18-r32-7386205.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r32",
+      "gitSource": "7386205590eeab3dcc223f464a938d5be43328ec:OUTSIDE.html",
+      "sha256": "c79cc751326cd3db11ceea33083b74c42ac37723502ffd098cfd140a3c36e2a7",
+      "label": "0.18 r32 发布版（旧 v2 存档）",
+      "limitations": "用于恢复 r32 发布版存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/caps-r32-7386205.json",
+          "sha256": "af438559c90b874676159656624187861e01c5478d718e6252f1346307ea551a",
+          "description": "r32 A47 before the cart rental",
+          "verifiedOn": "2026-12-31",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/caps/archive-r32.json"
+        }
+      ]
+    },
+    {
       "id": "life-r31",
       "file": "OUTSIDE-life-0.18-r31-6297cc2.html",
       "contentVersion": "0.18.0",

@@ -107,7 +107,7 @@ function makeMemory(group: Group, data: SemanticContent, result: CheckResult, id
     }));
   } else clauses = group.clause ? [group.clause] : unique.slice(0,result === 'critical' ? 3 : 2);
   // Keep the outcome first for retention and coarse merges, but read the offer first.
-  if((group.topic==='walk_test'||group.topic==='night_relief')&&!coarse&&clauses[1]?.facet===group.topic)
+  if((group.topic==='walk_test'||group.topic==='night_relief'||group.topic==='bottle_caps')&&!coarse&&clauses[1]?.facet===group.topic)
     [clauses[0],clauses[1]]=[clauses[1],clauses[0]];
   const text = clauses.map(c=>(c.epistemic==='reported'?'据转述，':c.epistemic==='unknown'?'尚不能确定：':'')+c.gist).join('；')+'。';
   const body: Meaning = {topic:group.topic,clauses:structuredClone(clauses),depth};

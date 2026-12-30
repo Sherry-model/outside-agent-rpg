@@ -1,3 +1,4 @@
+import {capCues} from '../life/bottle-caps/profile';
 import {bookingCues} from '../life/bookings/content';
 import {studioCues} from '../life/sky-pie/archive';
 import {rainCues} from '../life/rain/content';
@@ -38,7 +39,7 @@ import type { Memory, State } from './types';
 
 export const usedContext=(s:State)=>directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
 const letterCues=cues.filter(c=>letterGists.has(c.facet)).map(c=>({...c,gist:letterGists.get(c.facet)!}));
-const cueMap=new Map([...bookingCues,...studioCues,...rainCues,...dogCues,...reliefCues,...pushCues,...bootCues,...observationCues,...walkCues,...badgeCues,...weddingCues,...followingCues,...shipCues,...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...tuningCues,...revisedDailyCues,...painterCues,...cues,...letterCues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
+const cueMap=new Map([...capCues,...bookingCues,...studioCues,...rainCues,...dogCues,...reliefCues,...pushCues,...bootCues,...observationCues,...walkCues,...badgeCues,...weddingCues,...followingCues,...shipCues,...bellCues,...cueHints,...reviewCues,...sixthCues,...marchCues,...catCues,...deliveryCues,...sharedCues,...reportCues,...tuningCues,...revisedDailyCues,...painterCues,...cues,...letterCues,...scheduleCues,...oldInquiryCues,...inquiryCues].map(c=>[JSON.stringify([c.facet,c.gist]),c.cue]));
 export const requirement=(tag:string)=> (definitions as Record<string,{kind:string;topics:string[];readings:string[]}>)[tag];
 /** Injective encoding, never an array index or a truncated hash. */
 export function directoryCode(id:string):string {

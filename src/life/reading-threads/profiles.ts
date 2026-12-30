@@ -1,3 +1,4 @@
+import {caps} from '../bottle-caps/profile';
 import {dogProfile} from '../half-dog/profile';
 import {nightRelief} from '../next-agent/profile';
 import {walkTest} from '../walk-test/profile';
@@ -18,11 +19,11 @@ const empty14:ReadingProfile={id:'production',threads:[],nodes:[],semantic:{topi
 
 const production18:ReadingProfile = {
   id:'production',
-  threads:[...production17.threads, ...sharedComputer.threads, ...gapProfile.threads, ...sixth.threads, ...homeReview.threads, ...emptyCue.threads, ...shipProfile.threads, ...walkTest.threads, ...nightRelief.threads, ...dogProfile.threads],
-  nodes:[...production17.nodes, ...sharedComputer.nodes, ...gapProfile.nodes, ...sixth.nodes, ...homeReview.nodes, ...emptyCue.nodes, ...shipProfile.nodes, ...walkTest.nodes, ...nightRelief.nodes, ...dogProfile.nodes],
+  threads:[...production17.threads, ...sharedComputer.threads, ...gapProfile.threads, ...sixth.threads, ...homeReview.threads, ...emptyCue.threads, ...shipProfile.threads, ...walkTest.threads, ...nightRelief.threads, ...dogProfile.threads, ...caps.threads],
+  nodes:[...production17.nodes, ...sharedComputer.nodes, ...gapProfile.nodes, ...sixth.nodes, ...homeReview.nodes, ...emptyCue.nodes, ...shipProfile.nodes, ...walkTest.nodes, ...nightRelief.nodes, ...dogProfile.nodes, ...caps.nodes],
   semantic:{
-    topics:{...production17.semantic.topics, ...sharedComputer.semantic.topics, ...sixth.semantic.topics, ...homeReview.semantic.topics, ...emptyCue.semantic.topics, ...shipProfile.semantic.topics, ...walkTest.semantic.topics, ...nightRelief.semantic.topics, ...dogProfile.semantic.topics},
-    sources:{...production17.semantic.sources, ...sharedComputer.semantic.sources, ...sixth.semantic.sources, ...homeReview.semantic.sources, ...emptyCue.semantic.sources, ...shipProfile.semantic.sources, ...walkTest.semantic.sources, ...nightRelief.semantic.sources, ...dogProfile.semantic.sources},
+    topics:{...production17.semantic.topics, ...sharedComputer.semantic.topics, ...sixth.semantic.topics, ...homeReview.semantic.topics, ...emptyCue.semantic.topics, ...shipProfile.semantic.topics, ...walkTest.semantic.topics, ...nightRelief.semantic.topics, ...dogProfile.semantic.topics, ...caps.semantic.topics},
+    sources:{...production17.semantic.sources, ...sharedComputer.semantic.sources, ...sixth.semantic.sources, ...homeReview.semantic.sources, ...emptyCue.semantic.sources, ...shipProfile.semantic.sources, ...walkTest.semantic.sources, ...nightRelief.semantic.sources, ...dogProfile.semantic.sources, ...caps.semantic.sources},
   },
 };
 

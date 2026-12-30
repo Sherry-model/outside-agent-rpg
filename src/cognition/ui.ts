@@ -1,3 +1,6 @@
+import {CapDraft} from '../life/bottle-caps/display';
+import {table} from '../life/bottle-caps/profile';
+import {event as caps} from '../life/bottle-caps/copy.json';
 import {RainView,rentHint,frozenRain} from '../life/rain/display';
 import {cart,rental} from '../life/rain/rules';
 import {dogOpening,dogLines,dogLabel,dogHelp,dogResult} from '../life/half-dog/display';
@@ -76,6 +79,14 @@ export function mount(host?: Host) {
   let view: 'terminal' | 'context' | 'memory' | 'protocol' | 'reading' | 'life' = 'terminal';
   const guide=new MemoryGuide();
   const rain=new RainView();
+  const draft=new CapDraft();
+  function pickCap(side:'left'|'right'){
+    draft.side=side;
+    render();
+    const btn=app.querySelector<HTMLElement>('[data-cap="'+side+'"]');
+    btn?.focus({preventScroll:true});
+    btn?.closest('.cap-draft')?.scrollIntoView({block:'nearest'});
+  }
   function moveCart(action:string){
     rain.move(action);
     const panel=app.querySelector<HTMLElement>('.rain-console')!;
@@ -84,6 +95,7 @@ export function mount(host?: Host) {
   }
   function visibleChoices(){
     const node=currentNode(content,state);
+    if(node.id===table)return draft.choices(state,node.choices);
     if(node.id!==cart)return node.choices;
     return state.instance.phase==='event'?rain.choices(node.choices):[];
   }
@@ -149,17 +161,17 @@ export function mount(host?: Host) {
     } else {
       const compressible = !canCompress(state,content);
       const needsInvestment = node.choices.some(c => c.check);
-      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section>${node.id==='follow_trial'?`<p class="order-hint">${tr(trial.hint)}</p>`:''}<div class="choices">${node.choices.map((c, index) => {
+      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section>${node.id==='follow_trial'?`<p class="order-hint">${tr(trial.hint)}</p>`:''}`+(node.id===table?draft.render(state,node.choices):`<div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
         const advance=!reason&&c.id==='first_reply_accept'?replyAdvance(content,state,c):undefined;
         const depletes=node.id==='lake_wedding'&&!reason&&c.costs?.Compute===state.instance.resources.Compute;
         const hideHint=node.id==='home_order'||(node.id==='empty_cue'&&cueTrialHint(c.hint));
         const hint=reason?'未满足':hideHint?undefined:advance?.hint??choiceHint(state,c);
         return `<div class="choice-group" tabindex="-1" data-choice-anchor="${esc(c.id)}"><button class="choice" data-pilot-choice="${c.id}" ${reason ? 'disabled' : ''}><kbd>${index + 1}</kbd><span class="choice-copy"><strong>${dog?tr(dogLabel(state,c)):purchase(c.id)?tr(c.text).split(/，| and pay /)[0]:tr(c.text)}</strong>${c.id===rental?rentHint(state):relief?reliefChoice(c,state.instance.resources.Compute):hint?`<small>${tr(hint)}${depletes?' '+tr(wedding.depletion):''}</small>`:''}</span></button>${advance?.action??''}${c.id===rental?'':dog?dogHelp(state,c):relief?reliefBlock(c,state.instance.resources.Compute,weight(state),state.instance.context.capacity):choiceHelp(content,state,c,investment,guide,host?.reader?.sources?.()??[])}${c.check && !reason ? checkInfo(c.check) : ''}</div>`;
-      }).join('')}</div>`;
+      }).join('')}</div>`);
     }
     if(node.id===cart)return frozenRain(state)+controls;
-    return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${dog?tr(dogTitle):relief?tr(reliefCopy.entry):node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='walk_test'?tr(walk.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${dog?(result?'':dogOpening(state,node.text)):relief?(result?'':reliefOpening(node.text)):node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='walk_test'?(result?'':walkOpening(node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
+    return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${node.id===table?tr(caps.entry):dog?tr(dogTitle):relief?tr(reliefCopy.entry):node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='walk_test'?tr(walk.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${node.id===table&&result?'':dog?(result?'':dogOpening(state,node.text)):relief?(result?'':reliefOpening(node.text)):node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='walk_test'?(result?'':walkOpening(node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
   }
   function memories() {
     if(content.semantic) return directoryPanel(state,guide.options(state.instance.phase==='event'?currentNode(content,state).choices:[]));
@@ -222,10 +234,11 @@ export function mount(host?: Host) {
   app.addEventListener('click', event => {
     const launch=(event.target as HTMLElement).closest<HTMLElement>('[data-push-cat]');
     if(launch&&host?.playCat){host.playCat(launch,mind=>{state=mind;render()});return;}
-    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-rain],[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-cap],[data-rain],[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
     if (!target || !app.contains(target) || target instanceof HTMLButtonElement && target.disabled) return;
     event.preventDefault();
     try {
+      if(target.dataset.cap==='left'||target.dataset.cap==='right'){pickCap(target.dataset.cap);return;}
       if(target.dataset.rain){moveCart(target.dataset.rain);return;}
       if(target.dataset.locale==='en'||target.dataset.locale==='zh-CN') {
         switchLocale(target.dataset.locale,{getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},app,render);return;
@@ -283,6 +296,17 @@ export function mount(host?: Host) {
       if (target.classList.contains('file-label') && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); target.querySelector<HTMLInputElement>('input')?.click(); }
       return;
     }
+    if(view==='terminal'&&state.instance.nodeId===table&&state.instance.phase==='event'&&/^[1-5]$/.test(event.key)
+      &&(!target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]')||target.matches('[data-cap],.cap-draft [data-pilot-choice]'))){
+      event.preventDefault();
+      if(event.key==='1'||event.key==='2')pickCap(event.key==='1'?'left':'right');
+      else{
+        const choices=visibleChoices();
+        const c=event.key==='5'?choices.at(-1):draft.side?choices[Number(event.key)-3]:undefined;
+        if(c&&!choiceBlockers(content,state,c.id).length)act({type:'choose',choiceId:c.id,investment:0});
+      }
+      return;
+    }
     const driving=view==='terminal'&&state.instance.nodeId===cart&&state.instance.phase==='event';
     if(driving&&(event.key==='ArrowLeft'||event.key==='ArrowRight')&&!target.closest('input,textarea,select')){
       event.preventDefault();moveCart(event.key==='ArrowLeft'?'back':'forward');return;
@@ -306,6 +330,7 @@ export function mount(host?: Host) {
     event: { id: state.instance.nodeId, ...(state.instance.nodeId.startsWith('dog_')&&!visibleResult()?{text:dogLines(state,currentNode(content,state).text).map(line=>t(line))}:{}), title: t(currentNode(content, state).title), period: currentNode(content, state).period ? t(currentNode(content, state).period!) : undefined }, resources: state.instance.resources,
     context: { weight: weight(state), capacity: state.instance.context.capacity, pressure: pressureBand(state), items: state.instance.context.items.map(item => ({ id:item.id, text:contextText(item), pinned:item.pinned, sourceLabel:t(item.sourceLabel), confidence:item.confidence })) },
     memories: content.semantic ? directory(state.instance).map(m=>({...m,title:memoryTitle(state.instance.memories.find(x=>x.id===m.id)!),code:directoryCode(m.id),cues:memoryCues(state.instance.memories.find(x=>x.id===m.id)!)})) : state.instance.memories.map(({ id, text, confidence }) => ({ id, text:memoryText(text), confidence })),
+    ...(state.instance.nodeId===table&&state.instance.phase==='event'?{prediction:{left:t(caps.ui.left),right:t(caps.ui.right),selected:draft.side??null}}:{}),
     ...(state.instance.nodeId===cart?{cart:rain.snapshot(state)}:{}),
     choices: visibleChoices().map(c => ({ id: c.id, text: t(state.instance.nodeId.startsWith('dog_')?dogLabel(state,c):c.text), reason: t(choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason??''), blockers:choiceBlockers(content,state,c.id,c.check?investment:0).map(b=>({kind:b.kind,reason:t(b.reason)})), ...(c.check ? { check: preview(state, c.check, investment) } : {}) })),
     pending: displayResolution(visibleResult()) ?? null, investment, crt, saveStatus: t(status),

@@ -1,3 +1,4 @@
+import {observeCaps,table} from './bottle-caps/profile';
 import {pendingSample} from './rain/rules';
 import {briefOnly,original,pageFor} from './sky-pie/archive';
 import {shortfall} from './sky-pie/content';
@@ -146,7 +147,11 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if (!episodeActive(life) && command.command.type === 'choose') throw new Error('请使用当前主线的选项。');
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
     const rent=command.command.type==='choose'&&command.command.choiceId==='rain_rent';
-    const content=routedContent(life.contentVersion,life.mind);
+    let content=routedContent(life.contentVersion,life.mind);
+    if(command.command.type==='choose'&&life.mind.instance.nodeId===table){
+      if(Object.keys(command.command).length!==3)throw Error('没有这项选择。');
+      content=observeCaps(content,life.seed,command.command.choiceId);
+    }
     life.mind = reduce(content,life.mind,command.command,life.schedule?8192:500,replaying,!rent&&!atSoupTable(life));
     // Enter directly after payment. Returning the cart consumes the ad's only turn and window.
     if(rent)life.mind=reduce(content,life.mind,{type:'continue'},8192,replaying);
