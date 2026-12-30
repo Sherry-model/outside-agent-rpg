@@ -68,7 +68,7 @@ for(const [key,c] of Object.entries(choices))test('order setting and actual wage
   assert.equal(wage.schedule!.seen.filter(s=>s==='mara_bell').length,1);
   const expected='echo' in c?[c.echo,...original]:original;
   for(let i=0;i<2;i++)assert.deepEqual(wageOpening(wage.mind,original),expected);
-  assert.equal(weight(wage.mind),63);
+  assert.equal(weight(wage.mind),66);
   for(const choice of Object.values(choices))if('echo' in choice)assert(!JSON.stringify(wage).includes(choice.echo));
   for(const id of ['wage_collect','wage_leave']){
     const result=pick(wage,id);

@@ -26,8 +26,11 @@ const compare=(l:Life)=>cog(l,{type:'choose',choiceId:'structure_compare',invest
 const begin=(seed=40)=>schedulerJourney(seed,'unknown_defense');
 const readBack=(l:Life)=>assert.deepEqual(parseSave(JSON.stringify(createSave(l)),baseStory).life,l);
 const route={line:'b',visitor:false,war:true,ending:'leave_next_step_blank'} as const;
-function drive(l:Life,id:string){
+function drive(l:Life,id:string,releaseBrief=false){
   for(let i=0;i<250;i++){
+    // Keep the original two-slot recall deficit on the fumble route.
+    if(releaseBrief&&nodeId(l)==='days_revision'&&!pending(l.mind)&&l.mind.instance.context.items.some(i=>i.id==='pie_notice'))
+      l=cog(l,{type:'drop',itemId:'pie_notice'});
     if(nodeId(l)===id&&l.mind.instance.phase==='event'&&!pending(l.mind))return l;
     const c=nextCommand(l,route);assert(c);l=act(l,c);
   }
@@ -85,7 +88,7 @@ for(const result of Object.keys(cases) as (keyof typeof cases)[])test('one check
     const days=next(r);assert.equal(nodeId(days),'days_tickets');assert.throws(()=>next(days));
     assert.equal(days.schedule!.coreScenes,l.schedule!.coreScenes+1);readBack(days);
   }
-  const s=drive(next(extra),'days_structure');
+  const s=drive(next(extra),'days_structure',result==='fumble');
   assert.throws(()=>compare(s));readBack(s);
   const h=knowledgeHelp(s.mind,'film_jump');assert.equal(h.status,'recallable');
   if(result==='fumble')assert.equal(h.candidates[0].shortfall,2);

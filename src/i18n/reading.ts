@@ -1,3 +1,4 @@
+import {articlePair} from '../life/sky-pie/archive';
 import goodnight from '../life/half-dog/reader-en.json';
 import {groups} from '../life/push-cat/content';
 import weddingPost from '../life/lakeside/reader-en.json';
@@ -25,6 +26,8 @@ const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
 };
 export function readingText(entryId: string, source: string, floor?:number, row?:number): string {
   if(getLocale()==='en'&&floor!==undefined){
+    const studio=articlePair(entryId,floor,row);
+    if(studio?.zh===source)return studio.en;
     if(entryId==='push_cat'&&row!==undefined){
       const line=groups[floor]?.[row];
       if(line?.zh===source)return line.en;

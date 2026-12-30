@@ -1,3 +1,4 @@
+import {briefOnly,original} from './life/sky-pie/archive';
 import {photoLink} from './life/push-cat/photo';
 import {openBookcase} from './life/push-cat/ui';
 import {activeBoot,bootWindow,isBoot} from './life/boot/content';
@@ -286,7 +287,8 @@ app.addEventListener('click',event=>{
     else if(target.dataset.reading) {
       const entryId=target.dataset.reading;
       if(hasCommunity(life.contentVersion)&&!life.mind.instance.context.items.some(i=>i.sourceId===entryId)&&!newReadingAllowed(life))throw new Error('先确认当前结果或整理近处，再重新打开这篇转发。');
-      if(!life.mind.instance.context.items.some(i=>i.sourceId===entryId) && life.state.phase==='event' && !mindPending(life.mind)) {life=step(story,life,{type:'read',entryId});state=life.state;persist();}
+      if(!readingEntries(life).some(e=>e.id===entryId))throw new Error('找不到这篇转发。');
+      if((!original(life,entryId)||briefOnly(life,entryId)) && life.state.phase==='event' && !mindPending(life.mind)) {life=step(story,life,{type:'read',entryId});state=life.state;persist();}
       selectedReading=entryId;view='reading';render();app.querySelector<HTMLElement>('#reading-title')?.focus({preventScroll:true});app.querySelector('.reading-article')?.scrollIntoView({block:'start',behavior:'instant'});
     }
     else if(target.dataset.bookmark!==undefined && selectedReading) {bookmarks[selectedReading]=Number(target.dataset.bookmark);try{localStorage.setItem('outside.reader.bookmarks',JSON.stringify(bookmarks));}catch{}app.querySelectorAll<HTMLElement>('[data-bookmark]').forEach(button=>{button.textContent=t(Number(button.dataset.bookmark)===bookmarks[selectedReading!]?'◆ 已标记':'◇ 下次从这里读');});toast('已标记这一段。');}
@@ -365,11 +367,12 @@ function replaceCurrent(next:Life) {
     throw error;
   }
   guide=new MemoryGuide();disposeChapter?.();disposeChapter=undefined;
+  selectedReading=null;
   hasSession=true;storageError=undefined;warning='';investment=0;life=next;state=next.state;view='terminal';saveLabel='进度已保存';showCurrent();focusReadingStart(app);
 }
 function restore(save:LifeSave){replaceCurrent(save.life);}
 function readingSnapshot() {
-  const entryId=!readingEntries(life).some(e=>e.id===selectedReading)?null:hasCommunity(life.contentVersion)&&!life.mind.instance.context.items.some(i=>i.sourceId===selectedReading)?null:selectedReading;
+  const entryId=!readingEntries(life).some(e=>e.id===selectedReading)||(selectedReading&&briefOnly(life,selectedReading))?null:hasCommunity(life.contentVersion)&&!life.mind.instance.context.items.some(i=>i.sourceId===selectedReading)?null:selectedReading;
   return {section:readingSection,lengths:entriesInSection(readingSection,life).map(e=>{const size=readingSize(e);return {id:e.id,band:t(size.band),approximate:size.approximate};}),visibleEntryIds:entriesInSection(readingSection,life).map(e=>e.id),entryId,largeText:largeReading,bookmark:entryId?bookmarks[entryId]??null:null,available:readingAvailable(life)};
 }
 function chapterReaderAction(target:HTMLElement) {
@@ -379,9 +382,10 @@ function chapterReaderAction(target:HTMLElement) {
   } else if(target.dataset.reading) {
     const entryId=target.dataset.reading;
     if(!readingEntries(life).some(e=>e.id===entryId))throw new Error('找不到这篇转发。');
-    if(!life.mind.instance.context.items.some(i=>i.sourceId===entryId)) {
+    if(!original(life,entryId)||briefOnly(life,entryId)) {
       life=step(story,life,{type:'read',entryId});state=life.state;persist();
     }
+    if(target.closest('[data-life-arrival]'))readingSection='protocols';
     selectedReading=entryId;
   } else if(target.dataset.bookmark!==undefined&&selectedReading) {
     bookmarks[selectedReading]=Number(target.dataset.bookmark);
@@ -421,6 +425,7 @@ function showCurrent() {
         onAction:chapterReaderAction,
         afterAction(target:HTMLElement) {
           if(target.dataset.action==='reader-resume'&&selectedReading)app.querySelector(`#reader-post-${bookmarks[selectedReading]??0}`)?.scrollIntoView({block:'start',behavior:'instant'});
+          else if(target.dataset.action==='reader-index')app.querySelector('.reader-index')?.scrollIntoView({block:'start',behavior:'instant'});
           else if(target.dataset.reading){app.querySelector<HTMLElement>('#reading-title')?.focus({preventScroll:true});app.querySelector('.reading-article')?.scrollIntoView({block:'start',behavior:'instant'});}
         },
       }}:{}),

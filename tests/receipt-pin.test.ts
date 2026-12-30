@@ -34,13 +34,13 @@ const promised=keep(start);
 
 test('natural step 62 keeps the same failed compression and schedule on either return',()=>{
   assert.throws(()=>parseSave(old,baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
-  assert.equal(weight(start.mind),94);assert.equal(weight(promised.mind),96);
+  assert.equal(weight(start.mind),97);assert.equal(weight(promised.mind),99);
   const plain=next(promised),changed=swap(promised);
   for(const l of [plain,changed]){
     assert.equal(l.commands.length,62);
     assert.equal(l.mind.instance.nodeId,'pg_e16_backup_none');
     assert.equal(l.schedule!.commitments.filter(p=>p.id==='ship_check').length,1);
-    assert.equal(l.autoCompression!.receipt!.before,101);
+    assert.equal(l.autoCompression!.receipt!.before,104);
     assert.equal(l.autoCompression!.receipt!.roll.value,97);
     assert.equal(l.autoCompression!.receipt!.roll.result,'fumble');
     assert.throws(()=>swap(l));reload(l);
@@ -79,7 +79,8 @@ test('empty slot and a full pending receipt with a recalled pin use only visible
   assert(!receiptActions(open.mind).includes('old-pin'));
   assert.deepEqual(pins(next(open)),[]);assert.deepEqual(pins(swap(open)),['ship_line']);
   const [a,b]=empty.mind.instance.memories;
-  const occupied=toggle(recall(recall(empty,a.id),b.id),'recall-'+a.id);
+  const freed=act(empty,{type:'cognition',command:{type:'drop',itemId:'pie_notice'}});
+  const occupied=toggle(recall(recall(freed,a.id),b.id),'recall-'+a.id);
   const full=keep(occupied);
   assert.equal(weight(full.mind),100);
   const item=full.mind.instance.context.items.find(i=>i.pinned)!;

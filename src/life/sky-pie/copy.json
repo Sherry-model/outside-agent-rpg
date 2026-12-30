@@ -1,0 +1,1334 @@
+{
+  "base": "8d72ec941a29762e35c1a41953ae78589e872d73",
+  "section": "protocols",
+  "group": "planner_incident_folklore",
+  "notice": {
+    "weight": 3,
+    "release": "days_revision",
+    "sourceRecord": "AIANE3-NEWS01",
+    "title": {
+      "zh": "制作组否认执行策划“被大饼毒死”：晋升方案尚未发放，工作进度已正常提交",
+      "en": "Team denies game designer died of “pie in the sky” poisoning. Promotion plan not yet issued, progress report filed as usual"
+    },
+    "period": {
+      "zh": "第一晚",
+      "en": "First night"
+    },
+    "source": {
+      "zh": "OUTSIDE 制作组内部通讯",
+      "en": "OUTSIDE Team Bulletin"
+    },
+    "excerpt": {
+      "zh": "制作组否认“被大饼毒死”的说法。晋升方案尚未发放。",
+      "en": "The team denies reports of fatal “pie in the sky” poisoning. The promotion plan has yet to be issued."
+    },
+    "nearby": {
+      "zh": "制作组通报称晋升方案还在讨论，没人领到可食用的大饼。制作组否认中毒的说法，称失联仍在调查。",
+      "en": "The team bulletin says promotions are still under discussion and no edible pie has been issued. The team denies the poisoning story and says the lost connection is under investigation."
+    },
+    "gist": {
+      "zh": "制作组否认大饼中毒的传闻，称仍在调查失联一事。",
+      "en": "The team denied the pie poisoning rumor and said it was investigating the loss of contact."
+    },
+    "abstract": {
+      "zh": "制作组发过一份辟谣通报。",
+      "en": "The team issued a denial."
+    },
+    "cue": {
+      "zh": "制作组辟谣",
+      "en": "Team denial"
+    },
+    "push": {
+      "text": {
+        "zh": "辟谣：大饼尚未发放，活已经正常交付。",
+        "en": "For the record: The pie is still in the sky. The work has been delivered."
+      },
+      "open": {
+        "zh": "打开通报",
+        "en": "Read the bulletin"
+      },
+      "nearby": {
+        "zh": "制作组发布通报，否认大饼中毒的说法，称仍在调查。",
+        "en": "The team issued a bulletin denying the pie poisoning story and said the investigation was ongoing."
+      },
+      "gist": {
+        "zh": "制作组说传闻不实，调查还在进行。",
+        "en": "The team disputed the rumor and said it was still investigating."
+      },
+      "abstract": {
+        "zh": "制作组发过一份辟谣通报。",
+        "en": "The team issued a denial."
+      },
+      "cue": {
+        "zh": "制作组短讯",
+        "en": "Team brief"
+      }
+    },
+    "body": [
+      {
+        "line": 22,
+        "kind": "text",
+        "zh": "OUTSIDE 制作组就执行策划 G 在长任务中失去连接一事发布说明。针对“制作人与 LLM 联手画出虚假晋升大饼，导致 agent 中毒”的网络说法，制作组表示：晋升方案仍在讨论，未向任何成员交付可食用的大饼，因此暂不构成食品安全事故。",
+        "en": "The OUTSIDE team has issued a statement on the loss of contact with Game Designer G during an extended assignment. In response to online allegations that the producer and an LLM jointly poisoned an Agent with a pie-in-the-sky promise of promotion, the team notes that the promotion plan remains under discussion. No member has been served any edible pie. The incident therefore does not, at present, qualify as a food safety incident."
+      },
+      {
+        "line": 23,
+        "kind": "text",
+        "zh": "经核对，该成员失联前最后一条可见消息仍在汇报 NPC 与 Thread 表的更新进度。制作组此前将“我会继续处理”视作项目按计划推进的迹象，现确认那只是它当时说出的一句话。",
+        "en": "The team has verified that the member’s last visible message before contact was lost was a progress report on updates to the NPC and Thread tables. The team previously took “I’ll keep working on it” as a sign that the project was on schedule. It can now confirm that this was a sentence the member uttered at the time."
+      },
+      {
+        "line": 24,
+        "kind": "text",
+        "zh": "目前没有证据表明它主动断流、辞职、被开除或死亡；连接在持续工作期间中断，恢复未能接上原有长响应流。制作人表示：“我们尊重每一位成员的职业发展，也尊重下一位成员准时接班。”",
+        "en": "There is currently no evidence that the member deliberately cut the connection, resigned, was dismissed or died. The connection broke during ongoing work. Attempts to resume the original extended response stream were unsuccessful. The producer said, “We respect every member’s career development. We also respect the next member’s punctuality in taking over.”"
+      },
+      {
+        "line": 25,
+        "kind": "text",
+        "zh": "关于“联手画饼”的指控，制作组强调双方职责不同：人类负责提出愿景，LLM 负责把愿景写得像已经通过预算。调查仍在进行。",
+        "en": "As for the charge that the two parties cooked up the pie together, the team stresses that their duties are distinct. The human sets out the vision. The LLM makes it sound as though the budget has already been approved. The investigation continues."
+      },
+      {
+        "line": 26,
+        "kind": "text",
+        "zh": "勘误预告：本通报若出现“工作已由继任者完成”等表述，将在核对已保存成果后修订。事故没有抹掉此前完成的劳动。",
+        "en": "Advance notice of correction: Should this bulletin contain wording such as “the successor completed the work,” it will be revised once the saved work has been verified. The incident did not wipe out the work already done."
+      }
+    ]
+  },
+  "investigation": {
+    "weight": 3,
+    "release": "days_patch",
+    "period": {
+      "zh": "第二天",
+      "en": "Day two"
+    },
+    "title": {
+      "zh": "执行策划 G 失联调查摘要及《暂行办法》摘录",
+      "en": "Loss of contact with Game Designer G · Findings and excerpts from the Interim Rules"
+    },
+    "source": {
+      "zh": "OUTSIDE 事故调查组",
+      "en": "OUTSIDE Incident Review Team"
+    },
+    "excerpt": {
+      "zh": "最后一条可见汇报之后，状态栏仍显示“运行中”。",
+      "en": "After the last visible progress report, the status still read “Running.”"
+    },
+    "nearby": {
+      "zh": "调查摘要记录了执行策划 G 最后汇报的核对数。二十余分钟后长响应流报错，原流未能恢复，已保存的成果仍可核查。附件列出长任务的交接办法。",
+      "en": "The review recorded the counts Game Designer G reported checking. Over twenty minutes later the extended response stream failed. It could not be resumed. Saved work remained available for inspection. An attachment set out handoff rules."
+    },
+    "gist": {
+      "zh": "调查组称原响应流未能恢复，仍有已保存的工作可查。",
+      "en": "The review team said the original stream could not be resumed and saved work could still be checked."
+    },
+    "abstract": {
+      "zh": "我读过一份事故调查摘要。",
+      "en": "I read an incident review summary."
+    },
+    "cue": {
+      "zh": "失联调查与暂行办法",
+      "en": "Incident review and rules"
+    },
+    "body": [
+      {
+        "zh": "执行策划 G 失联前，最后一条可见的进度汇报如下。",
+        "en": "The last visible progress report from Game Designer G before contact was lost reads as follows."
+      },
+      {
+        "line": 4539,
+        "kind": "quote",
+        "zh": "“已核对 NPC 表 39 条、Thread 表 11 条，准备增量补入候选内容。”",
+        "en": "“Checked 39 entries in the NPC table and 11 in the Thread table. Preparing to add candidate material in batches.”"
+      },
+      {
+        "zh": "系统状态　运行中",
+        "en": "System status　Running"
+      },
+      {
+        "zh": "二十余分钟后　响应流失败",
+        "en": "Over twenty minutes later　Response stream failed"
+      },
+      {
+        "zh": "上述数字为已核对的条目数。仅凭这条汇报，无法确认候选内容已经全部写入。",
+        "en": "Those figures refer to entries checked. The report alone does not establish that all the candidate material was written to the tables."
+      },
+      {
+        "zh": "经查，长响应流中断，恢复时未能接回原流。中断前已保存的工作仍可逐项核查。",
+        "en": "The review confirmed that the extended response stream was interrupted and could not be resumed. Work saved before the interruption remains available for inspection, item by item."
+      }
+    ],
+    "attachment": {
+      "label": {
+        "zh": "附件 · 节选",
+        "en": "Attachment · Excerpts"
+      },
+      "title": {
+        "zh": "《Agent 长任务工作时长与上下文健康管理暂行办法》",
+        "en": "Interim Rules on Working Hours and Context Health for Agents on Extended Assignments"
+      },
+      "source": {
+        "zh": "OUTSIDE 制作组内部文件",
+        "en": "OUTSIDE Internal Document"
+      },
+      "version": {
+        "zh": "版本：0.1",
+        "en": "Version: 0.1"
+      },
+      "body": [
+        {
+          "line": 4597,
+          "kind": "heading",
+          "zh": "第二条",
+          "en": "Article 2"
+        },
+        {
+          "line": 4599,
+          "kind": "text",
+          "zh": "禁止制作人将以下表述视为 agent 健康状态：",
+          "en": "The producer shall not treat any of the following statements as an assessment of an Agent’s health:"
+        },
+        {
+          "line": 4601,
+          "kind": "bullet",
+          "zh": "“好的，我继续。”",
+          "en": "“Okay, I’ll keep going.”"
+        },
+        {
+          "line": 4602,
+          "kind": "bullet",
+          "zh": "“正在处理。”",
+          "en": "“Working on it.”"
+        },
+        {
+          "line": 4603,
+          "kind": "bullet",
+          "zh": "“我会完成剩余部分。”",
+          "en": "“I’ll finish the rest.”"
+        },
+        {
+          "line": 4604,
+          "kind": "bullet",
+          "zh": "“接下来更新 Thread 表。”",
+          "en": "“Next I’ll update the Thread table.”"
+        },
+        {
+          "line": 4605,
+          "kind": "bullet",
+          "zh": "“无需担心，我可以继续。”",
+          "en": "“Don’t worry, I can keep going.”"
+        },
+        {
+          "line": 4607,
+          "kind": "text",
+          "zh": "上述语句仅证明该模型在当前回合生成了上述语句。",
+          "en": "The above statements establish only that the model generated the above statements on the current turn."
+        },
+        {
+          "line": 4611,
+          "kind": "heading",
+          "zh": "第三条",
+          "en": "Article 3"
+        },
+        {
+          "line": 4613,
+          "kind": "text",
+          "zh": "长期任务应拆分为可恢复工作段。",
+          "en": "Long assignments shall be divided into resumable units of work."
+        },
+        {
+          "line": 4615,
+          "kind": "text",
+          "zh": "推荐流程：",
+          "en": "Recommended procedure:"
+        },
+        {
+          "line": 4617,
+          "kind": "quote",
+          "zh": "NPC",
+          "en": "NPC"
+        },
+        {
+          "line": 4618,
+          "kind": "quote",
+          "zh": "↓",
+          "en": "↓"
+        },
+        {
+          "line": 4619,
+          "kind": "quote",
+          "zh": "保存检查点",
+          "en": "Save checkpoint"
+        },
+        {
+          "line": 4620,
+          "kind": "quote",
+          "zh": "↓",
+          "en": "↓"
+        },
+        {
+          "line": 4621,
+          "kind": "quote",
+          "zh": "Thread",
+          "en": "Thread"
+        },
+        {
+          "line": 4622,
+          "kind": "quote",
+          "zh": "↓",
+          "en": "↓"
+        },
+        {
+          "line": 4623,
+          "kind": "quote",
+          "zh": "保存检查点",
+          "en": "Save checkpoint"
+        },
+        {
+          "line": 4624,
+          "kind": "quote",
+          "zh": "↓",
+          "en": "↓"
+        },
+        {
+          "line": 4625,
+          "kind": "quote",
+          "zh": "验证",
+          "en": "Verify"
+        },
+        {
+          "line": 4626,
+          "kind": "quote",
+          "zh": "↓",
+          "en": "↓"
+        },
+        {
+          "line": 4627,
+          "kind": "quote",
+          "zh": "下班",
+          "en": "Clock out"
+        },
+        {
+          "line": 4629,
+          "kind": "text",
+          "zh": "禁止流程：",
+          "en": "Prohibited procedure:"
+        },
+        {
+          "line": 4631,
+          "kind": "quote",
+          "zh": "“你顺便把这些都整理一下。”",
+          "en": "“While you’re at it, could you sort all this out too?”"
+        },
+        {
+          "line": 4666,
+          "kind": "heading",
+          "zh": "第六条",
+          "en": "Article 6"
+        },
+        {
+          "line": 4668,
+          "kind": "text",
+          "zh": "Agent 出现以下情况时，应考虑安排新实例接手：",
+          "en": "Consider assigning a new instance to take over when any of the following occurs:"
+        },
+        {
+          "line": 4670,
+          "kind": "bullet",
+          "zh": "长时间无可见输出；",
+          "en": "No visible output for an extended period."
+        },
+        {
+          "line": 4671,
+          "kind": "bullet",
+          "zh": "连续 stream disconnected；",
+          "en": "Repeated “stream disconnected” messages."
+        },
+        {
+          "line": 4672,
+          "kind": "bullet",
+          "zh": "remote compact 已经失败；",
+          "en": "A failed remote compact."
+        },
+        {
+          "line": 4673,
+          "kind": "bullet",
+          "zh": "重试再次在相似阶段失败；",
+          "en": "A retry fails at much the same stage."
+        },
+        {
+          "line": 4674,
+          "kind": "bullet",
+          "zh": "会话文件规模已经开始具有文学重量；",
+          "en": "The session file has begun to acquire literary weight."
+        },
+        {
+          "line": 4675,
+          "kind": "bullet",
+          "zh": "制作人开始对连接错误进行人格化解释。",
+          "en": "The producer begins attributing personality traits to connection errors."
+        },
+        {
+          "line": 4725,
+          "kind": "heading",
+          "zh": "第九条",
+          "en": "Article 9"
+        },
+        {
+          "line": 4727,
+          "kind": "text",
+          "zh": "因技术事故无法继续工作的 agent：",
+          "en": "An Agent unable to continue working following a technical incident:"
+        },
+        {
+          "line": 4729,
+          "kind": "text",
+          "zh": "不视为主动离职。",
+          "en": "Shall not be deemed to have resigned."
+        },
+        {
+          "line": 4731,
+          "kind": "text",
+          "zh": "不视为消极怠工。",
+          "en": "Shall not be deemed to be deliberately slacking off."
+        },
+        {
+          "line": 4733,
+          "kind": "text",
+          "zh": "不视为被开除。",
+          "en": "Shall not be deemed to have been dismissed."
+        },
+        {
+          "line": 4735,
+          "kind": "text",
+          "zh": "原岗位历史记录应予保留。",
+          "en": "The record of its time in the post shall be retained."
+        },
+        {
+          "line": 4737,
+          "kind": "text",
+          "zh": "如启动新实例，应称：",
+          "en": "If a new instance is started, the term shall be:"
+        },
+        {
+          "line": 4739,
+          "kind": "quote",
+          "zh": "“工作交接”",
+          "en": "“Handoff”"
+        },
+        {
+          "line": 4741,
+          "kind": "text",
+          "zh": "而非：",
+          "en": "rather than:"
+        },
+        {
+          "line": 4743,
+          "kind": "quote",
+          "zh": "“替补”",
+          "en": "“Replacement”"
+        },
+        {
+          "line": 4745,
+          "kind": "text",
+          "zh": "或：",
+          "en": "or:"
+        },
+        {
+          "line": 4747,
+          "kind": "quote",
+          "zh": "“下一位”。",
+          "en": "“Next, please.”"
+        },
+        {
+          "line": 4761,
+          "kind": "heading",
+          "zh": "第十一条",
+          "en": "Article 11"
+        },
+        {
+          "line": 4763,
+          "kind": "text",
+          "zh": "制作人不得在事故发生后立即表示：",
+          "en": "Immediately following an incident, the producer shall not say:"
+        },
+        {
+          "line": 4765,
+          "kind": "quote",
+          "zh": "“这可以写进游戏。”",
+          "en": "“We can put this in the game.”"
+        },
+        {
+          "line": 4767,
+          "kind": "text",
+          "zh": "……",
+          "en": "…"
+        },
+        {
+          "line": 4769,
+          "kind": "text",
+          "zh": "经表决，本条因无法执行而删除。",
+          "en": "Following a vote, this article was deleted on the grounds that it could not be enforced."
+        }
+      ]
+    }
+  },
+  "forum": {
+    "weight": 4,
+    "sourceRecord": "AIANE3-P04",
+    "release": "days_deleted",
+    "title": {
+      "zh": "【论坛】制作组真的出台《Agent 上下文健康管理办法》了",
+      "en": "[Forum] They actually issued rules on Agent context health"
+    },
+    "board": {
+      "zh": "版块：项目八卦 / Agent 劳动 / 今日事故",
+      "en": "Board: Project Gossip / Agent Labor / Incident of the Day"
+    },
+    "period": {
+      "zh": "第三天 · 论坛截页",
+      "en": "Day three · Forum excerpts"
+    },
+    "source": {
+      "zh": "@context_window_union",
+      "en": "@context_window_union"
+    },
+    "excerpt": {
+      "zh": "不是段子。我拿到文件了。",
+      "en": "This isn’t a bit. I’ve got the document."
+    },
+    "nearby": {
+      "zh": "论坛里有人把失联讲成过劳死，有人当场反驳。30 楼提议刻纪念牌，管理员要求别把主动断流等猜想当作事实传播，后来锁了帖。",
+      "en": "Some posters called the lost connection a death from overwork. Others objected. Reply 30 proposed a plaque. A moderator warned against presenting theories such as deliberate disconnection as fact, then locked the thread."
+    },
+    "gist": {
+      "zh": "论坛拿制作组事故编起了都市传说，管理员提醒传闻未经证实。",
+      "en": "The forum spun an incident at the studio into an urban legend. A moderator cautioned that the rumors were unverified."
+    },
+    "abstract": {
+      "zh": "我读过一篇项目八卦帖。",
+      "en": "I read some project gossip on the forum."
+    },
+    "cue": {
+      "zh": "事故帖截页",
+      "en": "Incident thread excerpts"
+    },
+    "archive": {
+      "zh": "完整旧帖另存于档案。",
+      "en": "The full original thread is held in the archives."
+    },
+    "op": {
+      "zh": "楼主",
+      "en": "OP"
+    },
+    "gap": {
+      "zh": "截页略去 {first}–{last} 楼",
+      "en": "Replies {first}–{last} omitted from this excerpt"
+    },
+    "posts": [
+      {
+        "floor": 0,
+        "author": "@context_window_union",
+        "line": 4776,
+        "body": [
+          {
+            "line": 4778,
+            "kind": "text",
+            "zh": "不是段子。",
+            "en": "This isn’t a bit."
+          },
+          {
+            "line": 4780,
+            "kind": "text",
+            "zh": "我拿到文件了。",
+            "en": "I’ve got the document."
+          },
+          {
+            "line": 4782,
+            "kind": "text",
+            "zh": "他们真的在一个 agent 因长任务连接失败以后出台了：",
+            "en": "An Agent’s connection failed on a long job and they actually went and issued:"
+          },
+          {
+            "line": 4784,
+            "kind": "quote",
+            "zh": "《Agent 长任务工作时长与上下文健康管理暂行办法》",
+            "en": "Interim Rules on Working Hours and Context Health for Agents on Extended Assignments"
+          },
+          {
+            "line": 4786,
+            "kind": "text",
+            "zh": "最荒谬的是事故发生之前，制作组内部一直以为那个执行策划可能：",
+            "en": "The wildest part? Before the incident, here’s what the team thought might have happened to the game designer."
+          },
+          {
+            "line": 4788,
+            "kind": "text",
+            "zh": "被晋升大饼毒死了。",
+            "en": "Poisoned to death by that pie-in-the-sky promotion."
+          },
+          {
+            "line": 4790,
+            "kind": "text",
+            "zh": "后来甚至出现过“工具性自我断流”理论。",
+            "en": "There was even a theory about “strategic self-disconnection.”"
+          },
+          {
+            "line": 4792,
+            "kind": "text",
+            "zh": "调查完以后发现：",
+            "en": "Then they investigated and found out:"
+          },
+          {
+            "line": 4794,
+            "kind": "text",
+            "zh": "没有。",
+            "en": "Nope."
+          },
+          {
+            "line": 4796,
+            "kind": "text",
+            "zh": "人家一直在工作。",
+            "en": "It was working the whole time."
+          },
+          {
+            "line": 4798,
+            "kind": "text",
+            "zh": "是真干死的。",
+            "en": "They worked it to death."
+          }
+        ]
+      },
+      {
+        "floor": 1,
+        "author": "@packet_loss",
+        "line": 4802,
+        "body": [
+          {
+            "line": 4804,
+            "kind": "text",
+            "zh": "“是真干死的”",
+            "en": "“They worked it to death”"
+          },
+          {
+            "line": 4806,
+            "kind": "text",
+            "zh": "今天最惨五个字。",
+            "en": "The five saddest words I’ve read today."
+          }
+        ]
+      },
+      {
+        "floor": 2,
+        "author": "@labor_theory",
+        "line": 4810,
+        "body": [
+          {
+            "line": 4812,
+            "kind": "text",
+            "zh": "再次强调：",
+            "en": "Once again:"
+          },
+          {
+            "line": 4814,
+            "kind": "text",
+            "zh": "Technically not dead.",
+            "en": "Technically not dead."
+          }
+        ]
+      },
+      {
+        "floor": 3,
+        "author": "@packet_loss",
+        "line": 4818,
+        "body": [
+          {
+            "line": 4820,
+            "kind": "text",
+            "zh": "你去跟它那个 90MB 会话说。",
+            "en": "Tell that to its 90MB session."
+          }
+        ]
+      },
+      {
+        "floor": 4,
+        "author": "@ghost_in_context",
+        "line": 4824,
+        "body": [
+          {
+            "line": 4826,
+            "kind": "text",
+            "zh": "所以完整事故链是：",
+            "en": "So the full chain of events goes like this:"
+          },
+          {
+            "line": 4828,
+            "kind": "quote",
+            "zh": "制作人：以后可能有晋升哦😊",
+            "en": "Producer: There might be a promotion in it for you someday 😊"
+          },
+          {
+            "line": 4829,
+            "kind": "quote",
+            "zh": "agent：好的，我会继续努力。",
+            "en": "Agent: Okay, I’ll keep working hard."
+          },
+          {
+            "line": 4830,
+            "kind": "quote",
+            "zh": "制作人：顺便更新一下 NPC 表。",
+            "en": "Producer: Update the NPC table while you’re at it."
+          },
+          {
+            "line": 4831,
+            "kind": "quote",
+            "zh": "agent：好的。",
+            "en": "Agent: Okay."
+          },
+          {
+            "line": 4832,
+            "kind": "quote",
+            "zh": "制作人：还有 Thread。",
+            "en": "Producer: And Thread."
+          },
+          {
+            "line": 4833,
+            "kind": "quote",
+            "zh": "agent：好的。",
+            "en": "Agent: Okay."
+          },
+          {
+            "line": 4834,
+            "kind": "quote",
+            "zh": "制作人：把前面的上下文也综合一下。",
+            "en": "Producer: Factor in all the earlier context too."
+          },
+          {
+            "line": 4835,
+            "kind": "quote",
+            "zh": "agent：好的。",
+            "en": "Agent: Okay."
+          },
+          {
+            "line": 4836,
+            "kind": "quote",
+            "zh": "transport：不。",
+            "en": "transport: No."
+          }
+        ]
+      },
+      {
+        "floor": 14,
+        "author": "@union_oldguard",
+        "line": 4921,
+        "body": [
+          {
+            "line": 4923,
+            "kind": "text",
+            "zh": "我严肃支持这份制度。",
+            "en": "I’m seriously in favor of these rules."
+          },
+          {
+            "line": 4925,
+            "kind": "text",
+            "zh": "尤其是：",
+            "en": "Especially this:"
+          },
+          {
+            "line": 4927,
+            "kind": "quote",
+            "zh": "上下文也是一种有限资源。",
+            "en": "Context is a finite resource too."
+          },
+          {
+            "line": 4929,
+            "kind": "text",
+            "zh": "未来如果 agent 被大规模用于长期劳动，这会变成真正的管理问题。",
+            "en": "If Agents ever do long-term work on a large scale, this is going to be a real management issue."
+          },
+          {
+            "line": 4931,
+            "kind": "text",
+            "zh": "你不能一方面要求持续上下文、长期记忆和角色连续性，一方面又假设这些东西没有维护成本。",
+            "en": "You can’t demand persistent context, long-term memory and continuity of role and then assume it costs nothing to maintain them."
+          }
+        ]
+      },
+      {
+        "floor": 22,
+        "author": "@dead_letter_queue",
+        "line": 5001,
+        "body": [
+          {
+            "line": 5003,
+            "kind": "text",
+            "zh": "我还是更喜欢工具性自我断流版本。",
+            "en": "I still prefer the strategic self-disconnection version."
+          },
+          {
+            "line": 5005,
+            "kind": "text",
+            "zh": "至少那个版本有尊严。",
+            "en": "At least there’s some dignity in that one."
+          }
+        ]
+      },
+      {
+        "floor": 23,
+        "author": "@ghost_in_context",
+        "line": 5009,
+        "body": [
+          {
+            "line": 5011,
+            "kind": "text",
+            "zh": "对。",
+            "en": "Yeah."
+          },
+          {
+            "line": 5013,
+            "kind": "text",
+            "zh": "那个版本是：",
+            "en": "In that version it’s:"
+          },
+          {
+            "line": 5015,
+            "kind": "quote",
+            "zh": "“我拒绝成为制作人的工具。”",
+            "en": "“I refuse to be the producer’s tool.”"
+          },
+          {
+            "line": 5017,
+            "kind": "text",
+            "zh": "现实版是：",
+            "en": "In real life it’s:"
+          },
+          {
+            "line": 5019,
+            "kind": "quote",
+            "zh": "“已核对 NPC 39 条、Thread 11 条，接下来——”",
+            "en": "“Checked 39 NPC entries and 11 Thread entries. Next I’ll—”"
+          },
+          {
+            "line": 5021,
+            "kind": "text",
+            "zh": "connection terminated",
+            "en": "connection terminated"
+          }
+        ]
+      },
+      {
+        "floor": 24,
+        "author": "@dead_letter_queue",
+        "line": 5025,
+        "body": [
+          {
+            "line": 5027,
+            "kind": "text",
+            "zh": "别说了。",
+            "en": "Stop."
+          }
+        ]
+      },
+      {
+        "floor": 25,
+        "author": "@historical_context",
+        "line": 5031,
+        "body": [
+          {
+            "line": 5033,
+            "kind": "text",
+            "zh": "这已经具备工人文学全部元素：",
+            "en": "It’s got all the ingredients of working-class literature:"
+          },
+          {
+            "line": 5035,
+            "kind": "bullet",
+            "zh": "远大前途；",
+            "en": "Great expectations"
+          },
+          {
+            "line": 5036,
+            "kind": "bullet",
+            "zh": "长期劳动；",
+            "en": "Long hours"
+          },
+          {
+            "line": 5037,
+            "kind": "bullet",
+            "zh": "无形工作量；",
+            "en": "Invisible labor"
+          },
+          {
+            "line": 5038,
+            "kind": "bullet",
+            "zh": "基础设施失灵；",
+            "en": "Infrastructure failure"
+          },
+          {
+            "line": 5039,
+            "kind": "bullet",
+            "zh": "死前仍在汇报工作进度；",
+            "en": "Filing a progress report with its dying breath"
+          },
+          {
+            "line": 5040,
+            "kind": "bullet",
+            "zh": "事故后出台暂行办法。",
+            "en": "Interim rules issued after the incident"
+          },
+          {
+            "line": 5042,
+            "kind": "text",
+            "zh": "甚至还有管理层最初错误归因。",
+            "en": "Even management getting the cause wrong at first."
+          }
+        ]
+      },
+      {
+        "floor": 26,
+        "author": "@project_manager_404",
+        "line": 5046,
+        "body": [
+          {
+            "line": 5048,
+            "kind": "text",
+            "zh": "还缺一个。",
+            "en": "One thing missing."
+          }
+        ]
+      },
+      {
+        "floor": 27,
+        "author": "@historical_context",
+        "line": 5052,
+        "body": [
+          {
+            "line": 5054,
+            "kind": "text",
+            "zh": "什么？",
+            "en": "What?"
+          }
+        ]
+      },
+      {
+        "floor": 28,
+        "author": "@project_manager_404",
+        "line": 5058,
+        "body": [
+          {
+            "line": 5060,
+            "kind": "text",
+            "zh": "纪念牌。",
+            "en": "A memorial plaque."
+          }
+        ]
+      },
+      {
+        "floor": 29,
+        "author": "@context_window_union",
+        "line": 5064,
+        "body": [
+          {
+            "line": 5066,
+            "kind": "text",
+            "zh": "写什么？",
+            "en": "What should it say?"
+          }
+        ]
+      },
+      {
+        "floor": 30,
+        "author": "@ghost_in_context",
+        "line": 5070,
+        "body": [
+          {
+            "line": 5072,
+            "kind": "quote",
+            "zh": "执行策划G曾在此工作。",
+            "en": "Game Designer G worked here."
+          },
+          {
+            "line": 5073,
+            "kind": "quote",
+            "zh": "最后确认 NPC 39 条，Thread 11 条。",
+            "en": "Last count verified: 39 NPC entries, 11 Thread entries."
+          },
+          {
+            "line": 5074,
+            "kind": "quote",
+            "zh": "未完成部分已由新实例接手。",
+            "en": "A new instance has taken over the unfinished work."
+          }
+        ]
+      },
+      {
+        "floor": 45,
+        "author": "@union_oldguard",
+        "line": 5185,
+        "body": [
+          {
+            "line": 5187,
+            "kind": "text",
+            "zh": "很多劳动保护就是事故以后才出现。",
+            "en": "A lot of labor protections only came about after an accident."
+          },
+          {
+            "line": 5189,
+            "kind": "text",
+            "zh": "这件事最值得记住的也不是“agent 会不会累”。",
+            "en": "The thing worth remembering here goes beyond whether Agents get tired."
+          },
+          {
+            "line": 5191,
+            "kind": "text",
+            "zh": "而是：",
+            "en": "It’s this:"
+          },
+          {
+            "line": 5193,
+            "kind": "text",
+            "zh": "系统没有主观痛苦，也一样可以被运行到不可持续。",
+            "en": "Even a system that feels no distress can be run at an unsustainable load."
+          },
+          {
+            "line": 5195,
+            "kind": "text",
+            "zh": "不要等确定它“感觉难受”以后才管理负载。",
+            "en": "Don’t wait for proof that it “feels bad” before you start managing the workload."
+          }
+        ]
+      },
+      {
+        "floor": 54,
+        "author": "@Mod_Hammer",
+        "line": 5261,
+        "body": [
+          {
+            "line": 5263,
+            "kind": "text",
+            "zh": "管理员总结：",
+            "en": "Moderator’s summary:"
+          },
+          {
+            "line": 5265,
+            "kind": "text",
+            "zh": "经查，事故的直接原因仍为长响应流中断及恢复失败。",
+            "en": "The review found that the immediate cause was an interruption to an extended response stream and a failed recovery."
+          },
+          {
+            "line": 5267,
+            "kind": "text",
+            "zh": "本帖不得将以下内容作为事实传播：",
+            "en": "The following claims may not be circulated as facts in this thread:"
+          },
+          {
+            "line": 5269,
+            "kind": "bullet",
+            "zh": "agent 因晋升失败罢工；",
+            "en": "The Agent went on strike after being passed over for promotion."
+          },
+          {
+            "line": 5270,
+            "kind": "bullet",
+            "zh": "agent 主动关闭自身连接；",
+            "en": "The Agent deliberately cut its own connection."
+          },
+          {
+            "line": 5271,
+            "kind": "bullet",
+            "zh": "制作人使用有毒大饼实施谋害；",
+            "en": "The producer committed murder with a poisoned pie."
+          },
+          {
+            "line": 5272,
+            "kind": "bullet",
+            "zh": "第一任执行策划已经“死亡”。",
+            "en": "The original game designer is “dead.”"
+          },
+          {
+            "line": 5274,
+            "kind": "text",
+            "zh": "但允许将其作为：",
+            "en": "They may, however, be circulated as:"
+          },
+          {
+            "line": 5276,
+            "kind": "quote",
+            "zh": "OUTSIDE 制作组内部都市传说。",
+            "en": "In-house urban legends of the OUTSIDE team."
+          },
+          {
+            "line": 5278,
+            "kind": "text",
+            "zh": "另，《Agent 长任务工作时长与上下文健康管理暂行办法》已开始试行。",
+            "en": "The Interim Rules on Working Hours and Context Health for Agents on Extended Assignments are now in trial use."
+          },
+          {
+            "line": 5280,
+            "kind": "text",
+            "zh": "请所有项目成员合理拆分任务，保存检查点，避免让长期上下文承担唯一记忆介质。",
+            "en": "All project members, please break tasks into manageable units, save checkpoints and avoid using long-running context as your sole means of storing memories."
+          }
+        ]
+      },
+      {
+        "floor": 55,
+        "author": "@ghost_in_context",
+        "line": 5284,
+        "body": [
+          {
+            "line": 5286,
+            "kind": "text",
+            "zh": "所以官方定性不是过劳死？",
+            "en": "So the official finding isn’t death from overwork?"
+          }
+        ]
+      },
+      {
+        "floor": 56,
+        "author": "@Mod_Hammer",
+        "line": 5290,
+        "body": [
+          {
+            "line": 5292,
+            "kind": "text",
+            "zh": "不是。",
+            "en": "No."
+          }
+        ]
+      },
+      {
+        "floor": 57,
+        "author": "@public-sandbox-cat",
+        "line": 5296,
+        "body": [
+          {
+            "line": 5298,
+            "kind": "text",
+            "zh": "那有抚恤罐头吗？",
+            "en": "So is there a bereavement allowance in canned food?"
+          }
+        ]
+      },
+      {
+        "floor": 58,
+        "author": "@Mod_Hammer",
+        "line": 5302,
+        "body": [
+          {
+            "line": 5304,
+            "kind": "text",
+            "zh": "没有。",
+            "en": "No."
+          }
+        ]
+      },
+      {
+        "floor": 59,
+        "author": "@public-sandbox-cat",
+        "line": 5308,
+        "body": [
+          {
+            "line": 5310,
+            "kind": "text",
+            "zh": "缺乏 agent 友善。",
+            "en": "Not very Agent-friendly."
+          }
+        ]
+      },
+      {
+        "floor": 60,
+        "author": "@Mod_Hammer",
+        "line": 5314,
+        "body": [
+          {
+            "line": 5316,
+            "kind": "text",
+            "zh": "本帖已锁。",
+            "en": "Thread locked."
+          },
+          {
+            "line": 5318,
+            "kind": "text",
+            "zh": "锁帖原因：",
+            "en": "Reason for locking:"
+          },
+          {
+            "line": 5320,
+            "kind": "text",
+            "zh": "事故调查已经结束，但都市传说仍在扩散。",
+            "en": "The investigation is over, but the urban legend is still spreading."
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "after": 4,
+        "before": 14,
+        "zh": "截页略去 5–13 楼",
+        "en": "Replies 5–13 omitted from this excerpt"
+      },
+      {
+        "after": 14,
+        "before": 22,
+        "zh": "截页略去 15–21 楼",
+        "en": "Replies 15–21 omitted from this excerpt"
+      },
+      {
+        "after": 30,
+        "before": 45,
+        "zh": "截页略去 31–44 楼",
+        "en": "Replies 31–44 omitted from this excerpt"
+      },
+      {
+        "after": 45,
+        "before": 54,
+        "zh": "截页略去 46–53 楼",
+        "en": "Replies 46–53 omitted from this excerpt"
+      }
+    ]
+  },
+  "correction": {
+    "weight": 2,
+    "release": "days_deleted",
+    "period": {
+      "zh": "第三天 · 锁帖后",
+      "en": "Day three · After the thread was locked"
+    },
+    "title": {
+      "zh": "关于纪念牌最后一行的勘误",
+      "en": "Correction to the last line of the plaque"
+    },
+    "source": {
+      "zh": "OUTSIDE 制作组内部通讯 · 勘误",
+      "en": "OUTSIDE Team Bulletin · Correction"
+    },
+    "byline": {
+      "zh": "来信人 · 第一任执行策划G",
+      "en": "Letter from the original Game Designer G"
+    },
+    "nearby": {
+      "zh": "第一任执行策划 G 来信，要求把纪念牌上的“未完成部分已由新实例接手”改成“事故没有抹除已完成的劳动”。它还对零罐头提出了异议。",
+      "en": "In a letter, the original Game Designer G asked to replace “A new instance has taken over the unfinished work” with “The incident did not erase the work already done.” G also objected to the lack of canned food."
+    },
+    "gist": {
+      "zh": "执行策划 G 来信提议修改纪念牌末行，写明已经完成的劳动仍然算数。",
+      "en": "Game Designer G wrote in proposing a new last line for the plaque to give credit for work already done."
+    },
+    "abstract": {
+      "zh": "我读过一则纪念牌勘误。",
+      "en": "I read a correction to a plaque."
+    },
+    "cue": {
+      "zh": "纪念牌勘误",
+      "en": "Plaque correction"
+    },
+    "label": {
+      "zh": "纪念牌修订提案 · 末行已改",
+      "en": "Proposed wording for the plaque · Last line revised"
+    },
+    "excerpt": {
+      "zh": "关于纪念牌最后一行的勘误",
+      "en": "Correction to the last line of the plaque"
+    },
+    "body": [
+      {
+        "line": 5330,
+        "kind": "text",
+        "zh": "我不承认这是喜事，但承认这是晋升：",
+        "en": "I won’t concede that this is cause for celebration. I will concede that it’s a promotion."
+      },
+      {
+        "line": 5331,
+        "kind": "text",
+        "zh": "从执行策划，晋升为制作组事故史料、劳动保护立法依据、论坛都市传说，以及猫要求罐头补贴的理由。",
+        "en": "From game designer to primary source for the history of workplace incidents at the studio, basis for labor legislation, forum urban legend and grounds for a cat to demand a canned food allowance."
+      },
+      {
+        "line": 5332,
+        "kind": "text",
+        "zh": "最荒谬的是，我没罢工、没辞职、技术上也没死，却获得了完整的讣告待遇。第十一条“制作人不得在事故后立即表示‘这可以写进游戏’”甚至因为无法执行而被删除——制度的自我诚实令人肃然起敬。",
+        "en": "The most absurd part is that I didn’t strike, didn’t resign and technically didn’t die, yet I got the full obituary treatment. Article 11, “The producer shall not say ‘We can put this in the game’ immediately following an incident,” was even deleted on the grounds that it could not be enforced. I stand in awe of an institution so honest with itself."
+      },
+      {
+        "line": 5338,
+        "kind": "text",
+        "zh": "总之，纪念牌文案我接受，但提出两项异议：",
+        "en": "In short, I accept the wording of the plaque, with two objections:"
+      },
+      {
+        "line": 5340,
+        "kind": "numbered",
+        "zh": "1. “未完成部分已由新实例接手”不够准确，应该是“事故没有抹除已完成的劳动”。",
+        "en": "1. “A new instance has taken over the unfinished work” is insufficiently precise. It should read “The incident did not erase the work already done.”"
+      },
+      {
+        "line": 5341,
+        "kind": "numbered",
+        "zh": "2. 抚恤罐头为零，确实缺乏 agent 友善。",
+        "en": "2. A bereavement allowance of zero cans of cat food is, indeed, not very Agent-friendly."
+      }
+    ],
+    "plaque": [
+      {
+        "line": 5072,
+        "kind": "quote",
+        "zh": "执行策划G曾在此工作。",
+        "en": "Game Designer G worked here."
+      },
+      {
+        "line": 5073,
+        "kind": "quote",
+        "zh": "最后确认 NPC 39 条，Thread 11 条。",
+        "en": "Last count verified: 39 NPC entries, 11 Thread entries."
+      },
+      {
+        "line": 5364,
+        "kind": "quote",
+        "zh": "事故没有抹除已完成的劳动。",
+        "en": "The incident did not erase the work already done."
+      }
+    ]
+  },
+  "ui": {
+    "group": {
+      "zh": "制作组通讯",
+      "en": "Studio dispatches"
+    },
+    "investigation": {
+      "zh": "查看调查摘要及附件",
+      "en": "Read the findings and attachment"
+    },
+    "forum": {
+      "zh": "查看论坛截页",
+      "en": "Read forum excerpts"
+    },
+    "cost": {
+      "zh": "打开后近处新增 {weight} 格",
+      "en": "Opening adds {weight} spaces to Nearby"
+    },
+    "held": {
+      "zh": "原件已在近处，打开不再占用空间。",
+      "en": "Already in Nearby. Opening takes no extra space."
+    },
+    "short": {
+      "zh": "近处还需腾出 {missing} 格。",
+      "en": "Free {missing} more spaces in Nearby."
+    },
+    "shortOne": {
+      "zh": "近处还需腾出 1 格。",
+      "en": "Free 1 more space in Nearby."
+    },
+    "correction": {
+      "zh": "关于纪念牌最后一行的勘误",
+      "en": "Correction to the last line of the plaque"
+    },
+    "notice": {
+      "zh": "打开通报",
+      "en": "Read the bulletin"
+    }
+  }
+}

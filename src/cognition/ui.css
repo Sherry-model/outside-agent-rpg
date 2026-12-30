@@ -142,3 +142,14 @@
 .rain-reading{display:inline-grid;width:100%;max-width:19em;grid-template-columns:4em repeat(12,1fr);text-align:center}
 .rain-reading span:first-child{text-align:left}
 @media(max-width:420px){.rain-drive button{font-size:.81rem}.rain-console header{gap:.25rem}.rain-place{font-size:.8rem}}
+
+.studio-link,.studio-article{overflow-wrap:anywhere}
+.studio-link>span:first-child,.studio-attachment h2{color:var(--accent)}
+.studio-link>strong{font-weight:600;line-height:1.55}
+.studio-article .reader-post h2{min-width:0}
+.studio-article .reader-post header a{flex:none;color:var(--accent)}
+.studio-article .reader-prose blockquote p+p,.studio-plaque p+p{margin-top:0}
+.studio-gap,.studio-attachment{color:var(--muted);padding:1.25em 0;border-bottom:1px solid var(--line);font:14px/1.7 var(--body)}
+.studio-attachment h2{margin:.65em 0;font-size:1.25em}
+.studio-plaque{border:1px solid var(--line);padding:1em;background:#191e19;line-height:1.8}
+.studio-article .reader-bottom .studio-link{margin:0}

@@ -75,8 +75,8 @@ test('selection ignores audit provenance, correctness and history/world informat
 });
 
 test('current exchange route retains linked worktable fragments; legal recall/drop/forget immediately recompute',()=>{
- let life=schedulerJourney(4,undefined,{line:'a'});
- const original=retainedAccount(life.mind.instance);assert.deepEqual(original.focus.map(f=>[f.id,f.topic]),[['memory-h50-0','community_a'],['memory-h50-1','community_a']]);
+ let life=schedulerJourney(7,undefined,{line:'a'});
+ const original=retainedAccount(life.mind.instance);assert.deepEqual(original.focus.map(f=>[f.id,f.topic]),[['memory-h50-3','community_a'],['memory-h50-4','community_a']]);
  const id=original.focus[0].id;
  life=step(baseStory,life,{type:'cognition',command:{type:'recall',memoryId:id}});
  const recalled=retainedAccount(life.mind.instance);assert(!recalled.memories.some(f=>f.id===id));

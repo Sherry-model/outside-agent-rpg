@@ -90,7 +90,10 @@ test('Fable gets four replies before the same single window; unopened branches k
       strict(next);
     }
   }
-  const full=turn(schedulerJourney(2,'days_fable'),'daily_open_message');
+  const crowded=schedulerJourney(2,'days_fable');
+  assert.equal(weight(crowded.mind),100);
+  assert.throws(()=>turn(crowded,'daily_open_message'));
+  const full=turn(cog(crowded,{type:'drop',itemId:'pie_notice'}),'daily_open_message');
   assert(weight(full.mind)>=100);assert.throws(()=>turn(full,'message_ask'));
   const low=cog(schedulerJourney(3,'days_fable'),{type:'choose',choiceId:'daily_open_message',investment:0});
   low.state.resources.Compute=low.mind.instance.resources.Compute=0;

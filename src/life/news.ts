@@ -1,3 +1,4 @@
+import {bulletin,published} from './sky-pie/archive';
 import {contentFor} from './content';
 import {weight,pending,receiveNews} from '../cognition/engine';
 import {location,scheduled} from './scheduler/integration';
@@ -10,10 +11,15 @@ export function deliverNews(before:Life,life:Life,command:LifeCommand):void {
  if(life.contentVersion!=='0.18.0'||!life.schedule)return;
  const s=life.schedule,m=manifestFor(life.contentVersion);
  const boundary=command.type==='wait'||((command.type==='continue'||command.type==='cognition'&&command.command.type==='continue')&&s.coreScenes>(before.schedule?.coreScenes??0));
- if(!boundary||scheduled(life)||life.state.phase!=='event'||life.mind.instance.phase!=='event'||pending(life.mind)||!m.safeNodes.includes(location(life)))return;
+ // A scheduled detour can resume the pending transition without a second core scene.
+ const first=published(life,bulletin)&&!published(before,bulletin);
+ if(scheduled(life)||life.state.phase!=='event'||life.mind.instance.phase!=='event'||pending(life.mind))return;
+ if(!first&&(!boundary||!m.safeNodes.includes(location(life))))return;
  const delivered=life.news??=[];const last=delivered.at(-1);
  if(last&&last.hour>=s.hour&&last.scene>=s.coreScenes)return;
- const entry=releases.find(r=>r.hour<=s.hour&&!delivered.some(d=>d.id===r.id));if(!entry)return;
+ // Only this brief can arrive on revision. A manual first read cancels any deferred delivery.
+ const awaiting=published(life,bulletin)&&s.reading?.opened[bulletin]===undefined&&!delivered.some(d=>d.id===bulletin);
+ const entry=awaiting?{id:bulletin}:first?undefined:releases.find(r=>r.hour<=s.hour&&!delivered.some(d=>d.id===r.id));if(!entry)return;
  if(entry.id==='march_follow'){
    const first=delivered.find(d=>d.id==='march_first');
    if(!first||first.scene>=s.coreScenes)return;

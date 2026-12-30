@@ -1,3 +1,5 @@
+import {bulletin} from '../sky-pie/archive';
+import {notice} from '../sky-pie/copy.json';
 import {news as shell} from '../following/copy.json';
 import {tr} from '../../i18n';
 import {contextText} from '../../i18n/memory';
@@ -13,6 +15,7 @@ export function painterInvitation(l:Life):string {
 export function newsNotice(l:Life):string {
  const last=l.news?.at(-1);if(!last||last.commandIndex!==l.commands.length)return '';
  const item=l.mind.instance.context.items.find(i=>i.sourceId===last.id&&!i.memoryId);if(!item)return '';
+ if(last.id===bulletin)return `<aside class="news-arrival" role="status" data-life-arrival><p>${tr(notice.push.text.zh)}</p><button class="text-button" data-reading="${bulletin}">${tr(notice.push.open.zh)}</button></aside>`;
  const body=last.id==='shell_copy'
    ? `<h2>${tr(shell.title)}</h2>${shell.body.map(line=>`<p>${tr(line)}</p>`).join('')}`
    : `<p>${esc(contextText(item))}</p>`;

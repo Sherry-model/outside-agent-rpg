@@ -1,3 +1,5 @@
+import {briefOnly,original,pageFor} from './sky-pie/archive';
+import {shortfall} from './sky-pie/content';
 import {pendingLetter} from './half-dog/retained';
 import {pushBlock,hasCatPhoto} from './scheduler/integration';
 import {photoNote,photoId} from './push-cat/content';
@@ -37,10 +39,11 @@ export const totalTurn = (life: Life) => life.state.turn + life.mind.instance.tu
 export const readIds = (life: Life) => life.commands.flatMap(c=>c.type==='read'?[c.entryId]:[]);
 export const readingAvailable = (life: Life) => life.state.visited.includes(library.unlockAfterVisited);
 export const daysReading = (life:Life) => hasCommunity(life.contentVersion)&&(life.interlude==='active'||scheduled(life));
-export function newReadingAllowed(life:Life):boolean {
+export function readingPhase(life:Life):boolean {
   const phase=episodeActive(life)?life.mind.instance.phase:life.state.phase;
-  return readingAvailable(life)&&(!episodeActive(life)||daysReading(life))&&phase==='event'&&!pending(life.mind)&&loadPercent(life.mind)<100;
+  return readingAvailable(life)&&(!episodeActive(life)||daysReading(life))&&phase==='event'&&!pending(life.mind);
 }
+export const newReadingAllowed=(life:Life)=>readingPhase(life)&&loadPercent(life.mind)<100;
 export const available = (life: Life) => life.chapter === 'unvisited' && life.state.phase === 'event' && !pending(life.mind) && loadPercent(life.mind) < 100 && life.state.currentEventId === configFor(life.contentVersion).chapterEntry.eventId && life.state.visited.includes(configFor(life.contentVersion).chapterEntry.requiresVisited);
 function add(life: Life, note: NoteTemplate, sourceId: string, semanticKey = note.id) {
   const id = `${note.id}-${life.commands.length}`;
@@ -157,10 +160,18 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if(hasEndings(life.contentVersion)&&life.interlude==='active'&&life.mind.instance.nodeId==='endings_return'&&life.mind.instance.phase==='ending') finishDays(life);
   } else if (command.type === 'read') {
     const entry = readingEntries(life).find(e=>e.id===command.entryId);
-    if (!entry || !readingAvailable(life) || (episodeActive(life)&&!daysReading(life)) || (episodeActive(life)?life.mind.instance.phase:life.state.phase)!=='event' || pending(life.mind)) throw new Error('现在不能打开新的转发。');
-    if (before.mind.instance.context.items.some(i=>i.sourceId===entry.id)) throw new Error('这条内容仍在上下文中，可以直接重看。');
-    if (loadPercent(life.mind)>=100) throw new Error('上下文已满，请先整理。');
-    add(life,{id:`reading-${entry.id}`,text:entry.contextText,weight:entry.weight,tags:[`reading_${entry.id}`],confidence:'LOW',sourceLabel:entry.source},entry.id,`reading:${entry.id}`);
+    if (!entry || !readingPhase(life)) throw new Error('现在不能打开新的转发。');
+    const held=original(life,entry.id),key='reading:'+entry.id;
+    const note:NoteTemplate={id:'reading-'+entry.id,text:entry.contextText,weight:entry.weight,tags:['reading_'+entry.id],confidence:'LOW',sourceLabel:entry.source};
+    if(held&&briefOnly(life,entry.id)){
+      // Replace the brief in place. Keep its pin, position and unique item ID even at full load.
+      held.text=note.text;held.tags=note.tags;held.historyId='life-'+life.commands.length;
+      held.meaning=structuredClone(contentFor(life.contentVersion).semantic!.sources[key]);
+    }else{
+      if(held)throw new Error('这条内容仍在上下文中，可以直接重看。');
+      if(loadPercent(life.mind)>=100||(pageFor(entry.id)&&shortfall(life,entry)))throw new Error('上下文已满，请先整理。');
+      add(life,note,entry.id,key);
+    }
     if(life.schedule?.reading)opened(life.schedule,entry.id);
   } else if (command.type === 'leave-days') {
     if(life.interlude!=='active' || life.mind.instance.phase!=='ending') throw new Error('这几天还没有走完。');
