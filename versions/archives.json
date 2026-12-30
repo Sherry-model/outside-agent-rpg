@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r31",
+      "file": "OUTSIDE-life-0.18-r31-6297cc2.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r31",
+      "gitSource": "6297cc22116946b233f8bbb9d440dfa75fea1db8:OUTSIDE.html",
+      "sha256": "e73d9de78e819409338a67e9233deb2c69869a661d794b48c3e26b8157508556",
+      "label": "0.18 r31 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r31 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/polish-r31-6297cc2.json",
+          "sha256": "f5e104b6280ac50fdad3654bd0374a206d337e192752d17043875ac48b04e7a3",
+          "description": "r31 A69 at the third board meeting",
+          "verifiedOn": "2026-12-30",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/polish/archive-r31.json"
+        }
+      ]
+    },
+    {
       "id": "life-r30",
       "file": "OUTSIDE-life-0.18-r30-8d72ec9.html",
       "contentVersion": "0.18.0",

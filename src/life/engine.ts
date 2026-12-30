@@ -1,3 +1,4 @@
+import {pendingSample} from './rain/rules';
 import {briefOnly,original,pageFor} from './sky-pie/archive';
 import {shortfall} from './sky-pie/content';
 import {pendingLetter} from './half-dog/retained';
@@ -92,6 +93,12 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
   if(replaying){life.commands=[...before.commands];life.mind.history=[...before.mind.history];}
   life.commands.push(structuredClone(recorded));
+  if(recorded.type==='pin-rain-sample'){
+    const sample=pendingSample(life.mind);
+    if(life.contentVersion!=='0.18.0'||life.interlude!=='active'||life.schedule?.active||!sample||sample.pinned||Object.keys(recorded).length!==1)
+      throw new Error('当前不能执行此行动。');
+    for(const item of life.mind.instance.context.items)item.pinned=item===sample;
+  }
   if(recorded.type==='pin-ship-receipt'||recorded.type==='pin-dog-letter'){
     const dog=recorded.type==='pin-dog-letter';
     const line=dog?pendingLetter(life.mind):pendingShipLine(life.mind);
@@ -224,7 +231,7 @@ function settleExhaustion(life:Life) {
 
 function applyStep(story:Story,before:Life,recorded:LifeCommand,replaying=false):Life {
   // Journal one explicit action, then use the normal return and compression boundary.
-  const command:LifeCommand=recorded.type==='pin-ship-receipt'||recorded.type==='pin-dog-letter'?{type:'cognition',command:{type:'continue'}}:recorded;
+  const command:LifeCommand=recorded.type==='pin-rain-sample'||recorded.type==='pin-ship-receipt'||recorded.type==='pin-dog-letter'?{type:'cognition',command:{type:'continue'}}:recorded;
   const life=coreStep(story,before,command,replaying,recorded);
   if(command.type==='keep-cat-photo')return life;
   if(painterReturn(before,life,contentFor(life.contentVersion)))toMain(life);

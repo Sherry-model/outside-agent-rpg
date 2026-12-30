@@ -1,5 +1,7 @@
+import {wage} from '../bookings/copy.json';
+import type {Meaning} from '../../cognition/semantic-types';
 import {letterGist,publicResult} from '../half-dog/retained';
-import {bootReflection,earlierQuestion,afterReply,hasAnswer} from '../boot/account';
+import {bootReflection,earlierQuestion,unansweredGist,hasAnswer} from '../boot/account';
 import {passage} from './passage';
 import {pendingTitle,resultLine} from '../../i18n/polish';
 import type {State} from '../../cognition/types';
@@ -12,6 +14,15 @@ export interface Fragment {id:string; text:string; topic:string; source:'near'|'
 interface Candidate extends Fragment {render():string; facets:string[]; event?:string; isSummary:boolean}
 const clean=(text:string)=>text.replace(/。+；/gu,'；').replace(/。{2,}(?=\s*$)/u,'。');
 const identity=(f:Fragment)=>`${f.source}:${f.id}`;
+// A later answer can share a summary with the earlier question or offer.
+// Omit only the superseded clause from this display, never edit a memory.
+function withoutGist(text:string,body:Meaning|undefined,gist:string){
+  if(!body||body.depth!==0||!text.includes(gist))return;
+  const clauses=body.clauses.filter(c=>c.gist!==gist);
+  if(clauses.length===body.clauses.length||!clauses.length||!clauses.every(c=>text.includes(c.gist)))return;
+  const remaining=text.replace(gist+'；','').replace('；'+gist,'');
+  return {text:remaining,facets:clauses.map(c=>c.facet),render:()=>memoryText(remaining,{...body,clauses})};
+}
 /** Only retained cognition enters selection. Audit provenance and correctness are not inputs. */
 export function retainedAccount(instance:Pick<State['instance'],'context'|'memories'>) {
   const recalled=new Set(instance.context.items.map(i=>i.memoryId).filter(Boolean));
@@ -21,12 +32,16 @@ export function retainedAccount(instance:Pick<State['instance'],'context'|'memor
   const seen=new Set<string>();
   const all=[...memories,...near];
   const answered=all.some(f=>hasAnswer(f.text));
-  const retained=answered?all.flatMap(f=>{
-    if(!earlierQuestion(f.text))return [f];
+  const offer=wage.accepted;
+  const decided=all.some(f=>[offer.wage_collect,offer.wage_leave].some(row=>f.text===row.nearby||f.text.includes(row.gist)));
+  const retained=all.flatMap(f=>{
+    const gist=answered&&earlierQuestion(f.text)?unansweredGist:
+      decided&&(f.text===offer.nearby||f.text.includes(offer.gist))?offer.gist:undefined;
+    if(!gist)return [f];
     const body=f.source==='near'?instance.context.items.find(i=>i.id===f.id)?.meaning:instance.memories.find(m=>m.id===f.id)?.body;
-    const rest=afterReply(f.text,body);
+    const rest=withoutGist(f.text,body,gist);
     return rest?[{...f,...rest}]:[];
-  }):all;
+  });
   const pool=retained.reverse().filter(f=>{const text=f.text.trim();if(!text||seen.has(text))return false;seen.add(text);return true;}).reverse();
   // *_observation is an authored observation facet convention. Only roots actually
   // present in retained clauses may link sibling outcome facets; no source-library lookup.

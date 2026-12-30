@@ -1,3 +1,5 @@
+import {pendingSample} from '../rain/rules';
+import {pin as rainPin} from '../bookings/copy.json';
 import {pendingLetter} from '../half-dog/retained';
 import {pin as letterPin} from '../half-dog/copy.json';
 import type {State} from '../../cognition/types';
@@ -19,7 +21,10 @@ export function shipOpening(node:string,blocks:string[]){
 
 export function receiptActions(state:State){
   const dog=pendingLetter(state);
-  if(!dog&&!pendingShipLine(state))return '';
+  const sample=pendingSample(state);
+  if(!sample&&!dog&&!pendingShipLine(state))return '';
+  if(sample?.pinned)return `<section class="receipt-pin" tabindex="-1"><p>${tr(rainPin.kept)}</p>
+    <button class="primary" data-act="continue">${tr("继续")} ↵</button></section>`;
   const pinned=state.instance.context.items.find(i=>i.pinned);
   let preview='';
   if(pinned){
@@ -39,7 +44,7 @@ export function receiptActions(state:State){
       ${excerpt?`<p>${tr(pin.excerpt,{excerpt})}</p>`:''}</div>
       <p>${tr(pin.swap)}</p>`;
   }
-  return `<section class="receipt-pin" tabindex="-1">${preview}<p>${tr(dog?letterPin.hint:pin.risk)}</p>
+  return `<section class="receipt-pin" tabindex="-1">${preview}<p>${tr(sample?rainPin.hint:dog?letterPin.hint:pin.risk)}</p>
     <div class="pin-actions"><button class="primary" data-act="continue">${tr(pinned?pin.continueOccupied:pin.continueEmpty)} ↵</button>
-    <button class="primary" data-pin-receipt${dog?'="dog"':''}>${tr(dog?(pinned?letterPin.swap:letterPin.keep):(pinned?pin.replace:pin.pin))}</button></div></section>`;
+    <button class="primary" data-pin-receipt${sample?'="rain"':dog?'="dog"':''}>${tr(sample?(pinned?rainPin.replace:rainPin.keep):dog?(pinned?letterPin.swap:letterPin.keep):(pinned?pin.replace:pin.pin))}</button></div></section>`;
 }

@@ -1,3 +1,4 @@
+import {job,wage} from '../life/bookings/copy.json';
 import {mara} from './polish-1219.json';
 import {getLocale,t} from './index';
 import copy from './four-polish.json';
@@ -22,6 +23,9 @@ export function retainedText(line:string){
   return match?wording(match.display,{settlement:wording(copy.mara.settled)}):t(line);
 }
 export function resultLine(line:string,entry?:HistoryEntry){
+  if((entry?.sourceId==='days_wage/wage_collect'&&line===wage.accepted.wage_collect.result)
+    ||(entry?.sourceId==='days_job/job_accept'&&line===job.job_accept.result.at(-1)))
+    return t(line)+' · Compute +'+(entry.changes.resources.Compute??0);
   if(line==='你沿着用过的连接接入画板。')return wording(copy.transition.daily_open_painter);
   const match=copy.mara.rows.find(row=>row.old.zh===line);
   if(!match||!entry||!/^pg_e04_(live|prepared|unprepared)\/pg_e04_(chat|rest|receipt)$/.test(entry.sourceId))
