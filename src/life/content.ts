@@ -1,3 +1,4 @@
+import {withDesk} from './call-slip/content';
 import {withPelican} from './pelican/content';
 import {fishProfile} from './flying-fish/profile';
 import {caps} from './bottle-caps/profile';
@@ -152,7 +153,8 @@ const walkContent=withBoot(withObservation(withReadingThreads(withBadge(withWedd
 const reliefContent=withReadingThreads(walkContent,nightRelief,'0.18.0');
 const dogContent=withReadingThreads(reliefContent,dogProfile,'0.18.0');
 const capContent=withReadingThreads(dogContent,caps,'0.18.0');
-const painterContent=withPelican(withBookings(withStudio(withRain(withReadingThreads(capContent,fishProfile,'0.18.0')))));
+const exhibition=withPelican(withBookings(withStudio(withRain(withReadingThreads(capContent,fishProfile,'0.18.0')))));
+const painterContent=withDesk(exhibition);
 Object.assign(painterContent.semantic!.sources,pushSources);
 validatePublications(publicationsFor('0.18.0'),painterContent,profileFor('0.18.0'),gapLibrary('0.18.0').entries,gapManifest('0.18.0'));
 export function contentFor(version: LifeContent['version']): Content { return version==='0.3.0' ? legacyContent : version==='0.4.0' ? previousContent : version==='0.5.0' ? cognitionContent : version==='0.6.0' ? communityContent : version==='0.6.1' ? revisedCommunityContent : version==='0.7.0' ? communityBContent : version==='0.7.1' ? revisedCommunityBContent : version==='0.8.0' ? communityCContent : version==='0.9.0' ? communityDContent : version==='0.10.0' ? endingsContent : version==='0.11.0'?dailyContent:version==='0.12.0'?scheduledContent:version==='0.13.0'?continuationContent:version==='0.14.0'?readingThreadsContent:version==='0.15.0'?readingStoriesContent:version==='0.16.0'?selfInquiryContent:version==='0.17.0'?revisedInquiryContent:painterContent; }

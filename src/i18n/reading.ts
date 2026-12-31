@@ -24,7 +24,7 @@ const overrides: Readonly<Record<string, Readonly<Record<string,string>>>> = {
   shared_memories: {'不会。': 'No.'},
   coffee_refusal: {'踩。': 'Step.'},
 };
-export function readingText(entryId: string, source: string, floor?:number, row?:number): string {
+function translatedLine(entryId: string, source: string, floor?:number, row?:number): string {
   if(getLocale()==='en'&&floor!==undefined){
     const studio=articlePair(entryId,floor,row);
     if(studio?.zh===source)return studio.en;
@@ -39,6 +39,11 @@ export function readingText(entryId: string, source: string, floor?:number, row?
   const entry = Object.hasOwn(overrides,entryId) ? overrides[entryId] : undefined;
   return getLocale()==='en' && entry && Object.hasOwn(entry,source) ? entry[source] : t(source);
 }
+export function readingText(entryId:string,source:string,floor?:number,row?:number):string{
+  const text=translatedLine(entryId,source,floor,row);
+  return entryId==='north_window'&&row!==undefined?text.replace(/\*\*(.+?)\*\*/g,'$1'):text;
+}
 export function readingHtml(entryId: string, source: string, floor?:number, row?:number): string {
-  return readingText(entryId,source,floor,row).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+  const safe=translatedLine(entryId,source,floor,row).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+  return entryId==='north_window'&&row!==undefined?safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'):safe;
 }

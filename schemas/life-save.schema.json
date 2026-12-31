@@ -104,6 +104,25 @@
                   "type": {
                     "const": "cognition"
                   },
+                  "call": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {"mode": {"const": "light"}},
+                        "required": ["mode"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "mode": {"const": "custom"},
+                          "name": {"type": "string", "minLength": 1, "maxLength": 128}
+                        },
+                        "required": ["mode", "name"],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
                   "command": {
                     "oneOf": [
                       {

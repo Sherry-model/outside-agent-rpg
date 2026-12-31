@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r35",
+      "file": "OUTSIDE-life-0.18-r35-b6e6ce4.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r35",
+      "gitSource": "b6e6ce46f44c3c228c71ded89b281c2907bfff28:OUTSIDE.html",
+      "sha256": "5c73e921f3f4bd6dc2a4e9d3669781aa8298adeb31276766d304477aae7f28bf",
+      "label": "0.18 r35 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r35 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/slip-r35-b6e6ce4.json",
+          "sha256": "3228d0468be01eded3a27440628df54de692d91a2275a78b72b060edb6689d34",
+          "description": "r35 before cataloging the exhibition print",
+          "verifiedOn": "2026-12-31",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/slip/archive-r35.json"
+        }
+      ]
+    },
+    {
       "id": "life-r34",
       "file": "OUTSIDE-life-0.18-r34-8145778.html",
       "contentVersion": "0.18.0",

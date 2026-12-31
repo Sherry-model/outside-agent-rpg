@@ -1,3 +1,4 @@
+import {deposit} from './life/call-slip/rules';
 import {bookingRoutes} from './life/bookings/content';
 import {briefOnly,original} from './life/sky-pie/archive';
 import {photoLink} from './life/push-cat/photo';
@@ -430,10 +431,11 @@ function showCurrent() {
           else if(target.dataset.reading){app.querySelector<HTMLElement>('#reading-title')?.focus({preventScroll:true});app.querySelector('.reading-article')?.scrollIntoView({block:'start',behavior:'instant'});}
         },
       }}:{}),
-      onCommand(command) {
+      getCall:()=>deposit(life)?.call,
+      onCommand(command,call) {
         const direct=command.type==='choose'&&(gapNavigation(life.mind.instance.nodeId,command.choiceId)||command.choiceId==='cat_inspect'||
           (life.schedule?.active?.kind==='soup'&&command.choiceId.endsWith('_guess')));
-        const next=step(story,life,{type:'cognition',command});
+        const next=step(story,life,{type:'cognition',command,...(call?{call}:{})});
         // Both transitions finish before the UI renders or the autosave is written.
         life=direct?step(story,next,{type:'cognition',command:{type:'continue'}}):next;
         state=life.state;

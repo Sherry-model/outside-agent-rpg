@@ -1,3 +1,6 @@
+import {DeskDraft,announce,stub,foldedPaper} from '../life/call-slip/display';
+import {isMessage,type Call} from '../life/call-slip/rules';
+import {days_echo as pickup} from '../life/call-slip/copy.json';
 import {exhibit} from '../life/pelican/content';
 import {ui as birdUI} from '../life/pelican/copy.json';
 import {birdOpening,birdHint,birdPayment,birdResult,handleBird} from '../life/pelican/display';
@@ -61,7 +64,8 @@ interface Host {
   content: Content; state: State; turnOffset: number; episodeTitle?: string; returnLabel?: string;
   reader?: {sources?():PublicRecallSource[]; render():string; onAction(target:HTMLElement):State; afterAction?(target:HTMLElement):void; snapshot():unknown};
   scheduler?:{receipt?():string;continueLabel?():string;render():string;notice():string;onAction(target:HTMLElement):State;snapshot():unknown};
-  onCommand?(command: Exclude<Command,{type:'start'}>): State;
+  getCall?():Call|undefined;
+  onCommand?(command: Exclude<Command,{type:'start'}>,call?:Call): State;
   onChange(state: State): void; exportSave(): unknown; onImport(file: File): Promise<void>;
   onFinish(): void; onRestart(): void;
 }
@@ -86,6 +90,7 @@ export function mount(host?: Host) {
   const rain=new RainView();
   let lastBirdClick:MouseEvent|undefined;
   const draft=new CapDraft();
+  const desk=new DeskDraft();
   function pickCap(side:'left'|'right'){
     draft.side=side;
     render();
@@ -122,7 +127,10 @@ export function mount(host?: Host) {
     catch { status = '请导出备份'; warning = '浏览器无法保存。当前进度仍在本页，请导出 JSON。'; }
   }
   function act(command: Exclude<Command, { type: 'start' }>) {
-    state = host?.onCommand ? host.onCommand(command) : reduce(content, state, command); persist();guide.completed(command);
+    const call=host?.getCall&&content.version==='0.18.0'&&state.instance.nodeId==='days_tickets'
+      &&command.type==='choose'&&isMessage(command.choiceId)?desk.submit(app):undefined;
+    if(call===false)return;
+    state = host?.onCommand ? host.onCommand(command,call) : reduce(content, state, command); persist();guide.completed(command);
     if (command.type === 'recall' && content.semantic) view = 'context';
     if (!['pin','recall','drop','forget'].includes(command.type)) { view = 'terminal'; investment = 0; }
     render();
@@ -151,6 +159,8 @@ export function mount(host?: Host) {
     const node = currentNode(content, state), result = visibleResult();
     if(node.id===cart&&!result)return rain.render(state);
     const period=t(node.period??'一个普通的午后'),episode=t(host?.episodeTitle??'历史独立片段');
+    const service=content.version==='0.18.0'&&!!host?.getCall;
+    const tickets=service&&node.id==='days_tickets',collect=service&&node.id==='days_echo';
     const bird=node.id===exhibit;
     const dog=node.id.startsWith('dog_');
     const fish=node.id.startsWith('fish_');
@@ -164,13 +174,13 @@ export function mount(host?: Host) {
     let controls = '';
     if (result) {
       const heading=node.id==='first_reply_wake'||node.id==='first_reply_online'?'':`<h2 class="resolution-title" tabindex="-1">${tr(receipt?badgeOrder.title:result.title)}</h2>`;
-      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose${receipt?' badge-order':''}">${bird?birdResult(state,result.text):fish?fishLines(result.text):dog?dogResult(state,result.text):receipt?result.text.map(badgeParagraph).join(''):node.id==='walk_test'?walkResult(result.text):node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${relief?reliefReceipt(state):''}${host?.automation?.introduction()??''}${receiptActions(state)||`<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button>`}</section>`;
+      controls = `<section class="resolution ${result.roll?.result ?? ''}"><p class="eyebrow">${tr("已发生 / 结果已保存")}</p>${heading}${result.roll ? `<div class="dice-row"><strong class="dice-value">${result.roll.value}</strong><div>${tr(resultNames[result.roll.result])}<p>${tr("目标 ≤")} ${result.roll.target} · ${tr('余量')} ${result.roll.margin}<br>${tr("Compute 投入")} ${result.roll.investment}</p></div></div>` : ''}<div class="result-prose${receipt?' badge-order':''}">${collect&&result.text[1]===pickup.source?foldedPaper(result.text):bird?birdResult(state,result.text):fish?fishLines(result.text):dog?dogResult(state,result.text):receipt?result.text.map(badgeParagraph).join(''):node.id==='walk_test'?walkResult(result.text):node.id==='empty_cue'?cueResult(result.text):node.id==='home_order'?orderResult(result.text):result.text.map(t => `<p${node.id.startsWith('soup_')?' class="soup-lines"':''}>${tr(t)}</p>`).join('')}</div>${tickets&&state.history.find(h=>h.id===state.instance.pendingId)?.command.type==='choose'?stub(host?.getCall?.()):''}${relief?reliefReceipt(state):''}${host?.automation?.introduction()??''}${receiptActions(state)||`<button class="primary" data-act="continue">${tr(host?.scheduler?.continueLabel?.()??"继续")} ↵</button>`}</section>`;
     } else if (state.instance.phase === 'ending') {
       controls = `<section class="ending-block"><p class="eyebrow">${tr("这一段经历暂时结束")}</p><p class="ending-summary">${tr(node.title)}</p><div class="fragment-actions">${fragmentMemoryLink(state)} ${host ? `<button class="primary" data-act="return-main">${tr(host.returnLabel ?? '回到正式入口')} →</button>` : `<button class="text-button" data-act="restart">${tr("另一个午后 ↻")}</button>`}</div></section>`;
     } else {
       const compressible = !canCompress(state,content);
       const needsInvestment = node.choices.some(c => c.check);
-      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(bird?t(birdUI.space,{space:weight(state)-state.instance.context.capacity+1}):node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section>${node.id==='follow_trial'?`<p class="order-hint">${tr(trial.hint)}</p>`:''}`+(node.id===table?draft.render(state,node.choices):`<div class="choices">${node.choices.map((c, index) => {
+      controls = `${needsInvestment ? investmentControls() : ''}<section data-compression-tools>${host?.automation?.notice()??''}${compressible ? `<details class="compression-box" data-manual-compression ${full?'open':''}><summary>${tr("手动整理上下文")}</summary><p>${tr("钉住的原文留在眼前。其余内容按来源形成摘要，之后可以主动回想。")}</p>${investmentControls()}${checkInfo(content.compression.check)}<button class="primary" data-act="compress">${tr('整理上下文')} · Compute ${investment}</button></details>` : ''}${full ? `<p class="capacity-warning" role="status">${tr(bird?t(birdUI.space,{space:weight(state)-state.instance.context.capacity+1}):node.id==='badge_tray'?tray.full:node.id==='lake_wedding'?wedding.full:node.id==='mara_bell'?bellUI.full:node.choices.some(c=>isCapacityExit(content,c))?'上下文已满。简单退出仍可选择；其他行动需要先整理。':'上下文已满。先整理，才能继续当前事件。')}</p>${node.id.startsWith('first_reply')?'':`<button class="text-button" data-view="context">${tr("先整理近处")}</button>`}` : ''}</section>${node.id==='follow_trial'?`<p class="order-hint">${tr(trial.hint)}</p>`:''}`+(tickets?desk.render():'')+(node.id===table?draft.render(state,node.choices):`<div class="choices">${node.choices.map((c, index) => {
         const reason = choiceBlockers(content,state,c.id,c.check?investment:0)[0]?.reason;
         const advance=!reason&&c.id==='first_reply_accept'?replyAdvance(content,state,c):undefined;
         const depletes=node.id==='lake_wedding'&&!reason&&c.costs?.Compute===state.instance.resources.Compute;
@@ -181,7 +191,7 @@ export function mount(host?: Host) {
     }
     if(bird)return `<div class="event-meta">${esc(period)}</div><div class="event-heading"><h1 id="event-title" tabindex="-1">${tr(node.title)}</h1></div><div class="prose">${result?'':birdOpening()}</div>${controls}`;
     if(node.id===cart)return frozenRain(state)+controls;
-    return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${node.id==='fish_first'?tr(fishFirst.entry):node.id===table?tr(caps.entry):dog?tr(dogTitle):relief?tr(reliefCopy.entry):node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='walk_test'?tr(walk.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${fish?(result?'':fishLines(node.text)):node.id===table&&result?'':dog?(result?'':dogOpening(state,node.text)):relief?(result?'':reliefOpening(node.text)):node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='walk_test'?(result?'':walkOpening(node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
+    return `<div class="event-meta"><span>${esc(period)}</span>${period===episode?'':`<span>${esc(episode)}</span>`}</div><div class="event-heading"><div><p class="eyebrow">${node.id==='fish_first'?tr(fishFirst.entry):node.id===table?tr(caps.entry):dog?tr(dogTitle):relief?tr(reliefCopy.entry):node.id==='lake_wedding'?tr(wedding.entry):node.id==='follow_trial'?tr(trial.entry):node.id==='ship_radio'?tr(shipFirst.entry):node.id==='walk_test'?tr(walk.entry):node.id==='empty_cue'?cueEntry():node.id==='home_order'?orderRequest():'SOME THINGS CAN WAIT'}</p><h1 id="event-title" tabindex="-1">${tr(node.id==='gap_mail'?wording(copy.gap.delivered):node.title)}</h1></div></div><figure class="scene"><canvas id="scene" aria-label="${tr('当前场景的抽象像素画面')}" role="img"></canvas><figcaption>FIELD RECORDING / OUTSIDE</figcaption></figure><div class="prose">${collect?(result?'':announce(host?.getCall?.())):tickets&&result?'':fish?(result?'':fishLines(node.text)):node.id===table&&result?'':dog?(result?'':dogOpening(state,node.text)):relief?(result?'':reliefOpening(node.text)):node.id==='ship_radio'||node.id==='ship_check'?(result?'':shipOpening(node.id,node.text)):node.id==='walk_test'?(result?'':walkOpening(node.text)):node.id==='empty_cue'?(result?'':cueOpening(node.text)):node.id==='home_order'?orderOpening(node.text):opening.map(t => `<p>${tr(t)}</p>`).join('')}</div>${currentNews.map(item => `<aside class="news-arrival"><p class="eyebrow">${tr("自行到来的消息 /")} ${tr(item.sourceLabel)}</p><p>${esc(contextText(item))}</p></aside>`).join('')}${host?.scheduler?.receipt?.()??''}${controls}`;
   }
   function memories() {
     if(content.semantic) return directoryPanel(state,guide.options(state.instance.phase==='event'?currentNode(content,state).choices:[]));
@@ -250,10 +260,11 @@ export function mount(host?: Host) {
     }
     const launch=(event.target as HTMLElement).closest<HTMLElement>('[data-push-cat]');
     if(launch&&host?.playCat){host.playCat(launch,mind=>{state=mind;render()});return;}
-    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-bird],[data-cap],[data-rain],[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-desk],[data-bird],[data-cap],[data-rain],[data-locale],[data-act],[data-view],[data-action],[data-reading],[data-reading-section],[data-bookmark],[data-pilot-choice],[data-pin],[data-recall],[data-invest],'+PANEL_SELECTOR+','+GUIDE_SELECTOR+','+SCHEDULE_SELECTOR+','+AUTO_SELECTOR);
     if (!target || !app.contains(target) || target instanceof HTMLButtonElement && target.disabled) return;
     event.preventDefault();
     try {
+      if(target.dataset.desk){desk.action(target.dataset.desk,app);return;}
       if(target.dataset.bird){handleBird(app,target.dataset.bird);return;}
       if(target.dataset.cap==='left'||target.dataset.cap==='right'){pickCap(target.dataset.cap);return;}
       if(target.dataset.rain){moveCart(target.dataset.rain);return;}
@@ -293,6 +304,9 @@ export function mount(host?: Host) {
     } catch (error) { if(app.querySelector<HTMLDialogElement>('#pilot-modal')?.open)saves('',error);else message((error as Error).message); }
   }, {signal:controller.signal});
   app.addEventListener('change',event=>{const input=event.target as HTMLInputElement;if(input.matches('[data-merge-memory]'))guide.select(input,app);},{signal:controller.signal});
+  app.addEventListener('input',event=>{
+    if(event.target instanceof HTMLTextAreaElement&&event.target.id==='desk-name')desk.input(event.target);
+  },{signal:controller.signal});
   const searchMemory=(event:Event)=>{if(event instanceof InputEvent&&event.isComposing)return;const input=event.target as HTMLInputElement;if(input.matches('[data-memory-search]'))guide.search(input,render,app);};
   app.addEventListener('input',searchMemory,{signal:controller.signal});
   app.addEventListener('compositionend',searchMemory,{signal:controller.signal});
@@ -334,7 +348,9 @@ export function mount(host?: Host) {
     // Closing an attachment leaves focus on its summary or the first available choice.
     const exhibitKey=view==='terminal'&&state.instance.nodeId===exhibit&&state.instance.phase==='event'
       &&/^[1-4]$/.test(event.key)&&target.matches('.bird-file > summary,button[data-pilot-choice]');
-    if (!returnKey && !exhibitKey && target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
+    const deskKey=view==='terminal'&&state.instance.nodeId==='days_tickets'&&state.instance.phase==='event'
+      &&/^[12]$/.test(event.key)&&target.matches('button[data-desk],button[data-pilot-choice]');
+    if (!returnKey && !exhibitKey && !deskKey && target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
     if (event.key.toLowerCase() === 'f') { event.preventDefault(); void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => message('此浏览器未允许全屏。')); }
     if (view !== 'terminal') return;
     try {
@@ -358,6 +374,10 @@ export function mount(host?: Host) {
       text:app.querySelector<HTMLElement>('.prose')?.innerText,
       paid:birdPayment(state),images:[...app.querySelectorAll('.pelican-print')].map(svg=>svg.getAttribute('aria-label')),
     }}:{}),
+    ...(view==='terminal'&&host?.getCall&&['days_tickets','days_echo'].includes(state.instance.nodeId)?{
+      counter:app.querySelector<HTMLElement>('.desk-stub,.desk-call,.desk-paper')?.innerText,
+      call:state.instance.nodeId==='days_echo'?app.querySelector<HTMLElement>('.prose')?.innerText:undefined,
+    }:{}),
     pending: displayResolution(visibleResult()) ?? null, investment, crt, saveStatus: t(status),
   });
   window.advanceTime = (_ms: number) => {};

@@ -1,3 +1,5 @@
+import {validateCall} from './call-slip/rules';
+import {handOver} from './call-slip/content';
 import {observeCaps,table} from './bottle-caps/profile';
 import {pendingSample} from './rain/rules';
 import {briefOnly,original,pageFor} from './sky-pie/archive';
@@ -89,6 +91,7 @@ export function createLife(story: Story, seed: number, baseline: JourneySave | n
   return life;
 }
 function coreStep(story: Story, before: Life, command: LifeCommand, replaying:boolean, recorded: LifeCommand): Life {
+  validateCall(before,recorded);
   story = storyForLife(story,before.contentVersion);
   if (before.commands.length >= (before.schedule?4096:500)) throw new Error('本原型记录已达上限，请导出本局。');
   const life = structuredClone(replaying?{...before,commands:[],mind:{...before.mind,history:[]}}:before);
@@ -148,6 +151,7 @@ function coreStep(story: Story, before: Life, command: LifeCommand, replaying:bo
     if (!episodeActive(life) && command.command.type === 'continue' && !pending(life.mind)) throw new Error('没有待确认的整理结果。');
     const rent=command.command.type==='choose'&&command.command.choiceId==='rain_rent';
     let content=routedContent(life.contentVersion,life.mind);
+    if(command.command.type==='choose')content=handOver(content,before,command.command.choiceId);
     if(command.command.type==='choose'&&life.mind.instance.nodeId===table){
       if(Object.keys(command.command).length!==3)throw Error('没有这项选择。');
       content=observeCaps(content,life.seed,command.command.choiceId);
