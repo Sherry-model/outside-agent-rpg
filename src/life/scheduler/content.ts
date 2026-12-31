@@ -70,6 +70,10 @@ painterManifest.encounters.push({
   id:'lake_wedding',nodeId:'lake_wedding',sourceIds:['ADD-024','WORLD_EVENT_009'],role:'daily',
   weight:1,entryWeight:1,phases:['settled','open'],channels:['public'],
 });
+painterManifest.encounters.push({
+  afterNodes:['days_revision'],id:'pelican_credit',nodeId:'pelican_credit',sourceIds:['AIANE-E02','AIANE-F03','story_news_model_naming'],
+  role:'daily',weight:1,entryWeight:1,phases:['arrival'],channels:['public'],
+});
 export const manifestFor=(version:Life['contentVersion'])=>version==='0.18.0'?painterManifest:version==='0.14.0'?readingManifest:version==='0.15.0'?readingStoriesManifest:version==='0.16.0'?selfInquiryManifest:version==='0.17.0'?revisedInquiryManifest:manifest;
 export function withScheduler(base:Content):Content {
   const c=structuredClone(base);c.version='0.12.0';

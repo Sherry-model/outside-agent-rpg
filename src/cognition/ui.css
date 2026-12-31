@@ -171,3 +171,20 @@
 .fish-card{margin:1.25rem .15rem;padding:.9rem 1rem;background:#24332f;border-left:3px solid #9cbeae}
 .fish-card small{color:#b2cfc2;line-height:1.45}
 .cognition .fish-card p{margin:.5rem 0 0}
+
+.bird-art{margin:1.3rem auto;max-width:420px}
+.pelican-print{width:100%;display:block;margin:.5rem auto}
+.bird-art figcaption{font-size:.92rem;line-height:1.55;color:#dadfca}
+.bird-slips{display:grid;grid-template-columns:2fr 3fr;gap:.5rem}
+.bird-slips section,.bird-plate,.bird-badge{background:#efe3c5;color:#33362c;border-top:3px solid #ca955c;padding:.75rem;overflow-wrap:anywhere}
+.bird-art .bird-plate{color:#33362c}
+.cognition .bird-slips p,.cognition .bird-plate p,.bird-slips b{font-size:.9rem;line-height:1.5;margin:.35rem 0;color:inherit}
+.bird-plate p:first-child{font-weight:bold}
+.bird-file{border-block-start:1px solid #485348;padding:.7rem 0;overflow-wrap:anywhere}
+.bird-file summary{cursor:pointer;color:#e9bc81;padding:.45rem 0}
+.bird-file:not([open])>summary span+span,.bird-file[open]>summary span:first-child,.bird-error summary{display:none}
+.bird-guide{color:#a6e0d4;text-decoration:underline;font:inherit;background:none;border:none;padding:0}
+.bird-error{border-inline-start:3px solid #d68360;padding:.5rem .9rem}
+.bird-error strong{display:block;color:#ffc694;margin-bottom:.4rem}
+.bird-badge del{text-decoration:line-through 2px #b34330;margin-right:.5rem}
+@media(max-width:480px){.bird-slips{grid-template-columns:1fr}.bird-slips section{padding:.45rem .75rem}}

@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r34",
+      "file": "OUTSIDE-life-0.18-r34-8145778.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r34",
+      "gitSource": "814577804556676ccc306bd2eb4359fcd073e25a:OUTSIDE.html",
+      "sha256": "6d6519084647a94766bb316ad6019d7d3e9ab5c699aa3915d3dcb807ac81b6bc",
+      "label": "0.18 r34 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r34 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/pelican-r34-8145778.json",
+          "sha256": "1e206790aea883205bfda353988356d21c42c02fef733befa3c5ca0efa93d775",
+          "description": "r34 at the first Flying Fish viewing",
+          "verifiedOn": "2026-12-31",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/bird/archive-r34.json"
+        }
+      ]
+    },
+    {
       "id": "life-r33",
       "file": "OUTSIDE-life-0.18-r33-7bff394.html",
       "contentVersion": "0.18.0",
