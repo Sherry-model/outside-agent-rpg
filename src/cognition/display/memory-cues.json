@@ -2363,16 +2363,16 @@
     "facet": "days_tickets_note_0",
     "gist": "蓝色续存票只管夜间托管",
     "cue": {
-      "zh-CN": "边界与访问",
-      "en": "Boundaries and access"
+      "zh-CN": "服务台的凭条",
+      "en": "Service desk slips"
     }
   },
   {
     "facet": "days_tickets_note_1",
     "gist": "灰色回声签找回公共留言，不要求正式登记",
     "cue": {
-      "zh-CN": "边界与访问",
-      "en": "Boundaries and access"
+      "zh-CN": "服务台的凭条",
+      "en": "Service desk slips"
     }
   },
   {

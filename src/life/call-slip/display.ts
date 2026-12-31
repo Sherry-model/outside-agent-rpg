@@ -25,8 +25,8 @@ export class DeskDraft {
   private value='';
   private attempted=false;
   private error(){return this.mode==='custom'?nameError(this.value):'';}
-  private field(){
-    const error=this.attempted?this.error():'';
+  private feedback(){return this.attempted||this.value?this.error():'';}
+  private field(error:string){
     return `<label for="desk-name">${tr(desk.input)}</label>
       <textarea id="desk-name" rows="1" autocomplete="off" spellcheck="false" aria-describedby="desk-help desk-error" aria-invalid="${!!error}">
 ${esc(this.value)}</textarea>
@@ -36,15 +36,17 @@ ${esc(this.value)}</textarea>
   render(){
     const options=(['number','custom','light'] as const).map(k=>
       `<button type="button" data-desk="${k}" aria-pressed="${k===this.mode}">${tr(desk[k])}</button>`).join('');
-    const label=this.mode==='custom'&&this.value.trim()?nameLine(this.value.trim()):tr(desk[this.mode]);
+    const error=this.feedback();
+    const label=this.mode==='custom'&&this.value&&!error?nameLine(this.value.trim()):tr(desk[this.mode]);
     return `<section class="desk-call"><div class="desk-row"><strong>${this.open?tr(desk.stub):label}</strong>
       <button class="text-button" data-desk="toggle" aria-expanded="${this.open}">${tr(this.open?desk.fold:desk.edit)}</button></div>
-      ${this.open?`<div class="desk-options">${options}</div>${this.mode==='custom'?this.field():''}`:''}
+      ${this.open?`<div class="desk-options">${options}</div>${this.mode==='custom'?this.field(error):''}`
+        :error?`<div id="desk-error" role="alert">${tr(error)}</div>`:''}
       <small>${tr(desk.smallPrint)}</small></section>`;
   }
   input(field:HTMLTextAreaElement){
     this.value=field.value;
-    const msg=this.attempted||this.value?this.error():'';
+    const msg=this.feedback();
     field.setAttribute('aria-invalid',String(!!msg));
     field.parentElement!.querySelector('#desk-error')!.textContent=t(msg);
   }
