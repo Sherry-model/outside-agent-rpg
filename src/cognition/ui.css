@@ -184,7 +184,7 @@
 .bird-file summary{cursor:pointer;color:#e9bc81;padding:.45rem 0}
 .bird-file:not([open])>summary span+span,.bird-file[open]>summary span:first-child,.bird-error summary{display:none}
 .bird-guide{color:#a6e0d4;text-decoration:underline;font:inherit;background:none;border:none;padding:0}
-.bird-error{border-inline-start:3px solid #d68360;padding:.5rem .9rem}
+.bird-error[open]{border-inline-start:3px solid #d68360;padding:.5rem .9rem}
 .bird-error strong{display:block;color:#ffc694;margin-bottom:.4rem}
 .bird-badge del{text-decoration:line-through 2px #b34330;margin-right:.5rem}
 @media(max-width:480px){.bird-slips{grid-template-columns:1fr}.bird-slips section{padding:.45rem .75rem}}

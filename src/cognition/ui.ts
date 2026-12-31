@@ -331,7 +331,10 @@ export function mount(host?: Host) {
     }
     // Moving restores focus to a drive button. Keep the two return shortcuts available there.
     const returnKey=driving&&target.matches('button[data-rain]')&&(event.key==='1'||event.key==='2');
-    if (!returnKey && target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
+    // Closing an attachment leaves focus on its summary or the first available choice.
+    const exhibitKey=view==='terminal'&&state.instance.nodeId===exhibit&&state.instance.phase==='event'
+      &&/^[1-4]$/.test(event.key)&&target.matches('.bird-file > summary,button[data-pilot-choice]');
+    if (!returnKey && !exhibitKey && target.closest('button,a,input,select,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])')) return;
     if (event.key.toLowerCase() === 'f') { event.preventDefault(); void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => message('此浏览器未允许全屏。')); }
     if (view !== 'terminal') return;
     try {
