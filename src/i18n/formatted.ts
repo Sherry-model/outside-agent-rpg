@@ -1,8 +1,11 @@
+import {ui as fishUI} from '../life/flying-fish/copy.json';
 // Current runtime emits these already-formatted Chinese messages into saves/UI state.
 // Recognize only their complete, unchanged formats. Unknown formats remain Chinese.
 type Translate = (source: string, values?: Readonly<Record<string, string | number>>) => string;
 export function formattedText(source: string, translate: Translate): string | undefined {
-  let match = /^留下了 (\d+) 段摘要。目录仍占据一点近处，回想时再装入正文。$/.exec(source);
+  let match = /^近处还需腾出 (\d+) 点 Context。也可以直接道别。$/.exec(source);
+  if (match) return translate(fishUI.space,{space:match[1]});
+  match = /^留下了 (\d+) 段摘要。目录仍占据一点近处，回想时再装入正文。$/.exec(source);
   if (match) return translate('留下了 {count} 段摘要。目录仍占据一点近处，回想时再装入正文。', {count:match[1]});
   match = /^已恢复 (0\.[3-8]\.[01]) 旧局 · 新局体验社区往返$/.exec(source);
   if (match) return translate('已恢复 {version} 旧局 · 新局体验社区往返', {version:match[1]});

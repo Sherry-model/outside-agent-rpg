@@ -1,3 +1,4 @@
+import {ui as fishUI} from '../life/flying-fish/copy.json';
 import {wage} from '../life/bookings/copy.json';
 import {cart,sampleShort} from '../life/rain/rules';
 import {returns as rainReturn} from '../life/rain/copy.json';
@@ -26,10 +27,15 @@ export function choiceBlockers(content:Content,s:State,id:string,investment=0):C
   if(s.instance.phase!=='event') issues.push({kind:'phase',reason:'请先读完当前结果。'});
   const used=directoryWeight(s.instance)+s.instance.context.items.reduce((n,i)=>n+i.weight,0);
   const choice=content.nodes.find(n=>n.id===s.instance.nodeId)?.choices.find(c=>c.id===id);
-  if(used>=s.instance.context.capacity&&!isCapacityExit(content,choice)) issues.push({kind:'capacity',reason:'上下文已满，先整理一次。'});
+  if(used>=s.instance.context.capacity&&!isCapacityExit(content,choice)&&choice?.id!=='fish_ask_action') issues.push({kind:'capacity',reason:'上下文已满，先整理一次。'});
   if(s.instance.nodeId===cart&&choice&&!choice.capacityExempt&&used<s.instance.context.capacity){
     const missing=sampleShort(used,s.instance.context.capacity);
     if(missing)issues.push({kind:'capacity',reason:missing===1?rainReturn.shortOne:rainReturn.short.replace('{missing}',String(missing))});
+  }
+  if(id==='fish_ask_action'&&choice){
+    const need=(choice.outcome?.inject??[]).reduce((n,item)=>n+item.weight,0);
+    const missing=used+need-s.instance.context.capacity;
+    if(missing>0)issues.push({kind:'capacity',reason:fishUI.space.replace('{space}',String(missing))});
   }
   const space=replySpace(content,choice,used,s.instance.context.capacity);
   if(space?.missing&&used<s.instance.context.capacity)issues.push({kind:'capacity',reason:ui.load.replace('{weight}',String(space.weight)).replace('{missing}',String(space.missing))});

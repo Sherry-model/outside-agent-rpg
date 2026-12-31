@@ -1,6 +1,27 @@
 {
   "archives": [
     {
+      "id": "life-r33",
+      "file": "OUTSIDE-life-0.18-r33-7bff394.html",
+      "contentVersion": "0.18.0",
+      "saveVersion": 2,
+      "compatibilityId": "outside-life-0.18-r33",
+      "gitSource": "7bff394f7c7016727d0ec6008a56170ac6eb8118:OUTSIDE.html",
+      "sha256": "abd14e3b3e008be8d6bc5c642973ff726c0f7215b7ad2df058f3e0914786bbba",
+      "label": "0.18 r33 验收候选（旧 v2 存档）",
+      "limitations": "用于恢复 r33 候选存档。",
+      "verifiedSamples": [
+        {
+          "sample": "tests/fixtures/fish-r33-7bff394.json",
+          "sha256": "d47eac1bae4a213bd819a54f35d6f7ce959d141b73c9fd62e6e8cfc623d2a593",
+          "description": "r33 before selecting a bottle cap",
+          "verifiedOn": "2026-12-31",
+          "verification": "Frozen HTML import and export, identical Life and outer state",
+          "evidence": "output/fish/archive-r33.json"
+        }
+      ]
+    },
+    {
       "id": "life-r32",
       "file": "OUTSIDE-life-0.18-r32-7386205.html",
       "contentVersion": "0.18.0",

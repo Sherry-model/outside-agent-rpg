@@ -111,6 +111,10 @@ export function choiceHelp(content:Content,s:State,c:Choice,investment:number,gu
   }
   if(c.id==='mara_bell_model'&&issues.some(i=>i.kind==='minimum'))
     return `<aside class="choice-help"><p>${tr(bellUI.short,{available:s.instance.resources.Compute})}</p></aside>`;
+  if(c.id==='fish_ask_action'){
+    const shortage=issues.find(i=>i.kind==='capacity');
+    if(shortage)return '<aside class="choice-help"><p>'+tr(shortage.reason)+'</p></aside>';
+  }
   const reserved=c.id.startsWith('first_reply_')&&replySpace(content,c,usedContext(s),s.instance.context.capacity);
   if(reserved){
     // Suspension is the first option and needs more room than either online choice.

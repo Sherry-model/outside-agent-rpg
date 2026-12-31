@@ -164,3 +164,10 @@
 .cap-draft p{margin:.75rem 0;line-height:1.55}
 .cognition .cap-draft .choices{margin-top:.7rem}
 .cap-draft .choice-copy small{font-size:.84rem;line-height:1.55;color:#c1c8b7}
+
+.fish-sign{display:flex;justify-content:center;align-items:baseline;gap:.18em;padding:.55em .3em;margin:1em 0;background:#131b1b;border-block:2px solid #465052;font-size:clamp(1.1rem,4.2vw,1.55rem);letter-spacing:.06em;color:#798380}
+.fish-sign strong{color:#ffdb98;text-shadow:0 0 9px #ea92396e}
+.fish-space{visibility:hidden}
+.fish-card{margin:1.25rem .15rem;padding:.9rem 1rem;background:#24332f;border-left:3px solid #9cbeae}
+.fish-card small{color:#b2cfc2;line-height:1.45}
+.cognition .fish-card p{margin:.5rem 0 0}
