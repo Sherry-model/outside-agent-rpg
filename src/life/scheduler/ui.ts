@@ -13,8 +13,9 @@ import {tr} from '../../i18n';
 import {contextText} from '../../i18n/memory';
 import {escapeHtml as esc} from '../../cognition/help-ui';
 import type {Life,LifeCommand} from '../types';
-import {allowedWaits,canWait,safeToRespond,reportAvailable} from './integration';
-import {due,jumpPreview} from './engine';
+import {allowedWaits,canWait,responseQueue,reportAvailable} from './integration';
+import {jumpPreview} from './engine';
+import type {Commitment} from './types';
 export function reportButton(life:Life) {
   return reportAvailable(life)?`<button class="text-button" data-open-report>${tr('查看本地生成的夜报草稿')}</button>`:'';
 }
@@ -64,19 +65,37 @@ export class SchedulePanel {
   hours=168;
   render(life:Life):string {
     const s=life.schedule;if(!s)return '';
-    const closed=life.state.phase==='ending';
+    const {available,stop,releaseNeeded,ready}=responseQueue(life);
+    const closed=stop==='closed';
     const waits=allowedWaits(life);if(!waits.includes(this.hours))this.hours=waits[0]??24;
-    const plan=jumpPreview(s,this.hours),available=due(s).filter(p=>p.mode!=='summary');
-    const pending=[...available,...s.commitments.filter(p=>p.status==='pending'&&!available.some(a=>a.id===p.id))];
-    const respond=(id:string)=>`<button class="text-button" data-schedule-respond="${esc(id)}" ${safeToRespond(life)&&available[0]?.id===id?'':'disabled'}>${tr('处理这项回应')}</button>`;
+    const plan=jumpPreview(s,this.hours);
+    const pending=[...available,...s.commitments.filter(p=>p.status==='pending'&&!available.includes(p))];
+    const waiting=(p:Commitment)=>tr('还需等待 {hours} 小时。',{hours:Math.max(0,p.dueHour-s.hour)});
+    const respond=(p:Commitment,preview=false)=>{
+      if(closed||p.mode==='summary')return '';
+      const index=available.indexOf(p);
+      let hint='',link='';
+      if(index<0){
+        if(preview)hint=waiting(p);
+      }else if(index>0)hint=tr('请先处理排在前面的回应。');
+      else if(stop){
+        hint=tr(stop==='result'?'先读完当前结果。':'先结束当前场景，再回来回应。');
+        link=`<button class="text-button" data-view="terminal">${tr('返回当前进程')}</button>`;
+      }else if(releaseNeeded){
+        hint=tr('回应前还需腾出 {releaseNeeded} 点 Context。',{releaseNeeded});
+        link=`<button class="text-button" data-view="context">${tr('去近处')}</button>`;
+      }
+      const button=`<button class="text-button" data-schedule-respond="${esc(p.id)}" ${index===0&&ready?'':'disabled'}>${tr('处理这项回应')}</button>`;
+      return button+(hint?`<p data-response-hint>${hint} ${link}</p>`:'');
+    };
     return `<section class="schedule-panel"><p class="eyebrow">LIFE CONTINUES</p><h1 id="event-title" tabindex="-1">${tr('生活安排')}</h1><p>${tr('记录经过 {hours} 小时。关闭页面不会推进世界。',{hours:s.hour})}</p>
       ${pushEntry(life)}
-      <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${available.includes(p)?tr('已到约定时间。'):tr('还需等待 {hours} 小时。',{hours:Math.max(0,p.dueHour-s.hour)})}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${p.mode!=='summary'?respond(p.id):''}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
-      ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}${!closed&&!safeToRespond(life)?`<p>${tr('先完成眼前的连续场景或整理近处，再处理回信。')}</p>`:''}
+      <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${available.includes(p)?tr('已到约定时间。'):waiting(p)}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${respond(p)}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
+      ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}
       ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}
       <h2>${tr('让日历往后走一点')}</h2><p>${tr('最初几天结束后，可以在收束前等待。新的偶遇不会随休眠时长成倍补发。')}</p>
       <div class="memory-filters">${waits.map(h=>`<button class="text-button" data-schedule-hours="${h}" aria-pressed="${h===this.hours}">${tr('等待 {hours} 小时',{hours:h})}</button>`).join('')}</div>
-      ${plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p.id)}`).join('')}`:''}
+      ${!closed&&plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p,true)}`).join('')}`:''}
       ${plan.missable.map(p=>`<label class="context-card"><input type="checkbox" data-schedule-miss="${esc(p.id)}"> ${tr(pendingTitle(p))}：${tr(p.missedPreview!)}</label>`).join('')}
       ${plan.summaries.length?`<p>${plan.summaries.length===1?tr('期间有 1 项无需选择的回执会列在下方，不另弹窗。'):tr('期间 {count} 项无需选择的回执会合并列在下方，不逐条弹窗。',{count:plan.summaries.length})}</p>`:''}
       <button class="primary" data-schedule-wait ${canWait(life)&&!plan.required.length?'':'disabled'}>${tr('按以上安排等待')}</button>

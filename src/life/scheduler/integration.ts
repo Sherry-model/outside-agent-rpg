@@ -31,9 +31,16 @@ function responseSpace(life:Life,first:ReturnType<typeof due>[number]|undefined)
   const entrySpace=first?.entryWeight===undefined?0:load+first.entryWeight-capacity;
   return Math.max(0,load-99,readingSpace,entrySpace);
 }
+// The wait preview can cross deadlines that have not arrived yet. Only the
+// head of today's queue can be blocked by the current scene or Context.
+export function responseQueue(life:Life){
+  const available=life.schedule?due(life.schedule).filter(p=>p.mode!=='summary'):[];
+  const stop=!life.schedule||life.state.phase==='ending'?'closed' as const:sceneBlock(life);
+  const releaseNeeded=stop?0:responseSpace(life,available[0]);
+  return {available,stop,releaseNeeded,ready:!stop&&!releaseNeeded};
+}
 export function safeToRespond(life:Life) {
-  if(!life.schedule||life.state.phase==='ending'||sceneBlock(life))return false;
-  return responseSpace(life,due(life.schedule).find(p=>p.mode!=='summary'))===0;
+  return responseQueue(life).ready;
 }
 export function canWait(life:Life) {return safeToRespond(life)&&life.interlude==='complete';}
 export function allowedWaits(life:Life):number[] {

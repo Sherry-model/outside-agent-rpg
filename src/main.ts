@@ -279,7 +279,7 @@ app.addEventListener('click',event=>{
       if(cognitionCommand.type==='recall')guide.focusMemory(app,life.mind,cognitionCommand.memoryId);
     }
     else if(target.dataset.cogInvest!==undefined) {investment=Number(target.dataset.cogInvest);render();app.querySelector<HTMLDetailsElement>('[data-manual-compression]')?.setAttribute('open','');}
-    else if(target.dataset.view) { view=target.dataset.view as View; render(); }
+    else if(target.dataset.view) { view=target.dataset.view as View; render(); if(target.closest('[data-response-hint]'))focusReadingStart(app); }
     else if(target.dataset.readingSection) {
       const section=target.dataset.readingSection;
       if(section!=="all"&&!library.sections.some(s=>s.id===section)) return;

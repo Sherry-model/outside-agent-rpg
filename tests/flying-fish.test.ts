@@ -5,7 +5,8 @@ import {baseStory,nextCommand} from './helpers/scheduler';
 import {createLife,newReadingAllowed,step} from '../src/life/engine';
 import type {Life,LifeCommand} from '../src/life/types';
 import {createSave,parseSave,SaveError} from '../src/life/saves';
-import {canWait,readingWindow} from '../src/life/scheduler/integration';
+import {SchedulePanel} from '../src/life/scheduler/ui';
+import {canWait,readingWindow,safeToRespond,responseQueue} from '../src/life/scheduler/integration';
 import {manifestFor} from '../src/life/scheduler/content';
 import {windowDecision} from '../src/life/scheduler/engine';
 import {contentFor} from '../src/life/content';
@@ -147,4 +148,62 @@ test('controlled public capacity, exact space for asking, free exits and transla
 test('r33 is isolated from this ruleset',()=>{
   const raw=readFileSync('tests/fixtures/fish-r33-7bff394.json','utf8');
   assert.throws(()=>parseSave(raw,baseStory),e=>e instanceof SaveError&&e.kind==='incompatible');
+});
+
+// Controlled deadlines put the same offer in both the inbox and the wait preview.
+test('reply cards and wait previews agree on time, available space and the first actionable promise',()=>{
+  const l=home('ask'),s=l.schedule!,panel=new SchedulePanel();
+  const p=s.commitments.find(c=>c.id==='fish_ask')!;
+  p.deadlineHours=72;p.deadlineHour=p.createdHour+72;
+  const i=l.mind.instance,load=weight(l.mind);
+  i.context.capacity=load+1;
+  const html=()=>panel.render(l);
+  const count=(text:string)=>html().split(text).length-1;
+  assert.equal(count('data-schedule-respond="fish_ask" disabled'),2);
+  assert.equal(count('去近处'),0);
+  assert.equal(count('还需等待 '+(p.dueHour-s.hour)+' 小时。'),2);
+  assert.match(html(),/data-schedule-wait disabled/);
+  s.hour=p.dueHour;
+  assert(!safeToRespond(l));assert.equal(responseQueue(l).releaseNeeded,1);
+  assert.throws(()=>act(l,{type:'respond',promiseId:p.id}));
+  assert.equal(count('回应前还需腾出 1 点 Context。'),2);
+  assert.equal(count('去近处'),2);
+  assert.equal(count('先完成眼前的连续场景或整理近处'),0);
+  try{
+    setLocale('en');assert.equal(count('Free 1 more Context before you respond.'),2);
+    assert.equal(count('Go to Nearby'),2);
+  }finally{setLocale('zh-CN');}
+  i.context.capacity=load+2;
+  assert(safeToRespond(l));assert.equal(count('data-response-hint'),0);
+  assert.equal(count('data-schedule-respond="fish_ask" disabled'),0);
+  assert.equal(act(l,{type:'respond',promiseId:p.id}).mind.instance.nodeId,p.id);
+  // The auto delivery brings the extra card. A non-reading response uses its own entry weight.
+  p.eventId=p.fallbackEventId='fish_auto';i.context.capacity=load;
+  assert.equal(count('回应前还需腾出 3 点 Context。'),2);
+  delete p.readingThread;p.entryWeight=4;
+  assert.equal(count('回应前还需腾出 4 点 Context。'),2);
+  i.context.capacity=load+4;assert(safeToRespond(l));assert.equal(count('data-response-hint'),0);
+});
+
+test('queued, scene, result and closed replies never borrow the capacity hint',()=>{
+  const l=home('ask'),s=l.schedule!,p=s.commitments.find(c=>c.id==='fish_ask')!;
+  s.hour=p.dueHour;l.mind.instance.context.capacity=weight(l.mind);
+  const panel=new SchedulePanel(),html=()=>panel.render(l);
+  const count=(text:string)=>html().split(text).length-1;
+  s.commitments.push({...p,id:'later',sequence:p.sequence+1},
+    {...p,id:'receipt',mode:'summary',sequence:0},
+    {...p,id:'earlier',mode:'missable',deadlineHours:25,deadlineHour:s.hour+1,missedPreview:'preview'});
+  assert.equal(responseQueue(l).available[0].id,'earlier');
+  assert.equal(count('data-schedule-respond="receipt"'),0);
+  assert.equal(count('data-schedule-miss="earlier"'),1);
+  assert.equal(count('请先处理排在前面的回应。'),2);assert.equal(count('去近处'),1);
+  s.active={id:'a',kind:'encounter',role:'daily',resume:{driver:'idle',nodeId:'mainline',phase:'event',pendingId:null}};
+  assert.equal(count('先结束当前场景，再回来回应。'),1);assert.equal(count('去近处'),0);
+  l.mind.instance.phase='resolution';
+  assert.match(html(),/先读完当前结果。.*data-view="terminal"/);
+  assert.equal(count('去近处'),0);
+  l.state.phase='ending';assert.equal(count('data-schedule-respond'),0);
+  assert.equal(count('data-response-hint'),0);assert.match(html(),/本次记录已经收束/);
+  s.commitments=[];l.state.phase='event';
+  assert.equal(count('data-response-hint'),0);assert.doesNotMatch(html(),/先完成眼前的连续场景或整理近处/);
 });

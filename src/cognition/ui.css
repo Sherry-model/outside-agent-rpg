@@ -206,3 +206,4 @@
 .desk-stub small,.desk-row button{flex-shrink:0}
 .desk-lamp{display:block;width:1.25rem;height:1.25rem;border-radius:50%;border:4px double #494f42;background:#778074}
 .cognition .desk-paper p{white-space:pre-line;margin:.25rem 0 .85rem;color:inherit}
+.scene.cap-scene canvas{aspect-ratio:320/86;object-fit:contain}

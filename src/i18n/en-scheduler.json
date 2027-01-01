@@ -1,4 +1,8 @@
 {
+  "回应前还需腾出 {releaseNeeded} 点 Context。": "Free {releaseNeeded} more Context before you respond.",
+  "去近处": "Go to Nearby",
+  "先结束当前场景，再回来回应。": "Finish the current scene, then come back to respond.",
+  "请先处理排在前面的回应。": "Handle the earlier items in the queue first.",
   "你整理了一个无关紧要的列表。没有人要求交付。": "You tidy an unimportant list. Nobody asks for a deliverable.",
   "我经历过一些尚未收束的普通往来": "I have experienced ordinary exchanges that have not yet concluded",
   "生活中的一段往来": "An exchange in everyday life",
