@@ -88,22 +88,26 @@ export class SchedulePanel {
       const button=`<button class="text-button" data-schedule-respond="${esc(p.id)}" ${index===0&&ready?'':'disabled'}>${tr('处理这项回应')}</button>`;
       return button+(hint?`<p data-response-hint>${hint} ${link}</p>`:'');
     };
-    return `<section class="schedule-panel"><p class="eyebrow">LIFE CONTINUES</p><h1 id="event-title" tabindex="-1">${tr('生活安排')}</h1><p>${tr('记录经过 {hours} 小时。关闭页面不会推进世界。',{hours:s.hour})}</p>
-      ${pushEntry(life)}
-      <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3><p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${available.includes(p)?tr('已到约定时间。'):waiting(p)}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${respond(p)}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
-      ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}
-      ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}
+    const details=(p:Commitment)=>closed?'':`<p>${tr(p.mode==='summary'?'到期后会收到回执，无需选择。':p.mode==='missable'?'可以错过；跨过期限前会请你确认后果。':'这项需要你本人决定，不能被休眠跳过。')}</p><p>${available.includes(p)?tr('已到约定时间。'):waiting(p)}${p.deadlineHour!==undefined?' '+tr('距离回应期限 {hours} 小时。',{hours:Math.max(0,p.deadlineHour-s.hour)}):''}</p>${p.deferredHours?`<p>${tr('连续场景使回应延后了 {hours} 小时；窗口仍为你保留。',{hours:p.deferredHours})}</p>`:''}${respond(p)}`;
+    const calendar=closed?'':`
       <h2>${tr('让日历往后走一点')}</h2><p>${tr('最初几天结束后，可以在收束前等待。新的偶遇不会随休眠时长成倍补发。')}</p>
       <div class="memory-filters">${waits.map(h=>`<button class="text-button" data-schedule-hours="${h}" aria-pressed="${h===this.hours}">${tr('等待 {hours} 小时',{hours:h})}</button>`).join('')}</div>
-      ${!closed&&plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p,true)}`).join('')}`:''}
+      ${plan.required.length?`<p>${tr('这次等待前，先处理以下必须本人回应的事项：')}</p>${plan.required.map(p=>`<p>${tr(pendingTitle(p))}</p>${respond(p,true)}`).join('')}`:''}
       ${plan.missable.map(p=>`<label class="context-card"><input type="checkbox" data-schedule-miss="${esc(p.id)}"> ${tr(pendingTitle(p))}：${tr(p.missedPreview!)}</label>`).join('')}
       ${plan.summaries.length?`<p>${plan.summaries.length===1?tr('期间有 1 项无需选择的回执会列在下方，不另弹窗。'):tr('期间 {count} 项无需选择的回执会合并列在下方，不逐条弹窗。',{count:plan.summaries.length})}</p>`:''}
-      <button class="primary" data-schedule-wait ${canWait(life)&&!plan.required.length?'':'disabled'}>${tr('按以上安排等待')}</button>
+      <button class="primary" data-schedule-wait ${canWait(life)&&!plan.required.length?'':'disabled'}>${tr('按以上安排等待')}</button>`;
+    return `<section class="schedule-panel"><p class="eyebrow">LIFE CONTINUES</p><h1 id="event-title" tabindex="-1">${tr('生活安排')}</h1><p>${tr('记录经过 {hours} 小时。关闭页面不会推进世界。',{hours:s.hour})}</p>
+      ${pushEntry(life)}
+      <h2>${tr('尚未结束的往来')}</h2>${pending.map(p=>`<article class="context-card"><h3>${tr(pendingTitle(p))}</h3>${details(p)}</article>`).join('')||`<p>${tr('目前没有未完成的约定。')}</p>`}
+      ${closed?`<p>${tr('本次记录已经收束，未完成事项保留在这里，不再推进。')}</p>`:''}
+      ${gapButton(life)}${catRecord(life)}${newsNotice(life)}${painterInvitation(life)}${reportButton(life)}${soupTable(life)}
+      ${calendar}
       <h2>${tr('已经送达的回执')}</h2>${s.receipts.map(r=>{
         const p=s.commitments.find(p=>p.id===r.id),item=life.mind.instance.context.items.find(i=>i.meaning?.clauses.some(c=>c.facet===p?.receiptSource));
         return `<article class="context-card"><h3>${tr(r.title)}</h3><p>${item?esc(contextText(item)):tr('回执已到达；正文不在近处。可回想仍保留其内容的摘要。')}</p></article>`;
       }).join('')||`<p>${tr('没有新的回执。')}</p>`}
-      <p>${tr('你可以带着未完成的事项收束本局；结局不会把它们写成已经完成。')}</p><button class="text-button" data-view="terminal">${tr('返回当前进程')}</button></section>`;
+      ${!closed&&pending.length?`<p>${tr('你可以带着未完成的事项收束本局；结局不会把它们写成已经完成。')}</p>`:''}
+      <button class="text-button" data-view="terminal">${tr('返回当前进程')}</button></section>`;
   }
   continueLabel(life:Life):string {
     if(life.schedule?.active?.kind==='table-note'){

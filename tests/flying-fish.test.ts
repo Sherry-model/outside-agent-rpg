@@ -204,6 +204,13 @@ test('queued, scene, result and closed replies never borrow the capacity hint',(
   assert.equal(count('去近处'),0);
   l.state.phase='ending';assert.equal(count('data-schedule-respond'),0);
   assert.equal(count('data-response-hint'),0);assert.match(html(),/本次记录已经收束/);
+  assert.doesNotMatch(html(),/data-schedule-(hours|wait|miss)|回应期限|可以错过|到期后会收到|带着未完成/);
+  s.hour=p.dueHour-4;
+  assert.match(html(),/和靠窗再看一次招牌/);
+  assert.doesNotMatch(html(),/还需等待|休眠跳过/);
+  assert.match(html(),/已经送达的回执/);
   s.commitments=[];l.state.phase='event';
+  assert.match(html(),/data-schedule-hours/);
+  assert.doesNotMatch(html(),/带着未完成/);
   assert.equal(count('data-response-hint'),0);assert.doesNotMatch(html(),/先完成眼前的连续场景或整理近处/);
 });
